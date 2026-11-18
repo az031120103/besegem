@@ -51,11 +51,11 @@ export function Features() {
         <div className="grid gap-10 md:grid-cols-[1fr_1.2fr] md:gap-14">
           <figure className="flex flex-col gap-3">
             <Image
-              src="/images/magnet-detail.png"
-              alt="Close-up of a black magnetic strip holding fine mesh on the rim of an aquarium"
-              width={1024}
+              src="/images/aquarium-panorama.png"
+              alt="Full view of a planted aquarium with fish and a discreet mesh cover"
+              width={1536}
               height={1024}
-              className="aspect-[4/5] w-full rounded-2xl object-cover"
+              className="aspect-[4/3] w-full rounded-2xl object-cover"
             />
             <figcaption className="font-mono text-xs text-muted-foreground">
               Magnetic strip + grooved strip lock the mesh in place
