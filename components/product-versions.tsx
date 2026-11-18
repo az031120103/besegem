@@ -1,0 +1,107 @@
+import Image from 'next/image'
+import { Check, Minus } from 'lucide-react'
+import { AMAZON_URL } from '@/lib/links'
+
+const shared = ['Soft anti-jump nylon mesh', 'Strong magnetic strips', 'Cut-to-fit, up to 40 gal', '4 corner buckles']
+
+export function ProductVersions() {
+  return (
+    <section id="versions" className="scroll-mt-16">
+      <div className="mx-auto flex max-w-6xl flex-col gap-12 px-5 py-20 md:py-28">
+        <div className="flex max-w-2xl flex-col gap-3">
+          <h2 className="text-3xl font-extrabold leading-tight tracking-tight text-balance md:text-5xl">
+            Two versions. One feeds easier.
+          </h2>
+          <p className="leading-relaxed text-muted-foreground text-pretty">
+            Both use the same mesh, magnets and kit. The only difference is a small opening you can feed through
+            without lifting the lid.
+          </p>
+        </div>
+
+        <div className="grid gap-6 md:grid-cols-[1.35fr_1fr]">
+          <article className="flex flex-col overflow-hidden rounded-2xl bg-primary text-primary-foreground">
+            <div className="relative">
+              <Image
+                src="/images/feeding-window.png"
+                alt="Mesh aquarium lid with its feeding window open"
+                width={1024}
+                height={1024}
+                className="aspect-[16/10] w-full object-cover"
+              />
+              <span className="absolute top-4 left-4 rounded-full bg-accent px-3 py-1 text-xs font-bold uppercase tracking-wider text-accent-foreground">
+                Recommended
+              </span>
+            </div>
+            <div className="flex flex-1 flex-col gap-6 p-6 md:p-8">
+              <div className="flex flex-col gap-2">
+                <h3 className="text-2xl font-extrabold tracking-tight">With Feeding Window</h3>
+                <p className="leading-relaxed text-primary-foreground/80 text-pretty">
+                  Open the window, drop in food or dose fertilizer, then close it. The lid stays on and the fish stay in.
+                </p>
+              </div>
+              <ul className="grid gap-3 sm:grid-cols-2">
+                <li className="flex items-start gap-2 font-medium">
+                  <Check className="mt-0.5 size-4 shrink-0 text-accent" aria-hidden="true" />
+                  Built-in feeding window
+                </li>
+                {shared.map((s) => (
+                  <li key={s} className="flex items-start gap-2 text-primary-foreground/85">
+                    <Check className="mt-0.5 size-4 shrink-0 text-accent" aria-hidden="true" />
+                    {s}
+                  </li>
+                ))}
+              </ul>
+              <a
+                href={AMAZON_URL}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="mt-auto flex h-12 items-center justify-center rounded-full bg-accent font-medium text-accent-foreground transition-opacity hover:opacity-90"
+              >
+                {'Buy on Amazon — choose "feeding window"'}
+              </a>
+            </div>
+          </article>
+
+          <article className="flex flex-col overflow-hidden rounded-2xl border border-border bg-card">
+            <Image
+              src="/images/no-window.png"
+              alt="Aquarium fully covered by a seamless magnetic mesh lid without a feeding window"
+              width={1024}
+              height={1024}
+              className="aspect-[16/10] w-full object-cover"
+            />
+            <div className="flex flex-1 flex-col gap-6 p-6 md:p-8">
+              <div className="flex flex-col gap-2">
+                <h3 className="text-2xl font-extrabold tracking-tight">Classic, no window</h3>
+                <p className="leading-relaxed text-muted-foreground text-pretty">
+                  One continuous sheet of mesh. A good fit for very small fish or shrimp, or if you prefer to lift a
+                  corner to feed.
+                </p>
+              </div>
+              <ul className="flex flex-col gap-3">
+                <li className="flex items-start gap-2 text-muted-foreground">
+                  <Minus className="mt-0.5 size-4 shrink-0" aria-hidden="true" />
+                  No feeding window
+                </li>
+                {shared.map((s) => (
+                  <li key={s} className="flex items-start gap-2">
+                    <Check className="mt-0.5 size-4 shrink-0 text-primary" aria-hidden="true" />
+                    {s}
+                  </li>
+                ))}
+              </ul>
+              <a
+                href={AMAZON_URL}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="mt-auto flex h-12 items-center justify-center rounded-full border border-foreground/20 font-medium transition-colors hover:bg-secondary"
+              >
+                Buy on Amazon
+              </a>
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+  )
+}

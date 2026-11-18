@@ -5,8 +5,8 @@
 @custom-variant dark (&:is(.dark *));
 
 @theme inline {
-  --font-sans: var(--font-noto-sans-sc), 'PingFang SC', 'Microsoft YaHei', sans-serif;
-  --font-mono: var(--font-geist-mono), ui-monospace, var(--font-noto-sans-sc), 'PingFang SC', monospace;
+  --font-sans: var(--font-bricolage), system-ui, sans-serif;
+  --font-mono: var(--font-geist-mono), ui-monospace, monospace;
   --color-ring: var(--ring);
   --color-input: var(--input);
   --color-border: var(--border);

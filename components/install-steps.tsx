@@ -1,10 +1,22 @@
 import Image from 'next/image'
 
 const steps = [
-  { title: '量内沿', body: '用卷尺量出鱼缸玻璃内沿的长与宽，标出过滤器、管路的位置。' },
-  { title: '放网面', body: '把裁好的网平铺在缸口，网边搭在玻璃沿上。' },
-  { title: '扣磁条', body: '外磁条贴住缸外壁，内磁条隔着网“啪”地吸上，四边完成。' },
-  { title: '掀一角', body: '喂食或维护时，拉开任意一条内磁条即可，放回自动对位。' },
+  {
+    title: 'Stick the magnetic strip',
+    body: 'Clean and dry the tank rim, then attach the adhesive magnetic strip along the top edge.',
+  },
+  {
+    title: 'Snap on the grooved strip',
+    body: 'Place the grooved magnetic strip on top. It locks onto the adhesive strip by itself.',
+  },
+  {
+    title: 'Lay and lock the mesh',
+    body: 'Cover the tank with the mesh and press the plastic strip into the groove to hold it tight.',
+  },
+  {
+    title: 'Add corners and trim',
+    body: 'Fit the 4 corner buckles, then trim off any extra mesh for a clean edge.',
+  },
 ]
 
 export function InstallSteps() {
@@ -13,17 +25,19 @@ export function InstallSteps() {
       <div className="mx-auto grid max-w-6xl items-center gap-12 px-5 py-20 md:grid-cols-2 md:py-24">
         <Image
           src="/images/install.png"
-          alt="一只手掀起磁吸防跳网的一角，露出喂食空间"
+          alt="A hand lifting the corner of a magnetic mesh aquarium cover"
           width={1024}
           height={1024}
           className="order-last aspect-square w-full rounded-2xl object-cover md:order-first"
         />
         <div className="flex flex-col gap-8">
           <div className="flex flex-col gap-3">
-            <h2 className="text-3xl font-black leading-tight text-balance md:text-4xl">
-              一分钟装好，不需要任何工具。
+            <h2 className="text-3xl font-extrabold leading-tight tracking-tight text-balance md:text-5xl">
+              Install it once. Lift it anytime.
             </h2>
-            <p className="leading-relaxed text-muted-foreground">不用停机、不用放水，鱼缸照常运转。</p>
+            <p className="leading-relaxed text-muted-foreground">
+              No drilling and no tools beyond scissors. Your tank keeps running the whole time.
+            </p>
           </div>
           <ol className="flex flex-col">
             {steps.map((s, i) => (

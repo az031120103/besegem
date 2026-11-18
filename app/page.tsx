@@ -1,9 +1,10 @@
 import { SiteHeader } from '@/components/site-header'
 import { Hero } from '@/components/hero'
 import { JumpProblem } from '@/components/jump-problem'
+import { ProductVersions } from '@/components/product-versions'
 import { Features } from '@/components/features'
 import { InstallSteps } from '@/components/install-steps'
-import { SizeQuote } from '@/components/size-quote'
+import { KitSpecs } from '@/components/kit-specs'
 import { Faq } from '@/components/faq'
 import { SiteFooter } from '@/components/site-footer'
 
@@ -14,9 +15,10 @@ export default function Page() {
       <main>
         <Hero />
         <JumpProblem />
+        <ProductVersions />
         <Features />
         <InstallSteps />
-        <SizeQuote />
+        <KitSpecs />
         <Faq />
       </main>
       <SiteFooter />

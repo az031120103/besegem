@@ -1,12 +1,11 @@
 import { Analytics } from '@vercel/analytics/next'
 import type { Metadata, Viewport } from 'next'
-import { Noto_Sans_SC, Geist_Mono } from 'next/font/google'
+import { Bricolage_Grotesque, Geist_Mono } from 'next/font/google'
 import './globals.css'
 
-const notoSansSC = Noto_Sans_SC({
+const bricolage = Bricolage_Grotesque({
   subsets: ['latin'],
-  weight: ['400', '500', '700', '900'],
-  variable: '--font-noto-sans-sc',
+  variable: '--font-bricolage',
   display: 'swap',
 })
 
@@ -16,9 +15,9 @@ const geistMono = Geist_Mono({
 })
 
 export const metadata: Metadata = {
-  title: '栖网 · 鱼缸磁吸防跳网 | 按尺寸定制，三秒开合',
+  title: 'BESEGEM Magnetic Anti-Jump Aquarium Mesh Cover | With Feeding Window',
   description:
-    '栖网磁吸防跳网：超细不锈钢网面、双面磁吸边框、按鱼缸尺寸裁切，防止斗鱼、灯科鱼、虾虎跳缸，不挡光、不影响观赏。',
+    'BESEGEM magnetic aquarium lid: soft anti-jump mesh, strong magnetic strips and a built-in feeding window. Cut-to-fit for 10, 20, 29 and 40 gallon tanks, including bow-front and curved tanks.',
   generator: 'v0.app',
   icons: {
     icon: [
@@ -41,7 +40,7 @@ export default function RootLayout({
   children: React.ReactNode
 }>) {
   return (
-    <html lang="zh-CN" className={`${notoSansSC.variable} ${geistMono.variable} bg-background`}>
+    <html lang="en" className={`${bricolage.variable} ${geistMono.variable} bg-background`}>
       <body className="font-sans antialiased">
         {children}
         {process.env.NODE_ENV === 'production' && <Analytics />}
