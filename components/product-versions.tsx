@@ -2,7 +2,7 @@ import Image from 'next/image'
 import { ArrowUpRight, Check, Minus } from 'lucide-react'
 import { AMAZON_CLASSIC_URL, AMAZON_FEEDING_WINDOW_URL } from '@/lib/links'
 
-const shared = ['Soft anti-jump nylon mesh', 'Strong magnetic strips', 'Cut-to-fit, up to 40 gal', '4 corner buckles']
+const shared = ['Soft anti-jump nylon mesh', 'Strong magnetic strips', 'Cut-to-fit', '4 corner buckles']
 
 export function ProductVersions() {
   return (
