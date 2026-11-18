@@ -11,15 +11,15 @@ export function SiteFooter() {
             An open tank, with nothing jumping out.
           </p>
           <div className="flex w-full flex-col gap-5 md:w-[min(100%,28rem)] md:items-end">
-            <div className="flex w-full flex-col gap-3 text-sm text-background/75 md:items-start">
+            <div className="flex w-full flex-col gap-3 text-sm text-background/75 md:items-end md:text-right">
               <a
                 href="mailto:support@besegem.com"
-                className="inline-flex items-center gap-2 transition-colors hover:text-background"
+                className="inline-flex items-center gap-2 transition-colors hover:text-background md:justify-end"
               >
                 <Mail className="size-4 shrink-0" aria-hidden="true" />
                 <span>support@besegem.com</span>
               </a>
-              <div className="inline-flex items-start gap-2" aria-label="Sample business address">
+              <div className="inline-flex items-start gap-2 md:justify-end" aria-label="Sample business address">
                 <MapPin className="mt-0.5 size-4 shrink-0" aria-hidden="true" />
                 <span>Sample address: 88 Aquatic Commerce Way, Los Angeles, CA 90001</span>
               </div>
