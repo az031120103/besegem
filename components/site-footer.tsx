@@ -1,4 +1,4 @@
-import { Mail } from 'lucide-react'
+import { Mail, MapPin } from 'lucide-react'
 import { AMAZON_URL } from '@/lib/links'
 
 export function SiteFooter() {
@@ -26,9 +26,13 @@ export function SiteFooter() {
               href="mailto:support@besegem.com"
               className="inline-flex w-fit items-center gap-2 transition-colors hover:text-background"
             >
-              <Mail className="size-4" aria-hidden="true" />
+              <Mail className="size-4 shrink-0" aria-hidden="true" />
               <span>support@besegem.com</span>
             </a>
+            <div className="inline-flex items-center gap-2" aria-label="Sample business address">
+              <MapPin className="size-4 shrink-0" aria-hidden="true" />
+              <span>Sample address: 88 Aquatic Commerce Way, Los Angeles, CA 90001</span>
+            </div>
           </div>
           <p>Sold and shipped on Amazon.com</p>
         </div>
