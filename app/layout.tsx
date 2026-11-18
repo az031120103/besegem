@@ -15,9 +15,9 @@ const geistMono = Geist_Mono({
 })
 
 export const metadata: Metadata = {
-  title: 'BESEGEM Magnetic Anti-Jump Aquarium Mesh Cover | With Feeding Window',
+  title: 'BESEGEM Aquarium Lid & Fish Tank Cover | Magnetic Mesh Cover',
   description:
-    'BESEGEM magnetic aquarium lid: soft anti-jump mesh, strong magnetic strips and a built-in feeding window. Cut-to-fit for 10, 20, 29 and 40 gallon tanks, including bow-front and curved tanks.',
+    'Shop the BESEGEM aquarium lid, fish tank lid and aquarium cover with soft anti-jump mesh, magnetic strips and an optional feeding window. A cut-to-fit aquarium mesh cover for a range of fish tanks.',
   generator: 'v0.app',
   icons: {
     icon: [

@@ -6,8 +6,8 @@ const faqs = [
     a: 'For most people, the Feeding Window version. You can feed, dose and drop in tablets without removing the lid. That matters most when you feed every day. Choose the classic version if you keep very tiny fish or shrimp, or want one continuous sheet.',
   },
   {
-    q: 'How do I know if it fits my tank?',
-    a: 'Measure all four top edges of your tank and add them together. If the total is under 110 inches, the kit will fit. It works with common 10, 20, 29 and 40 gallon tanks.',
+    q: 'How do I choose the right fish tank lid size?',
+    a: 'Choose the aquarium cover size range that fits your tank, then follow the product listing instructions to measure and trim the mesh. Available ranges include 10–20 gallon and 40–75 gallon; larger sizes are planned.'
   },
   {
     q: 'Does it work on bow-front or curved tanks?',

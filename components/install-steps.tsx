@@ -36,7 +36,8 @@ export function InstallSteps() {
               Install it once. Lift it anytime.
             </h2>
             <p className="leading-relaxed text-muted-foreground">
-              No drilling and no tools beyond scissors. Your tank keeps running the whole time.
+              This magnetic fish tank cover installs without drilling. Use scissors to trim the aquarium lid to your
+              tank shape while filtration keeps running.
             </p>
           </div>
           <ol className="flex flex-col">

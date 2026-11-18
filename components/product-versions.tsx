@@ -13,8 +13,8 @@ export function ProductVersions() {
             Two versions. One feeds easier.
           </h2>
           <p className="leading-relaxed text-muted-foreground text-pretty">
-            Both use the same mesh, magnets and kit. The only difference is a small opening you can feed through
-            without lifting the lid.
+            Choose an aquarium cover with a built-in feeding window or a classic fish tank cover with one continuous
+            sheet of mesh. Both magnetic fish tank lid options use the same mesh and secure-fit kit.
           </p>
         </div>
 

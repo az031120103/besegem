@@ -20,8 +20,8 @@ export function Hero() {
             className="rise max-w-md text-base leading-relaxed text-muted-foreground text-pretty md:text-lg"
             style={{ animationDelay: '160ms' }}
           >
-            A soft, see-through mesh that snaps onto your tank with magnets, and a built-in feeding window so you can feed
-            without taking the lid off. It stops jumpers and lets air through.
+            This magnetic aquarium lid combines a soft, see-through aquarium mesh cover with an easy-access feeding
+            window. The fish tank lid helps keep jumpers in while letting air flow through—without hiding your aquarium.
           </p>
           <div className="rise flex flex-wrap items-center gap-3" style={{ animationDelay: '240ms' }}>
             <a

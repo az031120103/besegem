@@ -43,8 +43,8 @@ export function Features() {
             Soft where it matters, strong where it holds.
           </h2>
           <p className="leading-relaxed text-muted-foreground text-pretty">
-            Every BESEGEM cover combines a gentle mesh with a firm magnetic frame, so you get a lid that protects your
-            fish without getting in the way.
+            Every BESEGEM aquarium mesh cover pairs a soft, breathable barrier with a magnetic frame—an aquarium lid
+            designed to help protect your fish without getting in the way.
           </p>
         </div>
 
