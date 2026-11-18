@@ -1,5 +1,5 @@
 import Image from 'next/image'
-import { Check, Minus } from 'lucide-react'
+import { ArrowUpRight, Check, Minus } from 'lucide-react'
 import { AMAZON_CLASSIC_URL, AMAZON_FEEDING_WINDOW_URL } from '@/lib/links'
 
 const shared = ['Soft anti-jump nylon mesh', 'Strong magnetic strips', 'Cut-to-fit, up to 40 gal', '4 corner buckles']
@@ -55,9 +55,10 @@ export function ProductVersions() {
                 href={AMAZON_FEEDING_WINDOW_URL}
                 target="_blank"
                 rel="noopener noreferrer"
-                className="mt-auto flex h-12 items-center justify-center rounded-full bg-accent font-medium text-accent-foreground transition-opacity hover:opacity-90"
+                className="mt-auto flex h-14 items-center justify-center gap-2 rounded-full border-2 border-white bg-white px-5 font-bold text-primary shadow-[0_4px_0_0_rgba(23,23,23,0.22)] transition-all hover:-translate-y-0.5 hover:bg-secondary hover:shadow-[0_6px_0_0_rgba(23,23,23,0.22)] focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-white"
               >
                 Buy with Feeding Window on Amazon
+                <ArrowUpRight className="size-5 shrink-0" aria-hidden="true" />
               </a>
             </div>
           </article>
