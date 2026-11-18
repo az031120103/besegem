@@ -1,6 +1,6 @@
 import Image from 'next/image'
 import { Check, Minus } from 'lucide-react'
-import { AMAZON_URL } from '@/lib/links'
+import { AMAZON_CLASSIC_URL, AMAZON_FEEDING_WINDOW_URL } from '@/lib/links'
 
 const shared = ['Soft anti-jump nylon mesh', 'Strong magnetic strips', 'Cut-to-fit, up to 40 gal', '4 corner buckles']
 
@@ -52,12 +52,12 @@ export function ProductVersions() {
                 ))}
               </ul>
               <a
-                href={AMAZON_URL}
+                href={AMAZON_FEEDING_WINDOW_URL}
                 target="_blank"
                 rel="noopener noreferrer"
                 className="mt-auto flex h-12 items-center justify-center rounded-full bg-accent font-medium text-accent-foreground transition-opacity hover:opacity-90"
               >
-                {'Buy on Amazon — choose "feeding window"'}
+                Buy with Feeding Window on Amazon
               </a>
             </div>
           </article>
@@ -91,12 +91,12 @@ export function ProductVersions() {
                 ))}
               </ul>
               <a
-                href={AMAZON_URL}
+                href={AMAZON_CLASSIC_URL}
                 target="_blank"
                 rel="noopener noreferrer"
                 className="mt-auto flex h-12 items-center justify-center rounded-full border border-foreground/20 font-medium transition-colors hover:bg-secondary"
               >
-                Buy on Amazon
+                Buy Classic on Amazon
               </a>
             </div>
           </article>
