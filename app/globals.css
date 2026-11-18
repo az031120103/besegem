@@ -1,0 +1,102 @@
+@import 'tailwindcss';
+@import 'tw-animate-css';
+@import 'shadcn/tailwind.css';
+
+@custom-variant dark (&:is(.dark *));
+
+@theme inline {
+  --font-sans: var(--font-noto-sans-sc), 'PingFang SC', 'Microsoft YaHei', sans-serif;
+  --font-mono: var(--font-geist-mono), ui-monospace, var(--font-noto-sans-sc), 'PingFang SC', monospace;
+  --color-ring: var(--ring);
+  --color-input: var(--input);
+  --color-border: var(--border);
+  --color-destructive: var(--destructive);
+  --color-accent-foreground: var(--accent-foreground);
+  --color-accent: var(--accent);
+  --color-muted-foreground: var(--muted-foreground);
+  --color-muted: var(--muted);
+  --color-secondary-foreground: var(--secondary-foreground);
+  --color-secondary: var(--secondary);
+  --color-primary-foreground: var(--primary-foreground);
+  --color-primary: var(--primary);
+  --color-popover-foreground: var(--popover-foreground);
+  --color-popover: var(--popover);
+  --color-card-foreground: var(--card-foreground);
+  --color-card: var(--card);
+  --color-foreground: var(--foreground);
+  --color-background: var(--background);
+  --radius-sm: calc(var(--radius) * 0.6);
+  --radius-md: calc(var(--radius) * 0.8);
+  --radius-lg: var(--radius);
+  --radius-xl: calc(var(--radius) * 1.4);
+  --radius-2xl: calc(var(--radius) * 1.8);
+}
+
+:root {
+  color-scheme: light;
+  /* 玻璃雾白 / 水草深绿 / 墨色 / 锦鲤橙 */
+  --background: #eef3f1;
+  --foreground: #10201f;
+  --card: #f9fbfa;
+  --card-foreground: #10201f;
+  --popover: #f9fbfa;
+  --popover-foreground: #10201f;
+  --primary: #0f5a52;
+  --primary-foreground: #f9fbfa;
+  --secondary: #dde7e3;
+  --secondary-foreground: #10201f;
+  --muted: #dde7e3;
+  --muted-foreground: #4a5c5a;
+  --accent: #e0612b;
+  --accent-foreground: #f9fbfa;
+  --destructive: #c2410c;
+  --border: #c9d6d2;
+  --input: #c9d6d2;
+  --ring: #0f5a52;
+  --radius: 0.75rem;
+}
+
+@layer base {
+  * {
+    @apply border-border outline-ring/50;
+  }
+  html {
+    scroll-behavior: smooth;
+  }
+  body {
+    @apply bg-background text-foreground;
+  }
+}
+
+@layer utilities {
+  /* 模拟防跳网的细密网格纹理 */
+  .mesh {
+    background-image:
+      repeating-linear-gradient(0deg, currentColor 0 1px, transparent 1px 7px),
+      repeating-linear-gradient(90deg, currentColor 0 1px, transparent 1px 7px);
+  }
+}
+
+@keyframes rise {
+  from {
+    opacity: 0;
+    transform: translateY(16px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.rise {
+  animation: rise 0.7s cubic-bezier(0.2, 0.7, 0.2, 1) both;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .rise {
+    animation: none;
+  }
+  html {
+    scroll-behavior: auto;
+  }
+}
