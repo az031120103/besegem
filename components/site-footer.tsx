@@ -21,7 +21,7 @@ export function SiteFooter() {
               </a>
               <div className="inline-flex items-start gap-2 md:justify-end" aria-label="Sample business address">
                 <MapPin className="mt-0.5 size-4 shrink-0" aria-hidden="true" />
-                <span>88 Aquatic Commerce Way, Los Angeles, CA 90001</span>
+                <span>88 Aquatic Commerce Way, Los Angeles, CA</span>
               </div>
             </div>
             <a
