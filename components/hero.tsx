@@ -39,23 +39,6 @@ export function Hero() {
               Compare versions
             </a>
           </div>
-          <dl
-            className="rise mt-2 grid max-w-md grid-cols-3 gap-4 border-t border-border pt-6"
-            style={{ animationDelay: '320ms' }}
-          >
-            <div className="flex flex-col gap-1">
-              <dt className="text-xs text-muted-foreground">Fits tanks</dt>
-              <dd className="font-mono text-lg font-medium">10–40 gal</dd>
-            </div>
-            <div className="flex flex-col gap-1">
-              <dt className="text-xs text-muted-foreground">Mesh size</dt>
-              <dd className="font-mono text-lg font-medium">{'37" × 18"'}</dd>
-            </div>
-            <div className="flex flex-col gap-1">
-              <dt className="text-xs text-muted-foreground">Magnetic strip</dt>
-              <dd className="font-mono text-lg font-medium">{'110"'}</dd>
-            </div>
-          </dl>
         </div>
 
         <div className="rise relative" style={{ animationDelay: '200ms' }}>
