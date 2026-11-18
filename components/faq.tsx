@@ -15,7 +15,7 @@ const faqs = [
   },
   {
     q: 'Will the mesh hurt my fish if they jump?',
-    a: 'No. The mesh is soft, so a jumping fish meets a gentle barrier instead of a hard lid. This helps prevent head and fin injuries.',
+    a: 'The soft mesh provides a gentler barrier than a hard lid and may help reduce impact if a fish jumps against it.'
   },
   {
     q: 'Can I still reach into the tank for maintenance?',

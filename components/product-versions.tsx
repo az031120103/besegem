@@ -36,7 +36,7 @@ export function ProductVersions() {
               <div className="flex flex-col gap-2">
                 <h3 className="text-2xl font-extrabold tracking-tight">With Feeding Window</h3>
                 <p className="leading-relaxed text-primary-foreground/80 text-pretty">
-                  Open the window, drop in food or dose fertilizer, then close it. The lid stays on and the fish stay in.
+                  Open the window, drop in food or dose fertilizer, then close it. The lid stays on and helps keep fish inside.
                 </p>
               </div>
               <ul className="grid gap-3 sm:grid-cols-2">

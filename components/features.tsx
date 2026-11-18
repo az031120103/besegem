@@ -5,7 +5,7 @@ const features = [
   {
     icon: Feather,
     title: 'Soft on impact',
-    body: 'If a fish jumps, it hits soft mesh, not a hard lid. That means no painful "clunk" and no head injuries.',
+    body: 'Soft mesh helps reduce impact if a fish jumps against it, compared with a hard lid.'
   },
   {
     icon: Magnet,
@@ -25,7 +25,7 @@ const features = [
   {
     icon: Wind,
     title: 'Fresh air flow',
-    body: 'Fine mesh stops escapes but still lets air in and out. No fogged glass, no stuffy tank.',
+    body: 'Fine mesh helps keep fish safely inside while still letting air flow through.'
   },
   {
     icon: Package,

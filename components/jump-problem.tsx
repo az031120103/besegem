@@ -20,7 +20,7 @@ export function JumpProblem() {
             light, fog up, and fish that hit them can hurt their heads. So a lot of people leave the tank uncovered.
           </p>
           <p className="leading-relaxed text-primary-foreground/80 text-pretty">
-            A soft mesh cover keeps the tank open and stops the jump.
+            A soft mesh cover keeps the tank open and helps prevent fish from jumping out.
           </p>
         </div>
         <ul className="grid gap-px overflow-hidden rounded-xl bg-primary-foreground/15 sm:grid-cols-2">

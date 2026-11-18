@@ -8,7 +8,7 @@ export function SiteFooter() {
       <div className="mx-auto flex max-w-6xl flex-col gap-12 px-5 py-16">
         <div className="flex flex-col items-start justify-between gap-6 md:flex-row md:items-end">
           <p className="max-w-xl text-3xl font-extrabold leading-tight tracking-tight text-balance md:text-5xl">
-            An open tank, with nothing jumping out.
+            An open tank, helping keep fish inside.
           </p>
           <div className="flex w-full flex-col gap-5 md:w-[min(100%,28rem)] md:items-end">
             <div className="flex w-full flex-col gap-3 text-sm text-background/75 md:items-end md:text-right">

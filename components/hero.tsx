@@ -14,7 +14,7 @@ export function Hero() {
             style={{ animationDelay: '80ms' }}
           >
             Feed through the lid.{' '}
-            <span className="underline decoration-accent decoration-4 underline-offset-8">Keep every fish in.</span>
+            <span className="underline decoration-accent decoration-4 underline-offset-8">Help keep fish in.</span>
           </h1>
           <p
             className="rise max-w-md text-base leading-relaxed text-muted-foreground text-pretty md:text-lg"
