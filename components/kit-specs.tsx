@@ -1,17 +1,23 @@
-const tanks = ['10 gal', '20 gal', '29 gal', '40 gal']
+import { AMAZON_SIZE_RANGE_URL } from '@/lib/links'
+
+const sizes = [
+  { label: '10–20 gal', status: 'Available', available: true },
+  { label: '40–75 gal', status: 'Available', available: true },
+  { label: '75–120 gal', status: 'Coming soon', available: false },
+  { label: '120–220 gal', status: 'Coming soon', available: false },
+]
 
 const kit = [
-  { qty: '1', item: 'Soft nylon mesh', detail: '37" × 18"' },
-  { qty: '1', item: 'Adhesive / grooved magnetic strip set', detail: '110" total' },
+  { qty: '1', item: 'Soft nylon mesh', detail: 'Cut-to-fit for your aquarium' },
+  { qty: '1', item: 'Magnetic strip set', detail: 'Adhesive and grooved strips' },
   { qty: '1', item: 'Plastic locking strip', detail: 'Holds mesh in the groove' },
   { qty: '4', item: 'Corner buckles', detail: 'For clean, tight corners' },
 ]
 
 const specs = [
-  { label: 'Model', value: 'BESE90001' },
   { label: 'Material', value: 'Nylon mesh' },
   { label: 'Color', value: 'Black' },
-  { label: 'Max tank perimeter', value: '110"' },
+  { label: 'Versions', value: 'With or without feeding window' },
   { label: 'Warranty', value: '1 year' },
 ]
 
@@ -21,26 +27,45 @@ export function KitSpecs() {
       <div className="mx-auto grid max-w-6xl gap-12 px-5 py-20 md:grid-cols-2 md:py-28">
         <div className="flex flex-col gap-8">
           <div className="flex flex-col gap-3">
+            <p className="font-mono text-xs uppercase tracking-[0.25em] text-primary">Tank sizes</p>
             <h2 className="text-3xl font-extrabold leading-tight tracking-tight text-balance md:text-5xl">
-              Will it fit my tank?
+              A fit for your tank—and room to grow.
             </h2>
             <p className="leading-relaxed text-muted-foreground text-pretty">
-              If your tank&apos;s top perimeter is under 110 inches, yes. Add up all four top edges to check. Bow-front,
-              curved and diamond tanks work too.
+              Choose a size range based on your tank. The mesh is designed to be cut to fit your aquarium shape.
+              Measure the outside perimeter before ordering.
             </p>
           </div>
-          <ul className="flex flex-wrap gap-3" aria-label="Common tank sizes that fit">
-            {tanks.map((t) => (
-              <li key={t} className="rounded-full border border-primary px-5 py-2 font-mono text-sm text-primary">
-                {t}
+          <ul className="grid gap-3 sm:grid-cols-2" aria-label="Available and upcoming aquarium sizes">
+            {sizes.map((size) => (
+              <li
+                key={size.label}
+                className={`flex items-center justify-between gap-3 rounded-xl border p-4 ${
+                  size.available ? 'border-primary/40 bg-card' : 'border-border bg-secondary/60'
+                }`}
+              >
+                <span className="font-mono text-lg font-semibold">{size.label}</span>
+                <span
+                  className={`text-xs font-semibold ${size.available ? 'text-primary' : 'text-muted-foreground'}`}
+                >
+                  {size.status}
+                </span>
               </li>
             ))}
           </ul>
+          <a
+            href={AMAZON_SIZE_RANGE_URL}
+            target="_blank"
+            rel="noopener noreferrer"
+            className="inline-flex w-fit items-center justify-center rounded-full bg-primary px-6 py-3 font-semibold text-primary-foreground transition-opacity hover:opacity-90"
+          >
+            Explore sizes on Amazon
+          </a>
           <dl className="flex flex-col">
-            {specs.map((s) => (
-              <div key={s.label} className="flex justify-between gap-4 border-b border-border py-3 first:border-t">
-                <dt className="text-muted-foreground">{s.label}</dt>
-                <dd className="font-mono">{s.value}</dd>
+            {specs.map((spec) => (
+              <div key={spec.label} className="flex justify-between gap-4 border-b border-border py-3 first:border-t">
+                <dt className="text-muted-foreground">{spec.label}</dt>
+                <dd className="text-right font-medium">{spec.value}</dd>
               </div>
             ))}
           </dl>
@@ -49,20 +74,20 @@ export function KitSpecs() {
         <div className="flex flex-col gap-6 rounded-2xl bg-card p-6 md:p-8">
           <h3 className="text-xl font-extrabold tracking-tight">{"What's in the box"}</h3>
           <ul className="flex flex-col gap-4">
-            {kit.map((k) => (
-              <li key={k.item} className="flex items-start gap-4">
+            {kit.map((item) => (
+              <li key={item.item} className="flex items-start gap-4">
                 <span className="mesh flex size-12 shrink-0 items-center justify-center rounded-lg bg-secondary text-primary/15">
-                  <span className="font-mono text-lg font-medium text-primary">{`×${k.qty}`}</span>
+                  <span className="font-mono text-lg font-medium text-primary">{`×${item.qty}`}</span>
                 </span>
                 <div className="flex flex-col gap-0.5">
-                  <span className="font-bold">{k.item}</span>
-                  <span className="text-sm text-muted-foreground">{k.detail}</span>
+                  <span className="font-bold">{item.item}</span>
+                  <span className="text-sm text-muted-foreground">{item.detail}</span>
                 </div>
               </li>
             ))}
           </ul>
           <p className="border-t border-border pt-4 text-sm leading-relaxed text-muted-foreground">
-            The Feeding Window version comes with the same kit, plus a feeding opening built into the mesh.
+            The Feeding Window version comes with the same kit, plus a built-in opening for easy feeding.
           </p>
         </div>
       </div>

@@ -34,25 +34,25 @@
 
 :root {
   color-scheme: light;
-  /* 玻璃雾白 / 水草深绿 / 墨色 / 锦鲤橙 */
-  --background: #eef3f1;
-  --foreground: #10201f;
-  --card: #f9fbfa;
-  --card-foreground: #10201f;
-  --popover: #f9fbfa;
-  --popover-foreground: #10201f;
-  --primary: #0f5a52;
-  --primary-foreground: #f9fbfa;
-  --secondary: #dde7e3;
-  --secondary-foreground: #10201f;
-  --muted: #dde7e3;
-  --muted-foreground: #4a5c5a;
-  --accent: #e0612b;
-  --accent-foreground: #f9fbfa;
+  /* Xiaomi-inspired orange with crisp, low-glare neutrals */
+  --background: #f6f4f1;
+  --foreground: #171717;
+  --card: #ffffff;
+  --card-foreground: #171717;
+  --popover: #ffffff;
+  --popover-foreground: #171717;
+  --primary: #ff6900;
+  --primary-foreground: #171717;
+  --secondary: #f1e9e2;
+  --secondary-foreground: #171717;
+  --muted: #f1e9e2;
+  --muted-foreground: #514941;
+  --accent: #ff6900;
+  --accent-foreground: #171717;
   --destructive: #c2410c;
-  --border: #c9d6d2;
-  --input: #c9d6d2;
-  --ring: #0f5a52;
+  --border: #d8cec5;
+  --input: #d8cec5;
+  --ring: #c94c00;
   --radius: 0.75rem;
 }
 
