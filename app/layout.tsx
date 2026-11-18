@@ -20,11 +20,7 @@ export const metadata: Metadata = {
     'Shop the BESEGEM aquarium lid, fish tank lid and aquarium cover with soft anti-jump mesh, magnetic strips and an optional feeding window. A cut-to-fit aquarium mesh cover for a range of fish tanks.',
   generator: 'v0.app',
   icons: {
-    icon: [
-      { url: '/icon-light-32x32.png', media: '(prefers-color-scheme: light)' },
-      { url: '/icon-dark-32x32.png', media: '(prefers-color-scheme: dark)' },
-      { url: '/icon.svg', type: 'image/svg+xml' },
-    ],
+    icon: [{ url: '/icon.svg', type: 'image/svg+xml' }],
     apple: '/apple-icon.png',
   },
 }
