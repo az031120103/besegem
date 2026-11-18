@@ -20,7 +20,12 @@ export function SiteFooter() {
         </div>
         <div className="flex flex-col gap-4 border-t border-background/15 pt-6 text-sm text-background/70 md:flex-row md:justify-between">
           <p>{`© ${new Date().getFullYear()} BESEGEM · BESE Aquariums`}</p>
-          <p>Sold and shipped on Amazon.com</p>
+          <div className="flex flex-wrap gap-x-6 gap-y-2">
+            <a href="mailto:support@besegem.com" className="transition-colors hover:text-background">
+              Customer support: support@besegem.com
+            </a>
+            <p>Sold and shipped on Amazon.com</p>
+          </div>
         </div>
       </div>
     </footer>
