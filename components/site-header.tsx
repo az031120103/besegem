@@ -2,6 +2,7 @@ import { AMAZON_URL } from '@/lib/links'
 
 const links = [
   { href: '#versions', label: 'Versions' },
+  { href: '#reviews', label: 'Reviews' },
   { href: '#features', label: 'Features' },
   { href: '#install', label: 'Install' },
   { href: '#specs', label: 'Fit & Kit' },
