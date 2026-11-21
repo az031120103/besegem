@@ -6,22 +6,19 @@ const textReviews = [
     name: 'CG.',
     title: 'NO PROBLEM ASEMBLE EASY.',
     quote: 'AWESOME LOVE IT.',
-    verified: true,
   },
   {
     name: 'Caitlyn sager',
     title: 'One of the better tank lids I’ve had, great price',
     quote:
       'Pretty simple to put together, could be difficult for some but very very good tank lid, very easy to cut down to fit any filters or hoses. One of the better simple lids I’ve had.',
-    verified: true,
   },
   {
     name: 'KaiCie',
     title: 'Great for aquatic frogs and betas',
     quote:
       'This magnetic fish tank cover is one of the easiest aquarium accessories I’ve installed. The magnetic design makes setup quick and simple, and it can be adjusted to fit a wide variety of tank sizes and configurations.\n\nIt’s especially useful for keeping aquatic frogs and jumping fish safely inside the aquarium while still allowing good airflow and visibility. The materials feel durable, and it creates a secure barrier without looking bulky. Overall, this is a fantastic aquarium cover that offers flexibility, convenience, and peace of mind.',
-    verified: false,
-    vine: true,
+    freeProduct: true,
   },
 ]
 
@@ -47,6 +44,23 @@ function FiveStars() {
         <Star key={index} className="size-4 fill-accent text-accent" aria-hidden="true" />
       ))}
     </div>
+  )
+}
+
+function ReviewerAvatar({ name }: { name: string }) {
+  const hue = Array.from(name).reduce((value, character) => value + character.charCodeAt(0), 0) % 360
+  const cleanName = name.replace(/\.$/, '').trim()
+  const nameParts = cleanName.split(/\s+/)
+  const initials = (nameParts.length > 1 ? nameParts.map((part) => part[0]).slice(0, 2).join('') : cleanName.slice(0, 2)).toUpperCase()
+
+  return (
+    <span
+      aria-hidden="true"
+      className="grid size-10 shrink-0 place-items-center rounded-full text-xs font-bold"
+      style={{ backgroundColor: `hsl(${hue} 75% 90%)`, color: `hsl(${hue} 50% 30%)` }}
+    >
+      {initials}
+    </span>
   )
 }
 
@@ -79,14 +93,13 @@ export function CustomerReviews() {
           </div>
           <div className="flex flex-col justify-center gap-5 p-6 md:p-8">
             <div className="flex flex-col gap-3">
-              <span className="font-mono text-xs uppercase tracking-[0.2em] text-primary">Buyer photo review</span>
               <blockquote className="text-base leading-relaxed text-muted-foreground">
                 “Works great its pretty easy it works on any tank its a easy peel and stick”
               </blockquote>
             </div>
-            <div className="flex flex-col gap-1 border-t border-border pt-4 text-sm">
+            <div className="flex items-center gap-3 border-t border-border pt-4 text-sm">
+              <ReviewerAvatar name="lumberfoot" />
               <span className="font-semibold">lumberfoot</span>
-              <span className="text-muted-foreground">Customer review with buyer photos</span>
             </div>
           </div>
         </article>
@@ -103,10 +116,14 @@ export function CustomerReviews() {
                   “{review.quote}”
                 </blockquote>
               </div>
-              <div className="mt-auto flex flex-col gap-1 border-t border-border pt-4 text-sm">
-                <span className="font-semibold">{review.name}</span>
-                {review.verified && <span className="text-xs font-medium text-primary">Verified Purchase</span>}
-                {review.vine && <span className="text-xs font-medium text-primary">Vine review · free product</span>}
+              <div className="mt-auto flex items-center gap-3 border-t border-border pt-4 text-sm">
+                <ReviewerAvatar name={review.name} />
+                <div className="flex flex-col gap-1">
+                  <span className="font-semibold">{review.name}</span>
+                  {review.freeProduct && (
+                    <span className="text-xs text-muted-foreground">Received a free product for this review</span>
+                  )}
+                </div>
               </div>
             </article>
           ))}
