@@ -1,4 +1,5 @@
 import { Analytics } from '@vercel/analytics/next'
+import { AnalyticsClickTracker } from '@/components/analytics-click-tracker'
 import type { Metadata, Viewport } from 'next'
 import { Bricolage_Grotesque, Geist_Mono } from 'next/font/google'
 import './globals.css'
@@ -39,7 +40,12 @@ export default function RootLayout({
     <html lang="en" className={`${bricolage.variable} ${geistMono.variable} bg-background`}>
       <body className="font-sans antialiased">
         {children}
-        {process.env.NODE_ENV === 'production' && <Analytics />}
+        {process.env.NODE_ENV === 'production' && (
+          <>
+            <Analytics />
+            <AnalyticsClickTracker />
+          </>
+        )}
       </body>
     </html>
   )
