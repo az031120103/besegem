@@ -19,9 +19,9 @@ export function SiteFooter() {
                 <Mail className="size-4 shrink-0" aria-hidden="true" />
                 <span>support@besegem.com</span>
               </a>
-              <div className="inline-flex items-start gap-2 md:justify-end" aria-label="Sample business address">
+              <div className="inline-flex items-start gap-2 md:justify-end" aria-label="Business address">
                 <MapPin className="mt-0.5 size-4 shrink-0" aria-hidden="true" />
-                <span className="leading-tight">88 Aquatic Commerce Way, Los Angeles, CA</span>
+                <span className="leading-tight">13162 Judith Street<br />Baldwin Park, CA 91706-5841</span>
               </div>
             </div>
             <a
