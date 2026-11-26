@@ -3,11 +3,11 @@ import { AMAZON_URL } from '@/lib/links'
 const links = [
   { href: '/#versions', label: 'Versions' },
   { href: '/#reviews', label: 'Reviews' },
+  { href: '/blog', label: 'Blog' },
   { href: '/#features', label: 'Features' },
   { href: '/#install', label: 'Install' },
   { href: '/#specs', label: 'Fit & Kit' },
   { href: '/#faq', label: 'FAQ' },
-  { href: '/blog', label: 'Blog' },
 ]
 
 export function SiteHeader() {
