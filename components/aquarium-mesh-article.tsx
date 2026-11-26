@@ -27,18 +27,6 @@ export function AquariumMeshArticle() {
           A practical look at how a fish tank lid can help protect jump-prone fish, what a mesh aquarium lid changes, and
           how to choose a fish tank cover or aquarium cover that fits your setup.
         </p>
-        <p className="text-sm text-muted-foreground">
-          English adaptation of a guide first published by{' '}
-          <a
-            href="https://guppytw.com/%E9%AD%9A%E7%BC%B8%E5%8A%A0%E8%A3%9D%E9%98%B2%E8%B7%B3%E7%B6%B2%EF%BC%8C%E6%9C%89%E4%BB%80%E9%BA%BC%E5%84%AA%E7%BC%BA%E9%BB%9E"
-            target="_blank"
-            rel="noopener noreferrer"
-            className="underline underline-offset-4 transition-colors hover:text-primary"
-          >
-            Taiwan Guppy
-          </a>{' '}
-          on September 19, 2026.
-        </p>
       </header>
 
       <Image
@@ -127,8 +115,8 @@ export function AquariumMeshArticle() {
               <li>
                 <strong className="text-foreground">Match the openings to your fish.</strong> Very small openings can
                 collect debris or reduce light; openings that are too large may let small fish or fry pass through, or
-                create a place where they can become trapped. The source guide suggests roughly 3–5 mm for guppy tanks,
-                but that is not universal. Check your fish size, fry, and the cover maker&apos;s specifications.
+                create a place where they can become trapped. For guppy tanks, a 3–5 mm opening can be a starting
+                reference, but it is not universal. Check your fish size, fry, and the cover maker&apos;s specifications.
               </li>
               <li>
                 <strong className="text-foreground">Choose aquarium-suitable materials.</strong> Look for durable
@@ -165,16 +153,6 @@ export function AquariumMeshArticle() {
             .
           </p>
 
-          <p className="border-t border-border pt-6 text-sm leading-relaxed">
-            Source: <a
-              href="https://guppytw.com/%E9%AD%9A%E7%BC%B8%E5%8A%A0%E8%A3%9D%E9%98%B2%E8%B7%B3%E7%B6%B2%EF%BC%8C%E6%9C%89%E4%BB%80%E9%BA%BC%E5%84%AA%E7%BC%BA%E9%BB%9E"
-              target="_blank"
-              rel="noopener noreferrer"
-              className="underline underline-offset-4 hover:text-foreground"
-            >
-              “What Are the Pros and Cons of Adding a Jump Guard to an Aquarium?” — Taiwan Guppy
-            </a>
-          </p>
         </div>
 
       </div>

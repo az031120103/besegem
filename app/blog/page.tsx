@@ -11,7 +11,7 @@ export const metadata: Metadata = {
   keywords: ['fish tank lid', 'aquarium lid', 'fish tank cover', 'aquarium cover', 'aquarium care'],
 }
 
-const articleHref = '/blog/aquarium-mesh-cover-pros-cons'
+const articleHref = '/blog/aquarium-mesh-cover-pros-cons.html'
 
 export default function BlogPage() {
   return (

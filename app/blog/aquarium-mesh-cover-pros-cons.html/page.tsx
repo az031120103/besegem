@@ -3,6 +3,8 @@ import { AquariumMeshArticle } from '@/components/aquarium-mesh-article'
 import { SiteFooter } from '@/components/site-footer'
 import { SiteHeader } from '@/components/site-header'
 
+export const dynamic = 'force-static'
+
 export const metadata: Metadata = {
   title: 'Do Fish Need a Jump Guard? Pros & Cons | BESEGEM',
   description:
