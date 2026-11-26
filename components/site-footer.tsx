@@ -21,8 +21,11 @@ export function SiteFooter() {
               </a>
               <div className="inline-flex items-start gap-2 md:justify-end" aria-label="Business address">
                 <MapPin className="mt-0.5 size-4 shrink-0" aria-hidden="true" />
-                <span className="leading-tight">13162 Judith Street<br />Baldwin Park, CA 91706-5841</span>
+                <span className="leading-tight">13162 Judith Street<br />Baldwin Park, CA 91706</span>
               </div>
+              <a href="/blog" className="transition-colors hover:text-background">
+                Blog
+              </a>
             </div>
             <a
               href={AMAZON_URL}

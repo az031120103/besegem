@@ -1,19 +1,20 @@
 import { AMAZON_URL } from '@/lib/links'
 
 const links = [
-  { href: '#versions', label: 'Versions' },
-  { href: '#reviews', label: 'Reviews' },
-  { href: '#features', label: 'Features' },
-  { href: '#install', label: 'Install' },
-  { href: '#specs', label: 'Fit & Kit' },
-  { href: '#faq', label: 'FAQ' },
+  { href: '/#versions', label: 'Versions' },
+  { href: '/#reviews', label: 'Reviews' },
+  { href: '/#features', label: 'Features' },
+  { href: '/#install', label: 'Install' },
+  { href: '/#specs', label: 'Fit & Kit' },
+  { href: '/#faq', label: 'FAQ' },
+  { href: '/blog', label: 'Blog' },
 ]
 
 export function SiteHeader() {
   return (
     <header className="sticky top-0 z-40 border-b border-border/70 bg-background/85 backdrop-blur">
       <div className="mx-auto flex h-16 max-w-6xl items-center justify-between px-5">
-        <a href="#" className="flex items-center gap-2" aria-label="BESEGEM home">
+        <a href="/" className="flex items-center gap-2" aria-label="BESEGEM home">
           <span className="mesh size-7 rounded-md bg-primary text-primary-foreground/40" aria-hidden="true" />
           <span className="text-lg font-extrabold tracking-tight">BESEGEM</span>
         </a>
@@ -28,6 +29,9 @@ export function SiteHeader() {
             ))}
           </ul>
         </nav>
+        <a href="/blog" className="rounded-full px-3 py-2 text-sm font-medium text-muted-foreground transition-colors hover:text-foreground md:hidden">
+          Blog
+        </a>
         <a
           href={AMAZON_URL}
           target="_blank"
