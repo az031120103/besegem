@@ -2,6 +2,7 @@ import { AMAZON_URL } from '@/lib/links'
 
 const links = [
   { href: '/#versions', label: 'Versions' },
+  { href: '/products/magnetic-aquarium-mesh-lid', label: 'Product' },
   { href: '/#reviews', label: 'Reviews' },
   { href: '/blog', label: 'Blog' },
   { href: '/#features', label: 'Features' },
@@ -18,7 +19,7 @@ export function SiteHeader() {
           <span className="mesh size-7 rounded-md bg-primary text-primary-foreground/40" aria-hidden="true" />
           <span className="text-lg font-extrabold tracking-tight">BESEGEM</span>
         </a>
-        <nav aria-label="Page sections" className="hidden md:block">
+        <nav aria-label="Main navigation" className="hidden md:block">
           <ul className="flex items-center gap-8 text-sm text-muted-foreground">
             {links.map((l) => (
               <li key={l.href}>
@@ -29,16 +30,23 @@ export function SiteHeader() {
             ))}
           </ul>
         </nav>
-        <a href="/blog" className="rounded-full px-3 py-2 text-sm font-medium text-muted-foreground transition-colors hover:text-foreground md:hidden">
-          Blog
-        </a>
+        <div className="flex items-center gap-1 md:hidden">
+          <a href="/products/magnetic-aquarium-mesh-lid" className="rounded-full px-3 py-2 text-sm font-medium text-muted-foreground transition-colors hover:text-foreground">
+            Product
+          </a>
+          <a href="/blog" className="rounded-full px-3 py-2 text-sm font-medium text-muted-foreground transition-colors hover:text-foreground">
+            Blog
+          </a>
+        </div>
         <a
           href={AMAZON_URL}
           target="_blank"
           rel="noopener noreferrer"
-          className="rounded-full bg-primary px-4 py-2 text-sm font-medium text-primary-foreground transition-opacity hover:opacity-90"
+          aria-label="Shop on Amazon"
+          className="whitespace-nowrap rounded-full bg-primary px-4 py-2 text-sm font-medium text-primary-foreground transition-opacity hover:opacity-90"
         >
-          Shop on Amazon
+          <span className="hidden sm:inline">Shop on Amazon</span>
+          <span className="sm:hidden">Shop</span>
         </a>
       </div>
     </header>

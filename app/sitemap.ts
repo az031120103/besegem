@@ -7,5 +7,6 @@ export default function sitemap(): MetadataRoute.Sitemap {
     { url: `${siteUrl}/` },
     { url: `${siteUrl}/blog` },
     { url: `${siteUrl}/blog/aquarium-mesh-cover-pros-cons.html` },
+    { url: `${siteUrl}/products/magnetic-aquarium-mesh-lid` },
   ]
 }
