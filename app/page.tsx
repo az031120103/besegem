@@ -8,6 +8,13 @@ import { InstallSteps } from '@/components/install-steps'
 import { KitSpecs } from '@/components/kit-specs'
 import { Faq } from '@/components/faq'
 import { SiteFooter } from '@/components/site-footer'
+import type { Metadata } from 'next'
+
+export const metadata: Metadata = {
+  alternates: {
+    canonical: '/',
+  },
+}
 
 export default function Page() {
   return (

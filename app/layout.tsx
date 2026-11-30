@@ -16,6 +16,7 @@ const geistMono = Geist_Mono({
 })
 
 export const metadata: Metadata = {
+  metadataBase: new URL('https://www.besegem.com'),
   title: 'BESEGEM Aquarium Lid & Fish Tank Cover | Magnetic Mesh Cover',
   description:
     'Shop the BESEGEM aquarium lid, fish tank lid and aquarium cover with soft anti-jump mesh, magnetic strips and an optional feeding window. A cut-to-fit aquarium mesh cover for a range of fish tanks.',

@@ -10,6 +10,9 @@ export const metadata: Metadata = {
   description:
     'Learn the benefits and trade-offs of a fish tank lid, aquarium lid, fish tank cover, or aquarium cover, with practical mesh, fit, and maintenance tips.',
   keywords: ['fish tank lid', 'aquarium lid', 'fish tank cover', 'aquarium cover', 'jump guard mesh'],
+  alternates: {
+    canonical: '/blog/aquarium-mesh-cover-pros-cons.html',
+  },
   openGraph: {
     title: 'Do Fish Need a Jump Guard? Pros and Cons of an Aquarium Mesh Cover',
     description:

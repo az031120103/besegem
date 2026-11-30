@@ -9,6 +9,9 @@ export const metadata: Metadata = {
   description:
     'Practical aquarium care guides on choosing a fish tank lid, aquarium lid, fish tank cover, and aquarium cover.',
   keywords: ['fish tank lid', 'aquarium lid', 'fish tank cover', 'aquarium cover', 'aquarium care'],
+  alternates: {
+    canonical: '/blog',
+  },
 }
 
 const articleHref = '/blog/aquarium-mesh-cover-pros-cons.html'
