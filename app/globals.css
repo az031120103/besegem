@@ -8,6 +8,7 @@
   --font-sans: var(--font-bricolage), system-ui, sans-serif;
   --font-mono: var(--font-geist-mono), ui-monospace, monospace;
   --color-ring: var(--ring);
+  --color-primary-text: var(--primary-text);
   --color-input: var(--input);
   --color-border: var(--border);
   --color-destructive: var(--destructive);
@@ -42,6 +43,7 @@
   --popover: #ffffff;
   --popover-foreground: #171717;
   --primary: #ff6900;
+  --primary-text: #9c3d00;
   --primary-foreground: #171717;
   --secondary: #f1e9e2;
   --secondary-foreground: #171717;

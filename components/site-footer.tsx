@@ -19,10 +19,10 @@ export function SiteFooter() {
                 <Mail className="size-4 shrink-0" aria-hidden="true" />
                 <span>support@besegem.com</span>
               </a>
-              <div className="inline-flex items-start gap-2 md:justify-end" aria-label="Business address">
+              <address className="inline-flex items-start gap-2 not-italic md:justify-end">
                 <MapPin className="mt-0.5 size-4 shrink-0" aria-hidden="true" />
                 <span className="leading-tight">13162 Judith Street<br />Baldwin Park, CA</span>
-              </div>
+              </address>
             </div>
             <a
               href={AMAZON_URL}

@@ -139,7 +139,7 @@ export function MagneticAquariumMeshLidPage() {
         <section className="border-b border-border">
           <div className="mx-auto grid max-w-6xl items-center gap-10 px-5 py-12 md:grid-cols-[1.05fr_1fr] md:py-20">
             <div className="flex flex-col items-start gap-6">
-              <p className="font-mono text-xs uppercase tracking-[0.25em] text-primary">BESEGEM Product Guide</p>
+              <p className="font-mono text-xs uppercase tracking-[0.25em] text-primary-text">BESEGEM Product Guide</p>
               <h1 className="text-4xl font-extrabold leading-tight tracking-tight text-balance md:text-6xl">
                 Magnetic Aquarium Mesh Lid
               </h1>
@@ -174,6 +174,7 @@ export function MagneticAquariumMeshLidPage() {
               alt="BESEGEM magnetic aquarium mesh lid with its feeding window open"
               width={1024}
               height={1024}
+              sizes="(max-width: 768px) calc(100vw - 2.5rem), 45vw"
               priority
               className="aspect-square w-full rounded-2xl object-cover"
             />
@@ -183,7 +184,7 @@ export function MagneticAquariumMeshLidPage() {
         <section id="versions" aria-labelledby="versions-title" className="scroll-mt-20">
           <div className="mx-auto flex max-w-6xl flex-col gap-8 px-5 py-16 md:py-20">
             <div className="max-w-2xl">
-              <p className="font-mono text-xs uppercase tracking-[0.25em] text-primary">Choose a version</p>
+              <p className="font-mono text-xs uppercase tracking-[0.25em] text-primary-text">Choose a version</p>
               <h2 id="versions-title" className="mt-3 text-3xl font-extrabold tracking-tight md:text-4xl">
                 One magnetic fit kit, two feeding options.
               </h2>
@@ -191,13 +192,15 @@ export function MagneticAquariumMeshLidPage() {
             <div className="grid gap-6 md:grid-cols-2">
               {versions.map((version) => (
                 <article key={version.title} className="flex flex-col overflow-hidden rounded-2xl border border-border bg-card">
-                  <Image
-                    src={version.image}
-                    alt={version.alt}
-                    width={1024}
-                    height={1024}
-                    className="aspect-[16/10] w-full object-cover"
-                  />
+                  <div className="relative aspect-[16/10] w-full">
+                    <Image
+                      src={version.image}
+                      alt={version.alt}
+                      fill
+                      sizes="(max-width: 768px) calc(100vw - 2.5rem), 50vw"
+                      className="object-cover"
+                    />
+                  </div>
                   <div className="flex flex-1 flex-col items-start gap-4 p-6 md:p-8">
                     <h3 className="text-2xl font-extrabold tracking-tight">{version.title}</h3>
                     <p className="leading-relaxed text-muted-foreground">{version.description}</p>
@@ -221,14 +224,18 @@ export function MagneticAquariumMeshLidPage() {
           <div className="mx-auto grid max-w-6xl gap-10 px-5 py-16 md:grid-cols-2 md:py-20">
             <div className="flex flex-col gap-6">
               <div>
-                <p className="font-mono text-xs uppercase tracking-[0.25em] text-primary">Fit and materials</p>
+                <p className="font-mono text-xs uppercase tracking-[0.25em] text-primary-text">Fit and materials</p>
                 <h2 id="fit-title" className="mt-3 text-3xl font-extrabold tracking-tight md:text-4xl">
                   Check the tank before choosing a size.
                 </h2>
               </div>
               <p className="leading-relaxed text-muted-foreground">
                 The mesh is designed to be trimmed to fit. Measure the outside perimeter of your aquarium and compare it
-                with the current product listing, especially around filters, cables, and other equipment.
+                with the current product listing, especially around filters, cables, and other equipment. Follow the{' '}
+                <Link href="/blog/how-to-measure-an-aquarium-for-a-mesh-lid.html" className="font-semibold text-primary-text underline underline-offset-4">
+                  step-by-step aquarium measurement guide
+                </Link>{' '}
+                before cutting.
               </p>
               <dl className="divide-y divide-border border-y border-border">
                 <div className="flex justify-between gap-4 py-3"><dt className="text-muted-foreground">Material</dt><dd className="text-right font-medium">Nylon mesh</dd></div>
@@ -253,13 +260,13 @@ export function MagneticAquariumMeshLidPage() {
 
             <div className="flex flex-col gap-6 rounded-2xl bg-background p-6 md:p-8">
               <div>
-                <p className="font-mono text-xs uppercase tracking-[0.25em] text-primary">Included in the kit</p>
+                <p className="font-mono text-xs uppercase tracking-[0.25em] text-primary-text">Included in the kit</p>
                 <h3 className="mt-3 text-2xl font-extrabold tracking-tight">The parts for a magnetic fit.</h3>
               </div>
               <ul className="flex flex-col gap-4">
                 {kitItems.map((item) => (
                   <li key={item} className="flex items-start gap-3">
-                    <Check className="mt-1 size-4 shrink-0 text-primary" aria-hidden="true" />
+                    <Check className="mt-1 size-4 shrink-0 text-primary-text" aria-hidden="true" />
                     <span>{item}</span>
                   </li>
                 ))}
@@ -278,17 +285,18 @@ export function MagneticAquariumMeshLidPage() {
               alt="A hand lifting the corner of a magnetic mesh aquarium cover"
               width={1024}
               height={1024}
+              sizes="(max-width: 768px) calc(100vw - 2.5rem), 48vw"
               className="aspect-square w-full rounded-2xl object-cover"
             />
             <div>
-              <p className="font-mono text-xs uppercase tracking-[0.25em] text-primary">Installation overview</p>
+              <p className="font-mono text-xs uppercase tracking-[0.25em] text-primary-text">Installation overview</p>
               <h2 id="installation-title" className="mt-3 text-3xl font-extrabold tracking-tight md:text-4xl">
                 Install, secure, then trim.
               </h2>
               <ol className="mt-6 divide-y divide-border border-y border-border">
                 {installSteps.map((step, index) => (
                   <li key={step} className="flex gap-4 py-4">
-                    <span className="font-mono text-sm font-semibold text-primary" aria-hidden="true">
+                    <span className="font-mono text-sm font-semibold text-primary-text" aria-hidden="true">
                       {String(index + 1).padStart(2, '0')}
                     </span>
                     <span className="leading-relaxed">{step}</span>
@@ -301,7 +309,7 @@ export function MagneticAquariumMeshLidPage() {
 
         <section aria-labelledby="questions-title" className="border-t border-border bg-card">
           <div className="mx-auto max-w-4xl px-5 py-16 md:py-20">
-            <p className="font-mono text-xs uppercase tracking-[0.25em] text-primary">Product questions</p>
+            <p className="font-mono text-xs uppercase tracking-[0.25em] text-primary-text">Product questions</p>
             <h2 id="questions-title" className="mt-3 text-3xl font-extrabold tracking-tight md:text-4xl">
               Before you order
             </h2>
@@ -333,6 +341,33 @@ export function MagneticAquariumMeshLidPage() {
                   measurements with the current size details on the product listing before ordering.
                 </p>
               </details>
+            </div>
+          </div>
+        </section>
+
+        <section aria-labelledby="related-guides-title" className="border-t border-border bg-background">
+          <div className="mx-auto max-w-6xl px-5 py-16 md:py-20">
+            <p className="font-mono text-xs uppercase tracking-[0.25em] text-primary-text">Aquarium care guides</p>
+            <h2 id="related-guides-title" className="mt-3 text-3xl font-extrabold tracking-tight md:text-4xl">
+              Get the fit right and understand the risk.
+            </h2>
+            <div className="mt-6 grid gap-4 md:grid-cols-2">
+              <article className="rounded-2xl border border-border bg-card p-6">
+                <h3 className="text-xl font-bold">
+                  <Link href="/blog/how-to-measure-an-aquarium-for-a-mesh-lid.html" className="transition-colors hover:text-primary-text">
+                    How to measure an aquarium for a mesh lid
+                  </Link>
+                </h3>
+                <p className="mt-2 leading-relaxed text-muted-foreground">Record the outside footprint and plan for filters, cables, and other equipment before trimming.</p>
+              </article>
+              <article className="rounded-2xl border border-border bg-card p-6">
+                <h3 className="text-xl font-bold">
+                  <Link href="/blog/why-do-fish-jump-out-of-aquariums.html" className="transition-colors hover:text-primary-text">
+                    Why do fish jump out of aquariums?
+                  </Link>
+                </h3>
+                <p className="mt-2 leading-relaxed text-muted-foreground">A practical checklist for investigating behavior and reducing escape routes without overpromising what a cover can do.</p>
+              </article>
             </div>
           </div>
         </section>

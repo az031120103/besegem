@@ -39,7 +39,7 @@ const buyerPhotos = [
 
 function FiveStars() {
   return (
-    <div className="flex gap-0.5" aria-label="5 out of 5 stars">
+    <div className="flex gap-0.5" role="img" aria-label="5 out of 5 stars">
       {Array.from({ length: 5 }, (_, index) => (
         <Star key={index} className="size-4 fill-accent text-accent" aria-hidden="true" />
       ))}
@@ -70,7 +70,7 @@ export function CustomerReviews() {
       <div className="mx-auto flex max-w-6xl flex-col gap-10 px-5 py-20 md:py-28">
         <div className="flex flex-col justify-between gap-6 md:flex-row md:items-end">
           <div className="flex max-w-2xl flex-col gap-3">
-            <p className="font-mono text-xs uppercase tracking-[0.25em] text-primary">Customer reviews</p>
+            <p className="font-mono text-xs uppercase tracking-[0.25em] text-primary-text">Customer reviews</p>
             <h2 className="text-3xl font-extrabold leading-tight tracking-tight text-balance md:text-5xl">
               Real setups. Real feedback.
             </h2>

@@ -50,13 +50,15 @@ export function Features() {
 
         <div className="grid gap-10 md:grid-cols-[1fr_1.2fr] md:gap-14">
           <figure className="flex flex-col gap-3">
-            <Image
-              src="/images/aquarium-panorama.png"
-              alt="Full view of a planted aquarium with fish and a discreet mesh cover"
-              width={1536}
-              height={1024}
-              className="aspect-[4/3] w-full rounded-2xl object-cover"
-            />
+            <div className="relative aspect-[4/3] w-full overflow-hidden rounded-2xl">
+              <Image
+                src="/images/aquarium-panorama.png"
+                alt="Full view of a planted aquarium with fish and a discreet mesh cover"
+                fill
+                sizes="(max-width: 768px) calc(100vw - 2.5rem), 48vw"
+                className="object-cover"
+              />
+            </div>
             <figcaption className="font-mono text-xs text-muted-foreground">
               Magnetic strip + grooved strip lock the mesh in place
             </figcaption>
@@ -65,7 +67,7 @@ export function Features() {
           <ul className="grid content-start gap-x-8 gap-y-10 sm:grid-cols-2">
             {features.map(({ icon: Icon, title, body }) => (
               <li key={title} className="flex flex-col gap-3">
-                <span className="flex size-10 items-center justify-center rounded-lg bg-secondary text-primary">
+                <span className="flex size-10 items-center justify-center rounded-lg bg-secondary text-primary-text">
                   <Icon className="size-5" aria-hidden="true" />
                 </span>
                 <h3 className="text-lg font-bold">{title}</h3>

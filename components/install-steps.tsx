@@ -28,6 +28,7 @@ export function InstallSteps() {
           alt="A hand lifting the corner of a magnetic mesh aquarium cover"
           width={1024}
           height={1024}
+          sizes="(max-width: 768px) calc(100vw - 2.5rem), 48vw"
           className="order-last aspect-square w-full rounded-2xl object-cover md:order-first"
         />
         <div className="flex flex-col gap-8">
@@ -43,7 +44,7 @@ export function InstallSteps() {
           <ol className="flex flex-col">
             {steps.map((s, i) => (
               <li key={s.title} className="flex gap-5 border-t border-foreground/10 py-5 last:border-b">
-                <span className="font-mono text-sm text-accent" aria-hidden="true">
+                <span className="font-mono text-sm text-primary-text" aria-hidden="true">
                   {String(i + 1).padStart(2, '0')}
                 </span>
                 <div className="flex flex-col gap-1">

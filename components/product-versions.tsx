@@ -20,13 +20,13 @@ export function ProductVersions() {
 
         <div className="grid gap-6 md:grid-cols-[1.35fr_1fr]">
           <article className="flex flex-col overflow-hidden rounded-2xl bg-primary text-primary-foreground">
-            <div className="relative">
+            <div className="relative aspect-[16/10]">
               <Image
                 src="/images/feeding-window.png"
                 alt="Mesh aquarium lid with its feeding window open"
-                width={1024}
-                height={1024}
-                className="aspect-[16/10] w-full object-cover"
+                fill
+                sizes="(max-width: 768px) calc(100vw - 2.5rem), 58vw"
+                className="object-cover"
               />
               <span className="absolute top-4 left-4 rounded-full bg-accent px-3 py-1 text-xs font-bold uppercase tracking-wider text-accent-foreground">
                 Recommended
@@ -35,7 +35,7 @@ export function ProductVersions() {
             <div className="flex flex-1 flex-col gap-6 p-6 md:p-8">
               <div className="flex flex-col gap-2">
                 <h3 className="text-2xl font-extrabold tracking-tight">With Feeding Window</h3>
-                <p className="leading-relaxed text-primary-foreground/80 text-pretty">
+                <p className="leading-relaxed text-primary-foreground text-pretty">
                   Open the window, drop in food or dose fertilizer, then close it. The lid stays on and helps keep fish inside.
                 </p>
               </div>
@@ -45,7 +45,7 @@ export function ProductVersions() {
                   Built-in feeding window
                 </li>
                 {shared.map((s) => (
-                  <li key={s} className="flex items-start gap-2 text-primary-foreground/85">
+                  <li key={s} className="flex items-start gap-2 text-primary-foreground">
                     <Check className="mt-0.5 size-4 shrink-0 text-accent" aria-hidden="true" />
                     {s}
                   </li>
@@ -55,7 +55,7 @@ export function ProductVersions() {
                 href={AMAZON_FEEDING_WINDOW_URL}
                 target="_blank"
                 rel="noopener noreferrer"
-                className="mt-auto flex h-14 items-center justify-center gap-2 rounded-full border-2 border-white bg-white px-5 font-bold text-primary shadow-[0_4px_0_0_rgba(23,23,23,0.22)] transition-all hover:-translate-y-0.5 hover:bg-secondary hover:shadow-[0_6px_0_0_rgba(23,23,23,0.22)] focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-white"
+                className="mt-auto flex h-14 items-center justify-center gap-2 rounded-full border-2 border-white bg-white px-5 font-bold text-primary-text shadow-[0_4px_0_0_rgba(23,23,23,0.22)] transition-all hover:-translate-y-0.5 hover:bg-secondary hover:shadow-[0_6px_0_0_rgba(23,23,23,0.22)] focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-white"
               >
                 Buy with Feeding Window on Amazon
                 <ArrowUpRight className="size-5 shrink-0" aria-hidden="true" />
@@ -64,13 +64,15 @@ export function ProductVersions() {
           </article>
 
           <article className="flex flex-col overflow-hidden rounded-2xl border border-border bg-card">
-            <Image
-              src="/images/no-window.png"
-              alt="Aquarium fully covered by a seamless magnetic mesh lid without a feeding window"
-              width={1024}
-              height={1024}
-              className="aspect-[16/10] w-full object-cover"
-            />
+            <div className="relative aspect-[16/10]">
+              <Image
+                src="/images/no-window.png"
+                alt="Aquarium fully covered by a seamless magnetic mesh lid without a feeding window"
+                fill
+                sizes="(max-width: 768px) calc(100vw - 2.5rem), 42vw"
+                className="object-cover"
+              />
+            </div>
             <div className="flex flex-1 flex-col gap-6 p-6 md:p-8">
               <div className="flex flex-col gap-2">
                 <h3 className="text-2xl font-extrabold tracking-tight">Classic, no window</h3>
@@ -86,7 +88,7 @@ export function ProductVersions() {
                 </li>
                 {shared.map((s) => (
                   <li key={s} className="flex items-start gap-2">
-                    <Check className="mt-0.5 size-4 shrink-0 text-primary" aria-hidden="true" />
+                    <Check className="mt-0.5 size-4 shrink-0 text-primary-text" aria-hidden="true" />
                     {s}
                   </li>
                 ))}

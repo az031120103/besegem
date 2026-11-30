@@ -27,7 +27,7 @@ export function KitSpecs() {
       <div className="mx-auto grid max-w-6xl gap-12 px-5 py-20 md:grid-cols-2 md:py-28">
         <div className="flex flex-col gap-8">
           <div className="flex flex-col gap-3">
-            <p className="font-mono text-xs uppercase tracking-[0.25em] text-primary">Tank sizes</p>
+            <p className="font-mono text-xs uppercase tracking-[0.25em] text-primary-text">Tank sizes</p>
             <h2 className="text-3xl font-extrabold leading-tight tracking-tight text-balance md:text-5xl">
               A fit for your tank—and room to grow.
             </h2>
@@ -46,7 +46,7 @@ export function KitSpecs() {
               >
                 <span className="font-mono text-lg font-semibold">{size.label}</span>
                 <span
-                  className={`text-xs font-semibold ${size.available ? 'text-primary' : 'text-muted-foreground'}`}
+                  className={`text-xs font-semibold ${size.available ? 'text-primary-text' : 'text-muted-foreground'}`}
                 >
                   {size.status}
                 </span>
@@ -77,7 +77,7 @@ export function KitSpecs() {
             {kit.map((item) => (
               <li key={item.item} className="flex items-start gap-4">
                 <span className="mesh flex size-12 shrink-0 items-center justify-center rounded-lg bg-secondary text-primary/15">
-                  <span className="font-mono text-lg font-medium text-primary">{`×${item.qty}`}</span>
+                  <span className="font-mono text-lg font-medium text-primary-text">{`×${item.qty}`}</span>
                 </span>
                 <div className="flex flex-col gap-0.5">
                   <span className="font-bold">{item.item}</span>

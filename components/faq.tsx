@@ -38,7 +38,7 @@ export function Faq() {
               <summary className="flex cursor-pointer list-none items-center justify-between gap-4 text-lg font-bold [&::-webkit-details-marker]:hidden">
                 {f.q}
                 <Plus
-                  className="size-5 shrink-0 text-primary transition-transform group-open:rotate-45"
+                  className="size-5 shrink-0 text-primary-text transition-transform group-open:rotate-45"
                   aria-hidden="true"
                 />
               </summary>

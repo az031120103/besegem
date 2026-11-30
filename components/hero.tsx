@@ -6,7 +6,7 @@ export function Hero() {
     <section className="relative overflow-hidden">
       <div className="mx-auto grid max-w-6xl items-center gap-10 px-5 pt-12 pb-16 md:grid-cols-[1.05fr_1fr] md:pt-20 md:pb-24">
         <div className="flex flex-col gap-6">
-          <p className="rise font-mono text-xs uppercase tracking-[0.25em] text-primary">
+          <p className="rise font-mono text-xs uppercase tracking-[0.25em] text-primary-text">
             Magnetic Anti-Jump Mesh Cover
           </p>
           <h1
@@ -51,6 +51,7 @@ export function Hero() {
             alt="Fish flakes dropped through the open feeding window of a magnetic mesh aquarium lid, with tetras below"
             width={1024}
             height={1024}
+            sizes="(max-width: 768px) calc(100vw - 2.5rem), 45vw"
             priority
             className="relative aspect-square w-full rounded-2xl object-cover"
           />

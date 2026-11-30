@@ -19,7 +19,7 @@ export function AquariumMeshArticle() {
       </nav>
 
       <header className="mb-8 flex flex-col gap-5">
-        <p className="font-mono text-xs uppercase tracking-[0.25em] text-primary">Aquarium care guide</p>
+        <p className="font-mono text-xs uppercase tracking-[0.25em] text-primary-text">Aquarium care guide</p>
         <h1 className="text-4xl font-extrabold leading-[1.08] tracking-tight text-balance md:text-6xl">
           Do Fish Need a Jump Guard? Pros and Cons of an Aquarium Mesh Cover
         </h1>
@@ -29,14 +29,16 @@ export function AquariumMeshArticle() {
         </p>
       </header>
 
-      <Image
-        src="/images/feeding-window.png"
-        alt="A fitted mesh aquarium lid with an open feeding window above a fish tank"
-        width={1024}
-        height={1024}
-        priority
-        className="mb-10 aspect-[16/9] w-full rounded-2xl object-cover"
-      />
+      <div className="relative mb-10 aspect-[16/9] overflow-hidden rounded-2xl">
+        <Image
+          src="/images/feeding-window.png"
+          alt="A fitted mesh aquarium lid with an open feeding window above a fish tank"
+          fill
+          sizes="(max-width: 768px) calc(100vw - 2.5rem), 56rem"
+          priority
+          className="object-cover"
+        />
+      </div>
 
       <div className="grid gap-8 md:grid-cols-[minmax(0,1fr)_15rem]">
         <nav
@@ -47,7 +49,7 @@ export function AquariumMeshArticle() {
           <ul className="mt-3 flex flex-col gap-3 text-sm">
             {contents.map((item) => (
               <li key={item.id}>
-                <a href={`#${item.id}`} className="text-muted-foreground transition-colors hover:text-primary">
+                <a href={`#${item.id}`} className="text-muted-foreground transition-colors hover:text-primary-text">
                   {item.label}
                 </a>
               </li>
@@ -65,7 +67,7 @@ export function AquariumMeshArticle() {
             <h2 className="text-2xl font-extrabold leading-tight tracking-tight text-foreground md:text-3xl">
               Benefits of adding a mesh lid
             </h2>
-            <ul className="list-disc space-y-3 pl-6 marker:text-primary">
+            <ul className="list-disc space-y-3 pl-6 marker:text-primary-text">
               <li>
                 <strong className="text-foreground">Helps keep jumpers inside.</strong> A well-fitted fish tank lid can
                 act as a physical barrier for fish that launch out of open-top aquariums. Check the edges and any gaps
@@ -88,7 +90,7 @@ export function AquariumMeshArticle() {
             <h2 className="text-2xl font-extrabold leading-tight tracking-tight text-foreground md:text-3xl">
               Things to consider before installing one
             </h2>
-            <ul className="list-disc space-y-3 pl-6 marker:text-primary">
+            <ul className="list-disc space-y-3 pl-6 marker:text-primary-text">
               <li>
                 <strong className="text-foreground">Daily access takes planning.</strong> Feeding, pruning plants,
                 catching a fish, or changing water may require opening or lifting part of the cover. A feeding hatch can
@@ -111,7 +113,7 @@ export function AquariumMeshArticle() {
             <h2 className="text-2xl font-extrabold leading-tight tracking-tight text-foreground md:text-3xl">
               How to choose a fish tank cover
             </h2>
-            <ol className="list-decimal space-y-4 pl-6 marker:font-semibold marker:text-primary">
+            <ol className="list-decimal space-y-4 pl-6 marker:font-semibold marker:text-primary-text">
               <li>
                 <strong className="text-foreground">Match the openings to your fish.</strong> Very small openings can
                 collect debris or reduce light; openings that are too large may let small fish or fry pass through, or
@@ -147,12 +149,20 @@ export function AquariumMeshArticle() {
             The right aquarium lid balances protection with access, airflow, and light. Measure your tank before you buy,
             follow the manufacturer&apos;s installation instructions, and inspect the fit after setup. If you are comparing
             styles, explore the{' '}
-            <Link href="/#versions" className="font-semibold text-primary underline underline-offset-4">
+            <Link href="/#versions" className="font-semibold text-primary-text underline underline-offset-4">
               BESEGEM fish tank lid options
             </Link>
             .
           </p>
 
+          <section aria-labelledby="related-guides-title" className="rounded-2xl border border-border bg-card p-6">
+            <h2 id="related-guides-title" className="text-xl font-extrabold text-foreground">Related aquarium guides</h2>
+            <ul className="mt-3 flex flex-col gap-2 text-sm">
+              <li><Link href="/blog/why-do-fish-jump-out-of-aquariums.html" className="font-semibold text-primary-text underline underline-offset-4">Why fish jump out of aquariums</Link></li>
+              <li><Link href="/blog/how-to-measure-an-aquarium-for-a-mesh-lid.html" className="font-semibold text-primary-text underline underline-offset-4">How to measure an aquarium for a mesh lid</Link></li>
+              <li><Link href="/products/magnetic-aquarium-mesh-lid" className="font-semibold text-primary-text underline underline-offset-4">BESEGEM magnetic aquarium mesh lid product guide</Link></li>
+            </ul>
+          </section>
         </div>
 
       </div>
