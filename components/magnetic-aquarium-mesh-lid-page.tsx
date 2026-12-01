@@ -21,7 +21,7 @@ const structuredData = {
     {
       '@type': 'Product',
       '@id': `${productUrl}#product`,
-      name: 'BESEGEM 75-Gallon Magnetic Aquarium Mesh Lid with Feeding Window',
+      name: 'BESEGEM Magnetic Aquarium Mesh Lid with Feeding Window',
       sku: 'B0H97H9M92',
       productID: 'B0H97H9M92',
       description:
@@ -126,7 +126,7 @@ export function MagneticAquariumMeshLidPage() {
             <div className="flex flex-col items-start gap-6">
               <p className="font-mono text-xs uppercase tracking-[0.25em] text-primary-text">BESEGEM Product Guide</p>
               <h1 className="text-4xl font-extrabold leading-tight tracking-tight text-balance md:text-6xl">
-                75-Gallon Magnetic Aquarium Mesh Lid with Feeding Window
+                Magnetic Aquarium Mesh Lid with Feeding Window
               </h1>
               <p className="max-w-xl text-lg leading-relaxed text-muted-foreground text-pretty">
                 A cut-to-fit black nylon mesh aquarium cover with a built-in feeding opening and magnetic fit kit. Designed to fit multiple aquarium sizes.
