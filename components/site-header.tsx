@@ -19,7 +19,7 @@ export function SiteHeader() {
           <span className="mesh size-7 rounded-md bg-primary text-primary-foreground/40" aria-hidden="true" />
           <span className="text-lg font-extrabold tracking-tight">BESEGEM</span>
         </a>
-        <nav aria-label="Main navigation" className="hidden md:block">
+        <nav aria-label="Main navigation" className="hidden lg:block">
           <ul className="flex items-center gap-8 text-sm text-muted-foreground">
             {links.map((l) => (
               <li key={l.href}>
@@ -30,7 +30,7 @@ export function SiteHeader() {
             ))}
           </ul>
         </nav>
-        <div className="flex items-center gap-1 md:hidden">
+        <div className="flex items-center gap-1 lg:hidden">
           <a href="/products/magnetic-aquarium-mesh-lid" className="rounded-full px-3 py-2 text-sm font-medium text-muted-foreground transition-colors hover:text-foreground">
             Product
           </a>

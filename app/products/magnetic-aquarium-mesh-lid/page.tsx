@@ -4,16 +4,16 @@ import { MagneticAquariumMeshLidPage } from '@/components/magnetic-aquarium-mesh
 const pageUrl = 'https://www.besegem.com/products/magnetic-aquarium-mesh-lid'
 
 export const metadata: Metadata = {
-  title: 'Magnetic Aquarium Mesh Lid | BESEGEM',
+  title: '75-Gallon Magnetic Aquarium Mesh Lid with Feeding Window | BESEGEM',
   description:
-    'Compare BESEGEM magnetic aquarium mesh lid versions, review the included fit kit, and check tank measurements before ordering.',
+    'Shop the BESEGEM 75-gallon magnetic aquarium mesh lid with feeding window. View price, customer rating, listed inventory, and Amazon availability.',
   alternates: {
     canonical: pageUrl,
   },
   openGraph: {
-    title: 'Magnetic Aquarium Mesh Lid | BESEGEM',
+    title: '75-Gallon Magnetic Aquarium Mesh Lid with Feeding Window | BESEGEM',
     description:
-      'Compare feeding-window and classic magnetic mesh aquarium covers, with fit and installation details.',
+      'BESEGEM cut-to-fit magnetic aquarium mesh lid with built-in feeding window, customer rating, price, and availability details.',
     url: pageUrl,
     type: 'website',
     images: [

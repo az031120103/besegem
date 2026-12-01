@@ -1,11 +1,7 @@
 import Image from 'next/image'
 import Link from 'next/link'
 import { ArrowUpRight, Check } from 'lucide-react'
-import {
-  AMAZON_CLASSIC_URL,
-  AMAZON_FEEDING_WINDOW_URL,
-  AMAZON_SIZE_RANGE_URL,
-} from '@/lib/links'
+import { AMAZON_FEEDING_WINDOW_URL } from '@/lib/links'
 import { SiteFooter } from '@/components/site-footer'
 import { SiteHeader } from '@/components/site-header'
 
@@ -25,22 +21,39 @@ const structuredData = {
     {
       '@type': 'Product',
       '@id': `${productUrl}#product`,
-      name: 'BESEGEM Magnetic Aquarium Mesh Lid',
+      name: 'BESEGEM 75-Gallon Magnetic Aquarium Mesh Lid with Feeding Window',
+      sku: 'B0H97H9M92',
+      productID: 'B0H97H9M92',
       description:
-        'A cut-to-fit black nylon mesh aquarium cover with magnetic strips, available with or without a feeding window.',
-      image: [
-        `${siteUrl}/images/feeding-window.png`,
-        `${siteUrl}/images/no-window.png`,
-      ],
+        'A cut-to-fit black nylon mesh aquarium cover with a built-in feeding window and magnetic fit kit. Designed to fit multiple aquarium sizes.',
+      image: `${siteUrl}/images/feeding-window.png`,
       brand: { '@id': organizationId },
       category: 'Aquarium cover',
       material: 'Nylon mesh',
       color: 'Black',
+      aggregateRating: {
+        '@type': 'AggregateRating',
+        ratingValue: '4.5',
+        reviewCount: '2',
+        bestRating: '5',
+      },
+      offers: {
+        '@type': 'Offer',
+        url: AMAZON_FEEDING_WINDOW_URL,
+        priceCurrency: 'USD',
+        price: '23.90',
+        availability: 'https://schema.org/InStock',
+        inventoryLevel: {
+          '@type': 'QuantitativeValue',
+          value: 100,
+        },
+        itemCondition: 'https://schema.org/NewCondition',
+      },
       additionalProperty: [
         {
           '@type': 'PropertyValue',
-          name: 'Versions',
-          value: 'With or without feeding window',
+          name: 'Feeding access',
+          value: 'Built-in feeding window',
         },
         {
           '@type': 'PropertyValue',
@@ -75,27 +88,6 @@ const structuredData = {
   ],
 }
 
-const versions = [
-  {
-    title: 'With Feeding Window',
-    image: '/images/feeding-window.png',
-    alt: 'Black mesh aquarium lid with the feeding window open',
-    description:
-      'Open the built-in window to feed, then close it while leaving the mesh cover in place.',
-    href: AMAZON_FEEDING_WINDOW_URL,
-    action: 'View Feeding Window version on Amazon',
-  },
-  {
-    title: 'Classic, No Window',
-    image: '/images/no-window.png',
-    alt: 'Aquarium covered by a continuous black mesh lid without a feeding window',
-    description:
-      'A continuous sheet of mesh for people who prefer to lift a corner when feeding.',
-    href: AMAZON_CLASSIC_URL,
-    action: 'View Classic version on Amazon',
-  },
-]
-
 const kitItems = [
   'Soft nylon mesh',
   'Adhesive and grooved magnetic strip set',
@@ -108,13 +100,6 @@ const installSteps = [
   'Place the grooved magnetic strip over it so the strips lock together.',
   'Lay the mesh over the tank and press the plastic strip into the groove.',
   'Fit the four corner buckles and trim excess mesh for a clean edge.',
-]
-
-const sizeRanges = [
-  { range: '10–20 gal', note: 'Listed as available' },
-  { range: '40–75 gal', note: 'Listed as available' },
-  { range: '75–120 gal', note: 'Listed as coming soon' },
-  { range: '120–220 gal', note: 'Listed as coming soon' },
 ]
 
 export function MagneticAquariumMeshLidPage() {
@@ -141,12 +126,17 @@ export function MagneticAquariumMeshLidPage() {
             <div className="flex flex-col items-start gap-6">
               <p className="font-mono text-xs uppercase tracking-[0.25em] text-primary-text">BESEGEM Product Guide</p>
               <h1 className="text-4xl font-extrabold leading-tight tracking-tight text-balance md:text-6xl">
-                Magnetic Aquarium Mesh Lid
+                75-Gallon Magnetic Aquarium Mesh Lid with Feeding Window
               </h1>
               <p className="max-w-xl text-lg leading-relaxed text-muted-foreground text-pretty">
-                A black nylon mesh cover with a magnetic fit kit. Choose a built-in feeding window or one continuous
-                sheet of mesh, then measure your tank and check the current size options before ordering.
+                A cut-to-fit black nylon mesh aquarium cover with a built-in feeding opening and magnetic fit kit. Designed to fit multiple aquarium sizes.
               </p>
+              <dl className="grid w-full max-w-xl grid-cols-2 gap-3 rounded-2xl border border-border bg-card p-4 sm:grid-cols-3">
+                <div><dt className="text-sm text-muted-foreground">Amazon price</dt><dd className="mt-1 text-xl font-bold">$23.90</dd></div>
+                <div><dt className="text-sm text-muted-foreground">Customer rating</dt><dd className="mt-1 text-xl font-bold">4.5 / 5 <span className="text-sm font-medium text-muted-foreground">(2 reviews)</span></dd></div>
+                <div><dt className="text-sm text-muted-foreground">Inventory shown</dt><dd className="mt-1 text-xl font-bold">100 units</dd></div>
+              </dl>
+              <p className="text-sm text-muted-foreground">Amazon prices, reviews, and availability may change. Check the live listing for the latest details.</p>
               <div className="flex flex-wrap gap-3">
                 <a
                   href={AMAZON_FEEDING_WINDOW_URL}
@@ -157,12 +147,6 @@ export function MagneticAquariumMeshLidPage() {
                   Shop Feeding Window
                   <ArrowUpRight className="size-4" aria-hidden="true" />
                 </a>
-                <Link
-                  href="#versions"
-                  className="inline-flex min-h-12 items-center rounded-full border border-foreground/20 px-5 py-3 font-semibold transition-colors hover:bg-secondary focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-primary"
-                >
-                  Compare versions
-                </Link>
               </div>
               <p className="max-w-lg text-sm leading-relaxed text-muted-foreground">
                 The cover is intended to help keep fish inside when installed correctly; it is not a guarantee against
@@ -181,81 +165,24 @@ export function MagneticAquariumMeshLidPage() {
           </div>
         </section>
 
-        <section id="versions" aria-labelledby="versions-title" className="scroll-mt-20">
-          <div className="mx-auto flex max-w-6xl flex-col gap-8 px-5 py-16 md:py-20">
-            <div className="max-w-2xl">
-              <p className="font-mono text-xs uppercase tracking-[0.25em] text-primary-text">Choose a version</p>
-              <h2 id="versions-title" className="mt-3 text-3xl font-extrabold tracking-tight md:text-4xl">
-                One magnetic fit kit, two feeding options.
-              </h2>
-            </div>
-            <div className="grid gap-6 md:grid-cols-2">
-              {versions.map((version) => (
-                <article key={version.title} className="flex flex-col overflow-hidden rounded-2xl border border-border bg-card">
-                  <div className="relative aspect-[16/10] w-full">
-                    <Image
-                      src={version.image}
-                      alt={version.alt}
-                      fill
-                      sizes="(max-width: 768px) calc(100vw - 2.5rem), 50vw"
-                      className="object-cover"
-                    />
-                  </div>
-                  <div className="flex flex-1 flex-col items-start gap-4 p-6 md:p-8">
-                    <h3 className="text-2xl font-extrabold tracking-tight">{version.title}</h3>
-                    <p className="leading-relaxed text-muted-foreground">{version.description}</p>
-                    <a
-                      href={version.href}
-                      target="_blank"
-                      rel="noopener noreferrer"
-                      className="mt-auto inline-flex min-h-11 items-center gap-2 rounded-full border border-foreground/20 px-5 py-3 font-semibold transition-colors hover:bg-secondary focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-primary"
-                    >
-                      {version.action}
-                      <ArrowUpRight className="size-4" aria-hidden="true" />
-                    </a>
-                  </div>
-                </article>
-              ))}
-            </div>
-          </div>
-        </section>
-
         <section id="fit-and-kit" aria-labelledby="fit-title" className="scroll-mt-20 bg-secondary">
           <div className="mx-auto grid max-w-6xl gap-10 px-5 py-16 md:grid-cols-2 md:py-20">
             <div className="flex flex-col gap-6">
               <div>
                 <p className="font-mono text-xs uppercase tracking-[0.25em] text-primary-text">Fit and materials</p>
                 <h2 id="fit-title" className="mt-3 text-3xl font-extrabold tracking-tight md:text-4xl">
-                  Check the tank before choosing a size.
+                  Designed for multiple aquarium sizes.
                 </h2>
               </div>
               <p className="leading-relaxed text-muted-foreground">
-                The mesh is designed to be trimmed to fit. Measure the outside perimeter of your aquarium and compare it
-                with the current product listing, especially around filters, cables, and other equipment. Follow the{' '}
-                <Link href="/blog/how-to-measure-an-aquarium-for-a-mesh-lid.html" className="font-semibold text-primary-text underline underline-offset-4">
-                  step-by-step aquarium measurement guide
-                </Link>{' '}
-                before cutting.
+                The mesh can be trimmed for a tailored fit across multiple aquarium sizes. Check the live Amazon listing for fit guidance and account for filters, cables, and other equipment before installation.
               </p>
               <dl className="divide-y divide-border border-y border-border">
                 <div className="flex justify-between gap-4 py-3"><dt className="text-muted-foreground">Material</dt><dd className="text-right font-medium">Nylon mesh</dd></div>
                 <div className="flex justify-between gap-4 py-3"><dt className="text-muted-foreground">Color</dt><dd className="text-right font-medium">Black</dd></div>
-                <div className="flex justify-between gap-4 py-3"><dt className="text-muted-foreground">Versions</dt><dd className="text-right font-medium">With or without feeding window</dd></div>
+                <div className="flex justify-between gap-4 py-3"><dt className="text-muted-foreground">Feeding access</dt><dd className="text-right font-medium">Built-in feeding window</dd></div>
                 <div className="flex justify-between gap-4 py-3"><dt className="text-muted-foreground">Warranty</dt><dd className="text-right font-medium">1 year</dd></div>
               </dl>
-              <a
-                href={AMAZON_SIZE_RANGE_URL}
-                target="_blank"
-                rel="noopener noreferrer"
-                className="inline-flex w-fit min-h-11 items-center gap-2 rounded-full bg-primary px-5 py-3 font-semibold text-primary-foreground transition-opacity hover:opacity-90 focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-primary"
-              >
-                Check current size options
-                <ArrowUpRight className="size-4" aria-hidden="true" />
-              </a>
-              <p className="text-xs leading-relaxed text-muted-foreground">
-                Size ranges and availability shown here reflect the current website listing and may change. Confirm the
-                current Amazon listing before ordering.
-              </p>
             </div>
 
             <div className="flex flex-col gap-6 rounded-2xl bg-background p-6 md:p-8">
@@ -272,7 +199,7 @@ export function MagneticAquariumMeshLidPage() {
                 ))}
               </ul>
               <p className="border-t border-border pt-4 text-sm leading-relaxed text-muted-foreground">
-                The Feeding Window version includes the same kit with a built-in opening for feeding.
+                This feeding-window lid includes the magnetic fit kit and built-in opening for feeding.
               </p>
             </div>
           </div>
@@ -325,11 +252,10 @@ export function MagneticAquariumMeshLidPage() {
               </details>
               <details className="group py-5">
                 <summary className="cursor-pointer list-none font-bold marker:hidden focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-primary">
-                  How do I choose between the two versions?
+                  How do I feed my fish without removing the cover?
                 </summary>
                 <p className="mt-3 max-w-3xl leading-relaxed text-muted-foreground">
-                  Choose the Feeding Window version for a built-in access opening, or the Classic version for one
-                  continuous sheet of mesh.
+                  Open the built-in feeding window to add food, then close it while leaving the mesh cover in place.
                 </p>
               </details>
               <details className="group py-5">
