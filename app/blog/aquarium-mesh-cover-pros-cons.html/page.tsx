@@ -22,9 +22,21 @@ export const metadata: Metadata = {
   },
 }
 
+const articleStructuredData = {
+  '@context': 'https://schema.org',
+  '@type': 'BlogPosting',
+  headline: 'Do Fish Need a Jump Guard? Pros and Cons of an Aquarium Mesh Cover',
+  description: 'A practical guide to mesh aquarium covers: benefits, trade-offs, mesh openings, materials, and fitting around tank equipment.',
+  datePublished: '2026-11-25',
+  image: 'https://www.besegem.com/images/feeding-window.png',
+  mainEntityOfPage: 'https://www.besegem.com/blog/aquarium-mesh-cover-pros-cons.html',
+  publisher: { '@type': 'Organization', name: 'BESEGEM', url: 'https://www.besegem.com' },
+}
+
 export default function AquariumMeshCoverProsConsPage() {
   return (
     <>
+      <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(articleStructuredData).replace(/</g, '\\u003c') }} />
       <SiteHeader />
       <main>
         <AquariumMeshArticle />

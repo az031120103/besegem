@@ -23,9 +23,21 @@ export const metadata: Metadata = {
   },
 }
 
+const articleStructuredData = {
+  '@context': 'https://schema.org',
+  '@type': 'BlogPosting',
+  headline: 'Why Do Fish Jump Out of Aquariums?',
+  description: 'A practical, careful guide to observing fish jumps, checking tank conditions, and reducing escape routes.',
+  datePublished: '2026-11-29',
+  image: 'https://www.besegem.com/images/buyer-review-3.jpeg',
+  mainEntityOfPage: 'https://www.besegem.com/blog/why-do-fish-jump-out-of-aquariums.html',
+  publisher: { '@type': 'Organization', name: 'BESEGEM', url: 'https://www.besegem.com' },
+}
+
 export default function FishJumpingGuidePage() {
   return (
     <>
+      <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(articleStructuredData).replace(/</g, '\\u003c') }} />
       <SiteHeader />
       <main>
         <FishJumpingGuideArticle />
