@@ -27,6 +27,7 @@ export function AquariumMeshArticle() {
           A practical look at how a fish tank lid can help protect jump-prone fish, what a mesh aquarium lid changes, and
           how to choose a fish tank cover or aquarium cover that fits your setup.
         </p>
+        <p className="text-sm text-muted-foreground">Published <time dateTime="2026-11-25">November 25, 2026</time> · Aquarium care guide</p>
       </header>
 
       <div className="relative mb-10 aspect-[16/9] overflow-hidden rounded-2xl">

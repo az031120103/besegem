@@ -18,6 +18,7 @@ export const metadata: Metadata = {
     description:
       'A practical guide to mesh aquarium covers: benefits, trade-offs, mesh openings, materials, and fitting around tank equipment.',
     type: 'article',
+    publishedTime: '2026-11-25T00:00:00.000Z',
   },
 }
 
