@@ -28,7 +28,7 @@ export function FishJumpingGuideArticle() {
           Learn what to observe, which tank conditions to review, and how to reduce escape routes without treating a lid
           as a substitute for good aquarium care.
         </p>
-        <p className="text-sm text-muted-foreground">Updated November 29, 2026 · Aquarium care guide</p>
+        <p className="text-sm text-muted-foreground">Updated <time dateTime="2026-11-29">November 29, 2026</time> · Aquarium care guide</p>
       </header>
 
       <figure className="mb-10 grid overflow-hidden rounded-2xl border border-border bg-card md:grid-cols-[1.15fr_0.85fr]">
