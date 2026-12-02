@@ -27,7 +27,7 @@ export function AquariumMeasurementGuideArticle() {
           Record the outside footprint, tank-top style, and equipment positions before you choose a size or trim a
           cut-to-fit cover. This guide explains what to note; always confirm fit against the current product instructions.
         </p>
-        <p className="text-sm text-muted-foreground">Updated <time dateTime="2026-11-29">November 29, 2026</time> · Aquarium care guide</p>
+        <p className="text-sm text-muted-foreground">Published <time dateTime="2026-11-29">November 29, 2026</time> · Aquarium care guide</p>
       </header>
 
       <div className="grid gap-8 md:grid-cols-[minmax(0,1fr)_15rem]">
