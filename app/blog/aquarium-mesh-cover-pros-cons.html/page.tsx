@@ -19,6 +19,13 @@ export const metadata: Metadata = {
       'A practical guide to mesh aquarium covers: benefits, trade-offs, mesh openings, materials, and fitting around tank equipment.',
     type: 'article',
     publishedTime: '2026-11-25T00:00:00.000Z',
+    images: [{ url: '/images/feeding-window.png', alt: 'A fitted mesh aquarium lid with a feeding window' }],
+  },
+  twitter: {
+    card: 'summary_large_image',
+    title: 'Do Fish Need a Jump Guard? Pros and Cons of an Aquarium Mesh Cover',
+    description: 'A practical guide to mesh aquarium covers: benefits, trade-offs, mesh openings, materials, and fitting around tank equipment.',
+    images: ['/images/feeding-window.png'],
   },
 }
 

@@ -14,6 +14,19 @@ export const metadata: Metadata = {
   alternates: {
     canonical: '/blog',
   },
+  openGraph: {
+    title: 'Aquarium Care Blog | BESEGEM',
+    description: 'Practical aquarium care guides on fish jumping, measuring a mesh lid, and choosing a fish tank cover.',
+    url: '/blog',
+    type: 'website',
+    images: [{ url: '/images/aquarium-panorama.png', alt: 'Aquarium care from BESEGEM' }],
+  },
+  twitter: {
+    card: 'summary_large_image',
+    title: 'Aquarium Care Blog | BESEGEM',
+    description: 'Practical aquarium care guides on fish jumping, measuring a mesh lid, and choosing a fish tank cover.',
+    images: ['/images/aquarium-panorama.png'],
+  },
 }
 
 const articles = [
