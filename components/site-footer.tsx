@@ -13,6 +13,8 @@ export function SiteFooter() {
           </div>
           <div className="flex flex-col gap-4 text-sm">
             <p className="font-semibold">Get in touch</p>
+            <a href="/about" className="text-muted-foreground hover:text-foreground">About BESEGEM</a>
+            <a href="/about#contact" className="text-muted-foreground hover:text-foreground">Contact &amp; warranty</a>
             <a href="mailto:support@besegem.com" className="inline-flex items-center gap-2 text-muted-foreground hover:text-foreground"><Mail className="size-4 shrink-0" aria-hidden="true" />support@besegem.com</a>
             <address className="inline-flex items-start gap-2 not-italic text-muted-foreground"><MapPin className="mt-0.5 size-4 shrink-0" aria-hidden="true" /><span className="leading-relaxed">13162 Judith Street<br />Baldwin Park, CA</span></address>
           </div>
