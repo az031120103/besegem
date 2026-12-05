@@ -1,7 +1,9 @@
 import type { Metadata } from 'next'
 import Link from 'next/link'
+import Image from 'next/image'
 import { notFound } from 'next/navigation'
 import { Content, formatDate } from 'v0-cms/react'
+import { ArticleTableOfContents } from '@/components/article-table-of-contents'
 import { SiteHeader } from '@/components/site-header'
 import { SiteFooter } from '@/components/site-footer'
 import { cms } from '@/lib/cms'
@@ -60,13 +62,29 @@ export default async function BlogArticlePage({ params }: Props) {
             <Link href="/blog" className="hover:text-foreground">Blog</Link><span className="mx-2" aria-hidden="true">/</span>
             <span aria-current="page" className="text-foreground">{post.data.label}</span>
           </nav>
-          <header className="mb-10 flex max-w-4xl flex-col gap-5">
+          <header className="mb-8 flex max-w-4xl flex-col gap-5">
             <p className="font-mono text-xs uppercase tracking-[0.25em] text-primary-text">{post.data.label}</p>
             <h1 className="text-4xl font-extrabold leading-[1.08] tracking-tight text-balance md:text-6xl">{post.data.title}</h1>
             <p className="max-w-3xl text-lg leading-relaxed text-muted-foreground text-pretty">{post.data.description}</p>
             <p className="text-sm text-muted-foreground">Published <time dateTime={post.data.date}>{formatDate(post.data.date)}</time> · Aquarium care guide</p>
           </header>
-          <Content markdown={post.body} className="max-w-3xl text-base leading-8 text-muted-foreground [&_h2]:mt-10 [&_h2]:mb-4 [&_h2]:text-2xl [&_h2]:font-extrabold [&_h2]:leading-tight [&_h2]:tracking-tight [&_h2]:text-foreground [&_h3]:mt-7 [&_h3]:mb-3 [&_h3]:text-xl [&_h3]:font-bold [&_h3]:text-foreground [&_p]:my-4 [&_ul]:my-4 [&_ul]:list-disc [&_ul]:pl-6 [&_ol]:my-4 [&_ol]:list-decimal [&_ol]:pl-6 [&_li]:my-2 [&_strong]:text-foreground [&_a]:font-semibold [&_a]:text-primary-text [&_a]:underline [&_a]:underline-offset-4" />
+          <figure className="mb-10 grid overflow-hidden rounded-2xl border border-border bg-card md:grid-cols-[1.15fr_0.85fr]">
+            <div className="relative aspect-[16/10]">
+              <Image src={post.data.image} alt={post.data.imageAlt} fill priority sizes="(max-width: 768px) calc(100vw - 2.5rem), 58vw" className="object-cover" />
+            </div>
+            <figcaption className="flex flex-col justify-center gap-3 p-6 md:p-8">
+              <span className="font-mono text-xs uppercase tracking-[0.2em] text-primary-text">{post.data.label}</span>
+              <p className="text-xl font-bold leading-snug text-foreground">{post.data.description}</p>
+            </figcaption>
+          </figure>
+          <div className="grid gap-8 md:grid-cols-[minmax(0,1fr)_15rem]">
+            <ArticleTableOfContents key={post.slug} />
+            <Content
+              data-article-content
+              markdown={post.body}
+              className="min-w-0 text-base leading-8 text-muted-foreground md:col-start-1 md:row-start-1 [&>p:first-child]:rounded-2xl [&>p:first-child]:border [&>p:first-child]:border-primary/25 [&>p:first-child]:bg-primary/5 [&>p:first-child]:p-6 [&>p:first-child]:text-lg [&>p:first-child]:font-medium [&>p:first-child]:leading-relaxed [&>p:first-child]:text-foreground [&_h2]:scroll-mt-24 [&_h2]:mt-10 [&_h2]:mb-4 [&_h2]:text-2xl [&_h2]:font-extrabold [&_h2]:leading-tight [&_h2]:tracking-tight [&_h2]:text-foreground [&_h2]:md:text-3xl [&_h3]:mt-7 [&_h3]:mb-3 [&_h3]:text-xl [&_h3]:font-bold [&_h3]:text-foreground [&_p]:my-4 [&_ul]:my-4 [&_ul]:list-disc [&_ul]:pl-6 [&_ol]:my-4 [&_ol]:list-decimal [&_ol]:pl-6 [&_li]:my-2 [&_strong]:text-foreground [&_a]:font-semibold [&_a]:text-primary-text [&_a]:underline [&_a]:underline-offset-4"
+            />
+          </div>
         </article>
       </main>
       <SiteFooter />
