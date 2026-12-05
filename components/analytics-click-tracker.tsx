@@ -40,6 +40,13 @@ export function AnalyticsClickTracker() {
         control: control.tagName.toLowerCase(),
         destination: getDestination(control),
       })
+
+      if (control instanceof HTMLAnchorElement && (control.hostname === 'amazon.com' || control.hostname.endsWith('.amazon.com'))) {
+        track('Amazon Outbound Click', {
+          placement: getPlacement(control),
+          label: label || 'Unnamed control',
+        })
+      }
     }
 
     document.addEventListener('click', handleClick)
