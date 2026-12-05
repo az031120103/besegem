@@ -1,10 +1,10 @@
 import { Analytics } from '@vercel/analytics/next'
 import { AnalyticsClickTracker } from '@/components/analytics-click-tracker'
 import type { Metadata, Viewport } from 'next'
-import { Bricolage_Grotesque, Geist_Mono } from 'next/font/google'
+import { Geist, Geist_Mono } from 'next/font/google'
 import './globals.css'
 
-const bricolage = Bricolage_Grotesque({
+const bricolage = Geist({
   subsets: ['latin'],
   variable: '--font-bricolage',
   display: 'swap',

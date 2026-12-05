@@ -35,27 +35,27 @@
 
 :root {
   color-scheme: light;
-  /* Xiaomi-inspired orange with crisp, low-glare neutrals */
-  --background: #f6f4f1;
-  --foreground: #171717;
+  /* Xiaomi orange paired with the soft, neutral surfaces of the interface. */
+  --background: #ffffff;
+  --foreground: #222222;
   --card: #ffffff;
-  --card-foreground: #171717;
+  --card-foreground: #222222;
   --popover: #ffffff;
-  --popover-foreground: #171717;
+  --popover-foreground: #222222;
   --primary: #ff6900;
   --primary-text: #9c3d00;
-  --primary-foreground: #171717;
-  --secondary: #f1e9e2;
-  --secondary-foreground: #171717;
-  --muted: #f1e9e2;
-  --muted-foreground: #514941;
+  --primary-foreground: #222222;
+  --secondary: #f7f7f7;
+  --secondary-foreground: #222222;
+  --muted: #f7f7f7;
+  --muted-foreground: #595959;
   --accent: #ff6900;
-  --accent-foreground: #171717;
+  --accent-foreground: #222222;
   --destructive: #c2410c;
-  --border: #d8cec5;
-  --input: #d8cec5;
-  --ring: #c94c00;
-  --radius: 0.75rem;
+  --border: #dddddd;
+  --input: #dddddd;
+  --ring: #9c3d00;
+  --radius: 1rem;
 }
 
 @layer base {
@@ -77,6 +77,10 @@
       repeating-linear-gradient(0deg, currentColor 0 1px, transparent 1px 7px),
       repeating-linear-gradient(90deg, currentColor 0 1px, transparent 1px 7px);
   }
+}
+
+:target {
+  scroll-margin-top: 9rem;
 }
 
 @keyframes rise {

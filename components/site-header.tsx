@@ -1,54 +1,41 @@
+import { ArrowUpRight } from 'lucide-react'
 import { AMAZON_URL } from '@/lib/links'
 
 const links = [
-  { href: '/#versions', label: 'Versions' },
-  { href: '/products/magnetic-aquarium-mesh-lid', label: 'Product' },
+  { href: '/#versions', label: 'Explore lids' },
+  { href: '/products/magnetic-aquarium-mesh-lid', label: 'Product details' },
   { href: '/#reviews', label: 'Reviews' },
-  { href: '/blog', label: 'Blog' },
   { href: '/#features', label: 'Features' },
-  { href: '/#install', label: 'Install' },
-  { href: '/#specs', label: 'Fit & Kit' },
+  { href: '/#install', label: 'How to install' },
+  { href: '/#specs', label: 'Sizing' },
+  { href: '/blog', label: 'Care guides' },
   { href: '/#faq', label: 'FAQ' },
 ]
 
 export function SiteHeader() {
   return (
-    <header className="sticky top-0 z-40 border-b border-border/70 bg-background/85 backdrop-blur">
-      <div className="mx-auto flex h-16 max-w-6xl items-center justify-between px-5">
-        <a href="/" className="flex items-center gap-2" aria-label="BESEGEM home">
-          <span className="mesh size-7 rounded-md bg-primary text-primary-foreground/40" aria-hidden="true" />
-          <span className="text-lg font-extrabold tracking-tight">BESEGEM</span>
+    <header className="sticky top-0 z-40 border-b border-border bg-background/95 text-foreground backdrop-blur">
+      <div className="mx-auto flex h-16 max-w-6xl items-center justify-between gap-4 px-5 md:h-20">
+        <a href="/" className="flex shrink-0 items-center gap-2.5" aria-label="BESEGEM home">
+          <span className="mesh size-8 rounded-lg bg-primary text-primary-foreground/40" aria-hidden="true" />
+          <span className="text-xl font-bold tracking-tight">BESEGEM</span>
         </a>
-        <nav aria-label="Main navigation" className="hidden md:block">
-          <ul className="flex items-center gap-8 text-sm text-muted-foreground">
-            {links.map((l) => (
-              <li key={l.href}>
-                <a href={l.href} className="transition-colors hover:text-foreground">
-                  {l.label}
-                </a>
-              </li>
-            ))}
-          </ul>
-        </nav>
-        <div className="flex items-center gap-1 md:hidden">
-          <a href="/products/magnetic-aquarium-mesh-lid" className="rounded-full px-3 py-2 text-sm font-medium text-muted-foreground transition-colors hover:text-foreground">
-            Product
-          </a>
-          <a href="/blog" className="rounded-full px-3 py-2 text-sm font-medium text-muted-foreground transition-colors hover:text-foreground">
-            Blog
-          </a>
-        </div>
-        <a
-          href={AMAZON_URL}
-          target="_blank"
-          rel="noopener noreferrer"
-          aria-label="Shop on Amazon"
-          className="whitespace-nowrap rounded-full bg-primary px-4 py-2 text-sm font-medium text-primary-foreground transition-opacity hover:opacity-90"
-        >
-          <span className="hidden sm:inline">Shop on Amazon</span>
-          <span className="sm:hidden">Shop</span>
+        <p className="hidden text-sm font-medium text-muted-foreground lg:block">Thoughtful covers for happier fishkeeping</p>
+        <a href={AMAZON_URL} target="_blank" rel="noopener noreferrer" className="inline-flex shrink-0 items-center gap-2 rounded-full border border-border bg-card px-4 py-2.5 text-sm font-semibold text-card-foreground shadow-sm transition-shadow hover:shadow-md">
+          Shop on Amazon <ArrowUpRight className="size-4" aria-hidden="true" />
         </a>
       </div>
+      <nav aria-label="Main navigation" className="mx-auto max-w-6xl overflow-x-auto px-5">
+        <ul className="flex w-max items-center gap-7 text-sm font-medium text-muted-foreground md:gap-9">
+          {links.map((link) => (
+            <li key={link.href}>
+              <a href={link.href} className="block border-b-2 border-transparent py-3 transition-colors hover:border-primary hover:text-foreground focus-visible:border-primary focus-visible:text-foreground">
+                {link.label}
+              </a>
+            </li>
+          ))}
+        </ul>
+      </nav>
     </header>
   )
 }

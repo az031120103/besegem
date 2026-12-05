@@ -1,63 +1,42 @@
 import Image from 'next/image'
+import { ArrowRight, ArrowUpRight } from 'lucide-react'
 import { AMAZON_URL } from '@/lib/links'
 
 export function Hero() {
   return (
-    <section className="relative overflow-hidden">
-      <div className="mx-auto grid max-w-6xl items-center gap-10 px-5 pt-12 pb-16 md:grid-cols-[1.05fr_1fr] md:pt-20 md:pb-24">
-        <div className="flex flex-col gap-6">
-          <p className="rise font-mono text-xs uppercase tracking-[0.25em] text-primary-text">
-            Magnetic Anti-Jump Mesh Cover
-          </p>
-          <h1
-            className="rise text-5xl leading-[1.02] font-extrabold tracking-tight text-balance md:text-7xl"
-            style={{ animationDelay: '80ms' }}
-          >
-            Feed through the lid.{' '}
-            <span className="underline decoration-accent decoration-4 underline-offset-8">Help keep fish in.</span>
-          </h1>
-          <p
-            className="rise max-w-md text-base leading-relaxed text-muted-foreground text-pretty md:text-lg"
-            style={{ animationDelay: '160ms' }}
-          >
-            This magnetic aquarium lid combines a soft, see-through aquarium mesh cover with an easy-access feeding
-            window. The fish tank lid helps keep jumpers in while letting air flow through—without hiding your aquarium.
-          </p>
-          <div className="rise flex flex-wrap items-center gap-3" style={{ animationDelay: '240ms' }}>
-            <a
-              href={AMAZON_URL}
-              target="_blank"
-              rel="noopener noreferrer"
-              className="rounded-full bg-accent px-6 py-3 font-medium text-accent-foreground transition-opacity hover:opacity-90"
-            >
-              Get the Feeding Window version
-            </a>
-            <a
-              href="#versions"
-              className="rounded-full border border-foreground/20 px-6 py-3 font-medium transition-colors hover:bg-secondary"
-            >
-              Compare versions
-            </a>
-          </div>
+    <section className="overflow-hidden">
+      <div className="mx-auto flex max-w-6xl flex-col gap-8 px-5 pt-10 pb-16 md:pt-14 md:pb-20">
+        <div className="flex items-center gap-3 text-sm font-semibold text-foreground">
+          <span className="mesh size-8 rounded-lg bg-primary text-primary-foreground/40" aria-hidden="true" />
+          A little more peace of mind for your aquarium
         </div>
-
-        <div className="rise relative" style={{ animationDelay: '200ms' }}>
-          <div
-            className="mesh absolute -top-4 -right-4 hidden h-full w-full rounded-2xl text-primary/15 md:block"
-            aria-hidden="true"
-          />
-          <Image
-            src="/images/feeding-window.png"
-            alt="Fish flakes dropped through the open feeding window of a magnetic mesh aquarium lid, with tetras below"
-            width={1024}
-            height={1024}
-            sizes="(max-width: 768px) calc(100vw - 2.5rem), 45vw"
-            priority
-            className="relative aspect-square w-full rounded-2xl object-cover"
-          />
-          <span className="absolute bottom-4 left-4 rounded-full bg-card px-4 py-2 text-sm font-medium text-card-foreground">
-            Feeding window open
-          </span>
+        <div className="grid items-center gap-10 md:grid-cols-[0.9fr_1.1fr] md:gap-12">
+          <div className="rise flex flex-col items-start gap-6">
+            <div className="flex flex-col gap-4">
+              <p className="text-sm font-semibold text-primary-text">THE MAGNETIC MESH COVER</p>
+              <h1 className="max-w-xl text-4xl leading-[1.08] font-semibold tracking-tight text-balance sm:text-5xl lg:text-6xl">
+                Feed through the lid. Help keep fish in.
+              </h1>
+              <p className="max-w-md text-base leading-relaxed text-muted-foreground text-pretty md:text-lg">
+                This magnetic aquarium lid combines a soft, see-through aquarium mesh cover with an easy-access feeding window. It helps keep jumpers in while letting air flow through—without hiding your aquarium.
+              </p>
+            </div>
+            <div className="flex flex-wrap items-center gap-3">
+              <a href={AMAZON_URL} target="_blank" rel="noopener noreferrer" className="inline-flex min-h-12 items-center justify-center gap-2 rounded-xl bg-primary px-6 py-3 font-semibold text-primary-foreground transition-opacity hover:opacity-85">
+                Shop the feeding window <ArrowUpRight className="size-4" aria-hidden="true" />
+              </a>
+              <a href="#versions" className="inline-flex min-h-12 items-center gap-2 rounded-xl px-3 py-3 font-semibold underline underline-offset-4 transition-colors hover:text-primary-text">
+                Compare versions <ArrowRight className="size-4" aria-hidden="true" />
+              </a>
+            </div>
+            <div className="flex flex-wrap gap-x-5 gap-y-2 border-t border-border pt-5 text-sm text-muted-foreground">
+              <span>Cut-to-fit design</span><span aria-hidden="true">·</span><span>Magnetic hold</span><span aria-hidden="true">·</span><span>Easy feeding</span>
+            </div>
+          </div>
+          <figure className="rise relative overflow-hidden rounded-3xl bg-secondary text-secondary-foreground" style={{ animationDelay: '120ms' }}>
+            <Image src="/images/feeding-window.png" alt="Fish flakes dropped through the open feeding window of a magnetic mesh aquarium lid, with tetras below" width={1024} height={1024} sizes="(max-width: 768px) calc(100vw - 2.5rem), 52vw" priority className="aspect-[5/4] w-full object-cover md:aspect-square" />
+            <figcaption className="absolute bottom-4 left-4 rounded-full bg-card px-4 py-2 text-sm font-semibold text-card-foreground shadow-sm">Designed for everyday feeding</figcaption>
+          </figure>
         </div>
       </div>
     </section>

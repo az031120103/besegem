@@ -48,7 +48,6 @@ function FiveStars() {
 }
 
 function ReviewerAvatar({ name }: { name: string }) {
-  const hue = Array.from(name).reduce((value, character) => value + character.charCodeAt(0), 0) % 360
   const cleanName = name.replace(/\.$/, '').trim()
   const nameParts = cleanName.split(/\s+/)
   const initials = (nameParts.length > 1 ? nameParts.map((part) => part[0]).slice(0, 2).join('') : cleanName.slice(0, 2)).toUpperCase()
@@ -56,8 +55,7 @@ function ReviewerAvatar({ name }: { name: string }) {
   return (
     <span
       aria-hidden="true"
-      className="grid size-10 shrink-0 place-items-center rounded-full text-xs font-bold"
-      style={{ backgroundColor: `hsl(${hue} 75% 90%)`, color: `hsl(${hue} 50% 30%)` }}
+      className="grid size-10 shrink-0 place-items-center rounded-full bg-secondary text-xs font-bold text-secondary-foreground"
     >
       {initials}
     </span>
