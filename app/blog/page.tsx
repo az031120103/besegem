@@ -3,6 +3,7 @@ import Link from 'next/link'
 import type { Metadata } from 'next'
 import { SiteFooter } from '@/components/site-footer'
 import { SiteHeader } from '@/components/site-header'
+import { cms } from '@/lib/cms'
 
 export const dynamic = 'force-static'
 
@@ -59,7 +60,17 @@ const articles = [
   },
 ]
 
-export default function BlogPage() {
+export default async function BlogPage() {
+  const posts = await cms.getEntries('blog')
+  const publishedArticles = posts.filter((post) => post.data.status === 'published').map((post) => ({
+    href: `/blog/${post.slug}.html`,
+    title: post.data.title,
+    label: post.data.label,
+    description: post.data.description,
+    image: post.data.image,
+    imageAlt: post.data.imageAlt,
+  }))
+
   return (
     <>
       <SiteHeader />
@@ -79,7 +90,7 @@ export default function BlogPage() {
         <section aria-labelledby="articles-title" className="mx-auto max-w-6xl px-5 py-12 md:py-20">
           <h2 id="articles-title" className="sr-only">Latest aquarium care articles</h2>
           <div className="grid gap-6 md:grid-cols-2 lg:grid-cols-3">
-            {articles.map((article) => (
+            {[...publishedArticles, ...articles].map((article) => (
               <article key={article.href} className="flex flex-col overflow-hidden rounded-2xl border border-border bg-card">
                 <Link href={article.href} className="relative block aspect-[4/3] overflow-hidden">
                   <Image
