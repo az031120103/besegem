@@ -3,7 +3,6 @@ import Link from 'next/link'
 import type { Metadata } from 'next'
 import { SiteFooter } from '@/components/site-footer'
 import { SiteHeader } from '@/components/site-header'
-import { cms } from '@/lib/cms'
 
 export const dynamic = 'force-static'
 
@@ -31,6 +30,30 @@ export const metadata: Metadata = {
 }
 
 const articles = [
+  {
+    href: '/blog/mesh-vs-glass-aquarium-lid.html',
+    title: 'Mesh vs. Glass Aquarium Lid: What Is the Best Fish Tank Cover?',
+    label: 'Aquarium lid comparison',
+    description: 'Compare mesh and glass covers for evaporation, airflow, light, maintenance, and fit.',
+    image: '/images/buyer-review-3.jpeg',
+    imageAlt: 'Customer-shared photo of an aquarium with a mesh cover installed',
+  },
+  {
+    href: '/blog/how-to-choose-aquarium-mesh-size.html',
+    title: 'How to Choose Aquarium Mesh Size for a Fish Tank Jump Guard',
+    label: 'Mesh selection guide',
+    description: 'Assess mesh openings, tank edges, and equipment gaps for the smallest animals in your setup.',
+    image: '/images/buyer-review-3.jpeg',
+    imageAlt: 'Customer-shared photo of an aquarium with a mesh cover installed',
+  },
+  {
+    href: '/blog/aquarium-evaporation-mesh-lid.html',
+    title: 'Why Does Aquarium Water Evaporate? A Guide to Lids and Top-Offs',
+    label: 'Aquarium maintenance guide',
+    description: 'Understand water loss, cover trade-offs, and safer freshwater and saltwater top-offs.',
+    image: '/images/buyer-review-3.jpeg',
+    imageAlt: 'Customer-shared photo of an aquarium with a mesh cover installed',
+  },
   {
     href: '/blog/why-do-fish-jump-out-of-aquariums.html',
     title: 'Why Do Fish Jump Out of Aquariums?',
@@ -60,17 +83,7 @@ const articles = [
   },
 ]
 
-export default async function BlogPage() {
-  const posts = await cms.getEntries('blog')
-  const publishedArticles = posts.filter((post) => post.data.status === 'published').map((post) => ({
-    href: `/blog/${post.slug}.html`,
-    title: post.data.title,
-    label: post.data.label,
-    description: post.data.description,
-    image: post.data.image,
-    imageAlt: post.data.imageAlt,
-  }))
-
+export default function BlogPage() {
   return (
     <>
       <SiteHeader />
@@ -90,7 +103,7 @@ export default async function BlogPage() {
         <section aria-labelledby="articles-title" className="mx-auto max-w-6xl px-5 py-12 md:py-20">
           <h2 id="articles-title" className="sr-only">Latest aquarium care articles</h2>
           <div className="grid gap-6 md:grid-cols-2 lg:grid-cols-3">
-            {[...publishedArticles, ...articles].map((article) => (
+            {articles.map((article) => (
               <article key={article.href} className="flex flex-col overflow-hidden rounded-2xl border border-border bg-card">
                 <Link href={article.href} className="relative block aspect-[4/3] overflow-hidden">
                   <Image

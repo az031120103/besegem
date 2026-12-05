@@ -1,6 +1,5 @@
 /** @type {import('next').NextConfig} */
 const nextConfig = {
-  outputFileTracingIncludes: { '/**': ['./.v0-cms/**/*.md'] },
   async redirects() {
     return [
       {

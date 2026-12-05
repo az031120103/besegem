@@ -294,6 +294,14 @@ export function MagneticAquariumMeshLidPage() {
                 </h3>
                 <p className="mt-2 leading-relaxed text-muted-foreground">A practical checklist for investigating behavior and reducing escape routes without overpromising what a cover can do.</p>
               </article>
+              <article className="rounded-2xl border border-border bg-card p-6">
+                <h3 className="text-xl font-bold"><Link href="/blog/how-to-choose-aquarium-mesh-size.html" className="transition-colors hover:text-primary-text">How to choose aquarium mesh size</Link></h3>
+                <p className="mt-2 leading-relaxed text-muted-foreground">Understand mesh openings, livestock size, and the gaps around equipment.</p>
+              </article>
+              <article className="rounded-2xl border border-border bg-card p-6">
+                <h3 className="text-xl font-bold"><Link href="/blog/mesh-vs-glass-aquarium-lid.html" className="transition-colors hover:text-primary-text">Mesh vs. glass aquarium lids</Link></h3>
+                <p className="mt-2 leading-relaxed text-muted-foreground">Compare airflow, evaporation, daily access, and fit before choosing a cover.</p>
+              </article>
             </div>
           </div>
         </section>
