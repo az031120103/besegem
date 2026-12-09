@@ -8,6 +8,51 @@ This repository is linked to a [v0](https://v0.app) project. You can continue de
 
 [Continue working on v0 →](https://v0.app/chat/projects/prj_hQiyXo8RqBb3KIj4Jrw4e8if8Cgb)
 
+## Deploy to Cloudflare Pages (static export)
+
+This site is fully static and deploys to Cloudflare Pages from the
+`out/` directory. The migration from Vercel (2026-12-09) changed:
+
+- `next.config.mjs`: `output: 'export'` + `trailingSlash: true`
+  (trailing slash is required so the six blog routes ending in `.html`
+  export as `<name>.html/index.html` instead of unservable
+  `<name>.html.html` files) and `images.unoptimized: true`
+  (next/image optimization needs a server).
+- `app/sitemap.ts`, `app/robots.ts`: added `export const dynamic =
+  'force-static'` (required by static export).
+- `public/_redirects`: the old `/blog/aquarium-mesh-cover-pros-cons`
+  → `.html` 301 (was a next.config redirect).
+- `public/_headers`: the security headers (were next.config headers).
+
+Dashboard setup (Cloudflare → Workers & Pages → Create → Pages →
+Connect to Git → select this repo):
+
+- Framework preset: **Next.js (Static HTML Export)**
+- Build command:
+  `npx -y pnpm@12.3.4 install --frozen-lockfile && npx -y pnpm@12.3.4 build`
+- Output directory: `out`
+- Environment variable: `NODE_VERSION=22`
+- Then add the custom domain `www.besegem.com` and update DNS.
+  Keep the Vercel deployment until the Cloudflare one is verified,
+  then pause Vercel auto-deploy so the two don't drift.
+
+CLI alternative (after `npx wrangler login`):
+
+```bash
+npx -y pnpm@12.3.4 install --frozen-lockfile
+npx -y pnpm@12.3.4 build
+npx wrangler pages deploy out --project-name besegem
+```
+
+Known limitation: `@vercel/analytics` (page views + the Amazon
+outbound click tracker) only collects data on Vercel. After moving to
+Cloudflare it renders but its requests 404 and no events are recorded.
+Swap the tracker to Cloudflare Web Analytics (free) if click data is
+needed.
+
+Note: if you keep editing in v0, re-check `next.config.mjs` after
+each v0 change — v0 may overwrite the export settings.
+
 ## Getting Started
 
 First, run the development server:
