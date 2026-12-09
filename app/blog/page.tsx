@@ -31,7 +31,7 @@ export const metadata: Metadata = {
 
 const articles = [
   {
-    href: '/blog/mesh-vs-glass-aquarium-lid.html',
+    href: '/blog/mesh-vs-glass-aquarium-lid',
     title: 'Mesh vs. Glass Aquarium Lid: What Is the Best Fish Tank Cover?',
     label: 'Aquarium lid comparison',
     description: 'Compare mesh and glass covers for evaporation, airflow, light, maintenance, and fit.',
@@ -39,7 +39,7 @@ const articles = [
     imageAlt: 'Customer-shared photo of an aquarium with a mesh cover installed',
   },
   {
-    href: '/blog/how-to-choose-aquarium-mesh-size.html',
+    href: '/blog/how-to-choose-aquarium-mesh-size',
     title: 'How to Choose Aquarium Mesh Size for a Fish Tank Jump Guard',
     label: 'Mesh selection guide',
     description: 'Assess mesh openings, tank edges, and equipment gaps for the smallest animals in your setup.',
@@ -47,7 +47,7 @@ const articles = [
     imageAlt: 'Customer-shared photo of an aquarium with a mesh cover installed',
   },
   {
-    href: '/blog/aquarium-evaporation-mesh-lid.html',
+    href: '/blog/aquarium-evaporation-mesh-lid',
     title: 'Why Does Aquarium Water Evaporate? A Guide to Lids and Top-Offs',
     label: 'Aquarium maintenance guide',
     description: 'Understand water loss, cover trade-offs, and safer freshwater and saltwater top-offs.',
@@ -55,7 +55,7 @@ const articles = [
     imageAlt: 'Customer-shared photo of an aquarium with a mesh cover installed',
   },
   {
-    href: '/blog/why-do-fish-jump-out-of-aquariums.html',
+    href: '/blog/why-do-fish-jump-out-of-aquariums',
     title: 'Why Do Fish Jump Out of Aquariums?',
     label: 'Fish behavior guide',
     description:
@@ -64,7 +64,7 @@ const articles = [
     imageAlt: 'Customer-shared photo of an aquarium with a mesh cover installed',
   },
   {
-    href: '/blog/how-to-measure-an-aquarium-for-a-mesh-lid.html',
+    href: '/blog/how-to-measure-an-aquarium-for-a-mesh-lid',
     title: 'How to Measure an Aquarium for a Mesh Lid',
     label: 'Fit and installation guide',
     description:
@@ -73,7 +73,7 @@ const articles = [
     imageAlt: 'Mesh aquarium lid with its feeding window open',
   },
   {
-    href: '/blog/aquarium-mesh-cover-pros-cons.html',
+    href: '/blog/aquarium-mesh-cover-pros-cons',
     title: 'Do Fish Need a Jump Guard? Pros and Cons of an Aquarium Mesh Cover',
     label: 'Aquarium care guide',
     description:

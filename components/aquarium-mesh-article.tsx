@@ -159,8 +159,8 @@ export function AquariumMeshArticle() {
           <section aria-labelledby="related-guides-title" className="rounded-2xl border border-border bg-card p-6">
             <h2 id="related-guides-title" className="text-xl font-extrabold text-foreground">Related aquarium guides</h2>
             <ul className="mt-3 flex flex-col gap-2 text-sm">
-              <li><Link href="/blog/why-do-fish-jump-out-of-aquariums.html" className="font-semibold text-primary-text underline underline-offset-4">Why fish jump out of aquariums</Link></li>
-              <li><Link href="/blog/how-to-measure-an-aquarium-for-a-mesh-lid.html" className="font-semibold text-primary-text underline underline-offset-4">How to measure an aquarium for a mesh lid</Link></li>
+              <li><Link href="/blog/why-do-fish-jump-out-of-aquariums" className="font-semibold text-primary-text underline underline-offset-4">Why fish jump out of aquariums</Link></li>
+              <li><Link href="/blog/how-to-measure-an-aquarium-for-a-mesh-lid" className="font-semibold text-primary-text underline underline-offset-4">How to measure an aquarium for a mesh lid</Link></li>
               <li><Link href="/products/magnetic-aquarium-mesh-lid" className="font-semibold text-primary-text underline underline-offset-4">BESEGEM magnetic aquarium mesh lid product guide</Link></li>
             </ul>
           </section>

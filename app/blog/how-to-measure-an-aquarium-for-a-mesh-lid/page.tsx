@@ -11,7 +11,7 @@ export const metadata: Metadata = {
     'Measure the outside aquarium footprint, note rim or frame details, and map filters, cables, and other obstructions before fitting a mesh lid.',
   keywords: ['measure aquarium for lid', 'aquarium mesh lid', 'fish tank cover measurements', 'aquarium rimless tank'],
   alternates: {
-    canonical: '/blog/how-to-measure-an-aquarium-for-a-mesh-lid.html',
+    canonical: '/blog/how-to-measure-an-aquarium-for-a-mesh-lid',
   },
   openGraph: {
     title: 'How to Measure an Aquarium for a Mesh Lid',
@@ -29,7 +29,7 @@ const articleStructuredData = {
   headline: 'How to Measure an Aquarium for a Mesh Lid',
   description: 'A step-by-step aquarium measurement guide with an outside-footprint diagram and equipment-clearance checklist.',
   datePublished: '2026-11-29',
-  mainEntityOfPage: 'https://www.besegem.com/blog/how-to-measure-an-aquarium-for-a-mesh-lid.html',
+  mainEntityOfPage: 'https://www.besegem.com/blog/how-to-measure-an-aquarium-for-a-mesh-lid',
   publisher: { '@type': 'Organization', name: 'BESEGEM', url: 'https://www.besegem.com' },
 }
 

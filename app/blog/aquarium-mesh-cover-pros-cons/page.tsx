@@ -11,7 +11,7 @@ export const metadata: Metadata = {
     'Learn the benefits and trade-offs of a fish tank lid, aquarium lid, fish tank cover, or aquarium cover, with practical mesh, fit, and maintenance tips.',
   keywords: ['fish tank lid', 'aquarium lid', 'fish tank cover', 'aquarium cover', 'jump guard mesh'],
   alternates: {
-    canonical: '/blog/aquarium-mesh-cover-pros-cons.html',
+    canonical: '/blog/aquarium-mesh-cover-pros-cons',
   },
   openGraph: {
     title: 'Do Fish Need a Jump Guard? Pros and Cons of an Aquarium Mesh Cover',
@@ -36,7 +36,7 @@ const articleStructuredData = {
   description: 'A practical guide to mesh aquarium covers: benefits, trade-offs, mesh openings, materials, and fitting around tank equipment.',
   datePublished: '2026-11-25',
   image: 'https://www.besegem.com/images/feeding-window.png',
-  mainEntityOfPage: 'https://www.besegem.com/blog/aquarium-mesh-cover-pros-cons.html',
+  mainEntityOfPage: 'https://www.besegem.com/blog/aquarium-mesh-cover-pros-cons',
   publisher: { '@type': 'Organization', name: 'BESEGEM', url: 'https://www.besegem.com' },
 }
 

@@ -16,7 +16,7 @@ export function JumpProblem() {
           <h2 id="why-title" className="text-3xl font-semibold leading-tight tracking-tight text-balance md:text-4xl">Fish jump for different reasons.</h2>
           <p className="leading-relaxed text-muted-foreground text-pretty">A jump can be connected to ordinary species-specific activity, a sudden disturbance, feeding, or a change in the tank. It is a clue to investigate, not a diagnosis. Repeated or new jumping deserves a calm check of the fish and its environment.</p>
           <p className="leading-relaxed text-muted-foreground text-pretty">A properly fitted mesh cover adds a physical barrier across the top, but it cannot identify or fix an underlying problem, and it cannot guarantee that a fish will not escape.</p>
-          <Link href="/blog/why-do-fish-jump-out-of-aquariums.html" className="inline-flex items-center gap-2 font-semibold underline underline-offset-4 transition-colors hover:text-primary-text">Read the fish-jumping guide <ArrowRight className="size-4" aria-hidden="true" /></Link>
+          <Link href="/blog/why-do-fish-jump-out-of-aquariums" className="inline-flex items-center gap-2 font-semibold underline underline-offset-4 transition-colors hover:text-primary-text">Read the fish-jumping guide <ArrowRight className="size-4" aria-hidden="true" /></Link>
         </div>
         <ul className="flex flex-col gap-3">
           {checks.map((check) => (

@@ -3,11 +3,9 @@ const nextConfig = {
   // Static export for Cloudflare Pages: the site is fully static
   // (all pages force-static, no API routes, no server actions).
   output: 'export',
-  // Pages serves directory index.html files, so every route is
-  // exported as <route>/index.html. Without this, the six blog
-  // routes ending in ".html" would export as "<name>.html.html"
-  // files that no static host serves at the ".html" URL.
-  trailingSlash: true,
+  // No trailingSlash: blog routes no longer end in ".html", so each
+  // route exports as a flat "<route>.html" file that Cloudflare
+  // serves directly at the clean URL (no "/.html/" redirect).
   // Redirects and security headers moved to public/_redirects
   // and public/_headers (Cloudflare Pages reads those at the edge;
   // next.config redirects/headers are ignored with output: 'export').

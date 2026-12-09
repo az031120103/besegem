@@ -280,7 +280,7 @@ export function MagneticAquariumMeshLidPage() {
             <div className="mt-6 grid gap-4 md:grid-cols-2">
               <article className="rounded-2xl border border-border bg-card p-6">
                 <h3 className="text-xl font-bold">
-                  <Link href="/blog/how-to-measure-an-aquarium-for-a-mesh-lid.html" className="transition-colors hover:text-primary-text">
+                  <Link href="/blog/how-to-measure-an-aquarium-for-a-mesh-lid" className="transition-colors hover:text-primary-text">
                     How to measure an aquarium for a mesh lid
                   </Link>
                 </h3>
@@ -288,18 +288,18 @@ export function MagneticAquariumMeshLidPage() {
               </article>
               <article className="rounded-2xl border border-border bg-card p-6">
                 <h3 className="text-xl font-bold">
-                  <Link href="/blog/why-do-fish-jump-out-of-aquariums.html" className="transition-colors hover:text-primary-text">
+                  <Link href="/blog/why-do-fish-jump-out-of-aquariums" className="transition-colors hover:text-primary-text">
                     Why do fish jump out of aquariums?
                   </Link>
                 </h3>
                 <p className="mt-2 leading-relaxed text-muted-foreground">A practical checklist for investigating behavior and reducing escape routes without overpromising what a cover can do.</p>
               </article>
               <article className="rounded-2xl border border-border bg-card p-6">
-                <h3 className="text-xl font-bold"><Link href="/blog/how-to-choose-aquarium-mesh-size.html" className="transition-colors hover:text-primary-text">How to choose aquarium mesh size</Link></h3>
+                <h3 className="text-xl font-bold"><Link href="/blog/how-to-choose-aquarium-mesh-size" className="transition-colors hover:text-primary-text">How to choose aquarium mesh size</Link></h3>
                 <p className="mt-2 leading-relaxed text-muted-foreground">Understand mesh openings, livestock size, and the gaps around equipment.</p>
               </article>
               <article className="rounded-2xl border border-border bg-card p-6">
-                <h3 className="text-xl font-bold"><Link href="/blog/mesh-vs-glass-aquarium-lid.html" className="transition-colors hover:text-primary-text">Mesh vs. glass aquarium lids</Link></h3>
+                <h3 className="text-xl font-bold"><Link href="/blog/mesh-vs-glass-aquarium-lid" className="transition-colors hover:text-primary-text">Mesh vs. glass aquarium lids</Link></h3>
                 <p className="mt-2 leading-relaxed text-muted-foreground">Compare airflow, evaporation, daily access, and fit before choosing a cover.</p>
               </article>
             </div>

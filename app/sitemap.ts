@@ -9,12 +9,12 @@ export default function sitemap(): MetadataRoute.Sitemap {
     { url: `${siteUrl}/` },
     { url: `${siteUrl}/blog` },
     { url: `${siteUrl}/about` },
-    { url: `${siteUrl}/blog/aquarium-mesh-cover-pros-cons.html` },
-    { url: `${siteUrl}/blog/why-do-fish-jump-out-of-aquariums.html` },
-    { url: `${siteUrl}/blog/how-to-measure-an-aquarium-for-a-mesh-lid.html` },
-    { url: `${siteUrl}/blog/mesh-vs-glass-aquarium-lid.html` },
-    { url: `${siteUrl}/blog/how-to-choose-aquarium-mesh-size.html` },
-    { url: `${siteUrl}/blog/aquarium-evaporation-mesh-lid.html` },
+    { url: `${siteUrl}/blog/aquarium-mesh-cover-pros-cons` },
+    { url: `${siteUrl}/blog/why-do-fish-jump-out-of-aquariums` },
+    { url: `${siteUrl}/blog/how-to-measure-an-aquarium-for-a-mesh-lid` },
+    { url: `${siteUrl}/blog/mesh-vs-glass-aquarium-lid` },
+    { url: `${siteUrl}/blog/how-to-choose-aquarium-mesh-size` },
+    { url: `${siteUrl}/blog/aquarium-evaporation-mesh-lid` },
     { url: `${siteUrl}/products/magnetic-aquarium-mesh-lid` },
   ]
 }

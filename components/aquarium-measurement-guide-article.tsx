@@ -191,8 +191,8 @@ export function AquariumMeasurementGuideArticle() {
             <ul className="mt-3 flex flex-col gap-2 text-sm">
               <li><Link href="/products/magnetic-aquarium-mesh-lid#fit-and-kit" className="font-semibold text-primary-text underline underline-offset-4">Check the BESEGEM product fit and current size notes</Link></li>
               <li><Link href="/products/magnetic-aquarium-mesh-lid#installation" className="font-semibold text-primary-text underline underline-offset-4">Review the installation overview</Link></li>
-              <li><Link href="/blog/why-do-fish-jump-out-of-aquariums.html" className="font-semibold text-primary-text underline underline-offset-4">Why fish may jump out of aquariums</Link></li>
-              <li><Link href="/blog/aquarium-mesh-cover-pros-cons.html" className="font-semibold text-primary-text underline underline-offset-4">Mesh cover benefits and trade-offs</Link></li>
+              <li><Link href="/blog/why-do-fish-jump-out-of-aquariums" className="font-semibold text-primary-text underline underline-offset-4">Why fish may jump out of aquariums</Link></li>
+              <li><Link href="/blog/aquarium-mesh-cover-pros-cons" className="font-semibold text-primary-text underline underline-offset-4">Mesh cover benefits and trade-offs</Link></li>
             </ul>
           </section>
         </div>

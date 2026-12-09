@@ -11,7 +11,7 @@ export const metadata: Metadata = {
     'Understand possible reasons for aquarium fish jumping, what to check first, and how to reduce escape gaps without treating a lid as a cure-all.',
   keywords: ['why do fish jump out of aquariums', 'fish jumping', 'aquarium fish care', 'aquarium mesh cover'],
   alternates: {
-    canonical: '/blog/why-do-fish-jump-out-of-aquariums.html',
+    canonical: '/blog/why-do-fish-jump-out-of-aquariums',
   },
   openGraph: {
     title: 'Why Do Fish Jump Out of Aquariums?',
@@ -30,7 +30,7 @@ const articleStructuredData = {
   description: 'A practical, careful guide to observing fish jumps, checking tank conditions, and reducing escape routes.',
   datePublished: '2026-11-29',
   image: 'https://www.besegem.com/images/buyer-review-3.jpeg',
-  mainEntityOfPage: 'https://www.besegem.com/blog/why-do-fish-jump-out-of-aquariums.html',
+  mainEntityOfPage: 'https://www.besegem.com/blog/why-do-fish-jump-out-of-aquariums',
   publisher: { '@type': 'Organization', name: 'BESEGEM', url: 'https://www.besegem.com' },
 }
 

@@ -13,11 +13,10 @@ This repository is linked to a [v0](https://v0.app) project. You can continue de
 This site is fully static and deploys to Cloudflare Pages from the
 `out/` directory. The migration from Vercel (2026-12-09) changed:
 
-- `next.config.mjs`: `output: 'export'` + `trailingSlash: true`
-  (trailing slash is required so the six blog routes ending in `.html`
-  export as `<name>.html/index.html` instead of unservable
-  `<name>.html.html` files) and `images.unoptimized: true`
-  (next/image optimization needs a server).
+- `next.config.mjs`: `output: 'export'` (no `trailingSlash`) and
+  `images.unoptimized: true` (next/image optimization needs a server).
+  Blog routes are clean paths (`/blog/<slug>`); the old `.html` URLs
+  301-redirect to them via `public/_redirects`.
 - `app/sitemap.ts`, `app/robots.ts`: added `export const dynamic =
   'force-static'` (required by static export).
 - `public/_redirects`: the old `/blog/aquarium-mesh-cover-pros-cons`
