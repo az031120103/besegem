@@ -1,11 +1,12 @@
 import type { MetadataRoute } from 'next'
+import { BRAND_GUIDES, SIZE_GUIDES } from '@/lib/rimless-tanks'
 
 export const dynamic = 'force-static'
 
 const siteUrl = 'https://www.besegem.com'
 
 export default function sitemap(): MetadataRoute.Sitemap {
-  return [
+  const corePages: MetadataRoute.Sitemap = [
     { url: `${siteUrl}/` },
     { url: `${siteUrl}/blog` },
     { url: `${siteUrl}/about` },
@@ -17,4 +18,23 @@ export default function sitemap(): MetadataRoute.Sitemap {
     { url: `${siteUrl}/blog/aquarium-evaporation-mesh-lid` },
     { url: `${siteUrl}/products/magnetic-aquarium-mesh-lid` },
   ]
+
+  const guideIndexes: MetadataRoute.Sitemap = [
+    { url: `${siteUrl}/brands`, changeFrequency: 'monthly', priority: 0.8 },
+    { url: `${siteUrl}/sizes`, changeFrequency: 'monthly', priority: 0.8 },
+  ]
+
+  const brandPages: MetadataRoute.Sitemap = BRAND_GUIDES.map((brand) => ({
+    url: `${siteUrl}/brands/${brand.slug}`,
+    changeFrequency: 'monthly',
+    priority: 0.7,
+  }))
+
+  const sizePages: MetadataRoute.Sitemap = SIZE_GUIDES.map((size) => ({
+    url: `${siteUrl}/sizes/${size.slug}`,
+    changeFrequency: 'monthly',
+    priority: 0.7,
+  }))
+
+  return [...corePages, ...guideIndexes, ...brandPages, ...sizePages]
 }
