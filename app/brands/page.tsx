@@ -8,8 +8,8 @@ import { BRAND_GUIDES, MAX_LID_LENGTH_CM, MAX_LID_WIDTH_CM, MAX_TANK_GALLONS } f
 export const dynamic = 'force-static'
 
 const pageUrl = 'https://www.besegem.com/brands'
-const title = 'Rimless Aquarium Lids by Brand | DIY Magnetic Mesh Lid Fit Guides | BESEGEM'
-const description = `Fit guides for ADA, UNS, Waterbox, Red Sea, Landen, Innovative Marine, Oase, Dennerle and Aqua One rimless tanks. One BESEGEM DIY cuttable magnetic mesh lid covers tanks up to ${MAX_LID_LENGTH_CM} x ${MAX_LID_WIDTH_CM} cm (${MAX_TANK_GALLONS} gallons).`
+const title = 'Aftermarket Fit Guides: DIY Magnetic Mesh Lid for Popular Rimless Tank Brands | BESEGEM'
+const description = `Aftermarket fit guides for the BESEGEM DIY magnetic mesh lid, compatible with ADA, UNS, Waterbox, Red Sea, Landen, Innovative Marine, Oase, Dennerle and Aqua One rimless tanks. One kit covers tanks up to ${MAX_LID_LENGTH_CM} x ${MAX_LID_WIDTH_CM} cm (${MAX_TANK_GALLONS} gallons).`
 
 export const metadata: Metadata = {
   title,
@@ -25,19 +25,19 @@ export default function BrandsPage() {
       <main>
         <section className="border-b border-border bg-secondary text-secondary-foreground">
           <div className="mx-auto flex max-w-6xl flex-col gap-5 px-5 py-16 md:py-24">
-            <p className="font-mono text-sm uppercase tracking-widest text-primary-text">Rimless tank fit guides</p>
+            <p className="font-mono text-sm uppercase tracking-widest text-primary-text">Aftermarket fit guides</p>
             <h1 className="max-w-3xl text-4xl font-extrabold tracking-tight text-balance md:text-6xl">
-              Find the lid fit for your tank brand
+              BESEGEM mesh lid fit guides for popular rimless tank brands
             </h1>
             <p className="max-w-2xl text-lg leading-relaxed text-muted-foreground text-pretty">
-              {`Every guide below uses the same BESEGEM DIY cuttable magnetic mesh lid. Cut it at home to any size up to ${MAX_LID_LENGTH_CM} × ${MAX_LID_WIDTH_CM} cm (${MAX_TANK_GALLONS} gallons), with brand-specific notes on overflows, lily pipes and glass thickness.`}
+              {`These are third-party compatibility guides for one product: the BESEGEM DIY cuttable magnetic mesh lid. Cut it at home to any size up to ${MAX_LID_LENGTH_CM} × ${MAX_LID_WIDTH_CM} cm (${MAX_TANK_GALLONS} gallons), using the notes for each brand on overflows, lily pipes and glass thickness.`}
             </p>
           </div>
         </section>
 
         <section aria-labelledby="brand-list" className="mx-auto flex max-w-6xl flex-col gap-8 px-5 py-16 md:py-20">
           <h2 id="brand-list" className="text-2xl font-bold tracking-tight">
-            {`${BRAND_GUIDES.length} rimless aquarium brands`}
+            {`Compatible with ${BRAND_GUIDES.length} rimless aquarium brands`}
           </h2>
           <ul className="grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
             {BRAND_GUIDES.map((brand) => (
@@ -47,7 +47,10 @@ export default function BrandsPage() {
                   className="group flex h-full flex-col gap-4 rounded-2xl border border-border bg-card p-6 text-card-foreground transition-colors hover:border-primary focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary"
                 >
                   <div className="flex items-start justify-between gap-3">
-                    <h3 className="text-xl font-bold">{brand.name}</h3>
+                    <h3 className="flex flex-col gap-1">
+                      <span className="text-sm font-medium text-muted-foreground">BESEGEM lid for</span>
+                      <span className="text-xl font-bold">{brand.name}</span>
+                    </h3>
                     <ArrowUpRight aria-hidden="true" className="size-5 shrink-0 text-muted-foreground transition-colors group-hover:text-primary-text" />
                   </div>
                   <dl className="flex flex-col gap-2 text-sm">
@@ -60,7 +63,7 @@ export default function BrandsPage() {
                       <dd className="font-mono font-semibold">{brand.models.length}</dd>
                     </div>
                   </dl>
-                  <span className="mt-auto text-sm font-semibold text-primary-text">View fit guide</span>
+                  <span className="mt-auto text-sm font-semibold text-primary-text">{`View fit guide for ${brand.name}`}</span>
                 </Link>
               </li>
             ))}
@@ -77,6 +80,14 @@ export default function BrandsPage() {
               </Link>
             </div>
           </nav>
+
+          <aside aria-label="Trademark disclaimer" className="border-t border-border pt-6">
+            <p className="max-w-3xl text-sm leading-relaxed text-muted-foreground">
+              Disclaimer: BESEGEM is an independent aftermarket brand and is not affiliated with, endorsed by, or
+              sponsored by any aquarium manufacturer listed on this page. All brand names, model names, and trademarks
+              belong to their respective owners and are used solely to indicate product compatibility.
+            </p>
+          </aside>
         </section>
       </main>
       <SiteFooter />

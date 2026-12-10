@@ -82,16 +82,26 @@ export default async function BrandPage({ params }: BrandPageProps) {
   const url = `${SITE_URL}/brands/${brand.slug}`
   const firstModel = brand.models[0]
   const sizes = relatedSizes(brand)
-  const contextLabel = `${brand.name} rimless tank`
+  const contextLabel = `rimless tank (BESEGEM lid for ${brand.name} models)`
+  const heading = `DIY magnetic mesh lid for ${brand.name} rimless tanks: BESEGEM fit guide`
+  const crumbLabel = `Fit guide for ${brand.name}`
 
   const structuredData = [
+    {
+      '@context': 'https://schema.org',
+      '@type': 'WebPage',
+      name: heading,
+      description: brand.seoDescription,
+      url,
+      publisher: { '@type': 'Organization', name: 'BESEGEM', url: `${SITE_URL}/` },
+    },
     {
       '@context': 'https://schema.org',
       '@type': 'BreadcrumbList',
       itemListElement: [
         { '@type': 'ListItem', position: 1, name: 'Home', item: `${SITE_URL}/` },
-        { '@type': 'ListItem', position: 2, name: 'Brands', item: `${SITE_URL}/brands` },
-        { '@type': 'ListItem', position: 3, name: brand.name, item: url },
+        { '@type': 'ListItem', position: 2, name: 'Aftermarket fit guides', item: `${SITE_URL}/brands` },
+        { '@type': 'ListItem', position: 3, name: crumbLabel, item: url },
       ],
     },
     {
@@ -116,21 +126,19 @@ export default async function BrandPage({ params }: BrandPageProps) {
               <ol className="flex flex-wrap items-center gap-2 text-sm text-muted-foreground">
                 <li><Link className="hover:text-foreground hover:underline" href="/">Home</Link></li>
                 <li aria-hidden="true">/</li>
-                <li><Link className="hover:text-foreground hover:underline" href="/brands">Brands</Link></li>
+                <li><Link className="hover:text-foreground hover:underline" href="/brands">Fit guides</Link></li>
                 <li aria-hidden="true">/</li>
-                <li aria-current="page" className="font-semibold text-foreground">{brand.name}</li>
+                <li aria-current="page" className="font-semibold text-foreground">{crumbLabel}</li>
               </ol>
             </nav>
-            <h1 className="max-w-3xl text-4xl font-extrabold tracking-tight text-balance md:text-5xl">
-              {`${brand.name} rimless tank lid: DIY magnetic mesh fit guide`}
-            </h1>
+            <h1 className="max-w-3xl text-4xl font-extrabold tracking-tight text-balance md:text-5xl">{heading}</h1>
             <p className="max-w-3xl text-lg leading-relaxed text-muted-foreground text-pretty">{regionIntro(brand)}</p>
           </div>
         </section>
 
         <div className="mx-auto flex max-w-6xl flex-col gap-16 px-5 py-16 md:py-20">
           <section aria-labelledby="models" className="flex flex-col gap-5">
-            <h2 id="models" className="text-2xl font-bold tracking-tight">{`${brand.name} models that fit the kit`}</h2>
+            <h2 id="models" className="text-2xl font-bold tracking-tight">{`Models compatible with the BESEGEM kit for ${brand.name} tanks`}</h2>
             <div className="overflow-x-auto rounded-2xl border border-border">
               <table className="w-full min-w-[40rem] border-collapse text-left text-sm">
                 <caption className="sr-only">{`${brand.name} tank footprints, volumes and glass thickness`}</caption>
@@ -189,7 +197,7 @@ export default async function BrandPage({ params }: BrandPageProps) {
           </section>
 
           <section aria-labelledby="faq" className="flex flex-col gap-5">
-            <h2 id="faq" className="text-2xl font-bold tracking-tight">{`${brand.name} lid FAQ`}</h2>
+            <h2 id="faq" className="text-2xl font-bold tracking-tight">{`FAQ: BESEGEM mesh lid for ${brand.name} tanks`}</h2>
             <dl className="flex flex-col divide-y divide-border rounded-2xl border border-border">
               {brand.faq.map((item) => (
                 <div key={item.question} className="flex flex-col gap-2 p-5">
@@ -199,6 +207,12 @@ export default async function BrandPage({ params }: BrandPageProps) {
               ))}
             </dl>
           </section>
+
+          <aside aria-label="Trademark disclaimer">
+            <p className="max-w-3xl text-sm leading-relaxed text-muted-foreground">
+              {`Disclaimer: BESEGEM is an independent aftermarket brand and is not affiliated with, endorsed by, or sponsored by ${brand.name}. All brand names, model names, and trademarks belong to their respective owners and are used solely to indicate product compatibility.`}
+            </p>
+          </aside>
 
           <nav aria-label="Related guides" className="flex flex-col gap-4 border-t border-border pt-8">
             <h2 className="text-lg font-bold">Related guides</h2>
