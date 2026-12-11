@@ -4,7 +4,7 @@ export const MAX_LONG_SIDE_MM = 2000;
 export const MIN_PERIMETER_MM = 600;
 export const MAX_PERIMETER_MM = 5200;
 export const MIN_PRICE_CENTS = 2990;
-export const MAX_PRICE_CENTS = 12900;
+export const MAX_PRICE_CENTS = 6900;
 export const FEEDING_WINDOW_CENTS = 400;
 
 export type DimensionUnit = "mm" | "cm" | "in";

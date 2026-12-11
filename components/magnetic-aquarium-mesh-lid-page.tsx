@@ -41,7 +41,7 @@ const structuredData = {
         url: productUrl,
         priceCurrency: 'USD',
         lowPrice: '29.90',
-        highPrice: '133.00',
+        highPrice: '73.00',
         offerCount: '20',
         availability: 'https://schema.org/InStock',
         itemCondition: 'https://schema.org/NewCondition',
