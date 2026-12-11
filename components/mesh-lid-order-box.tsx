@@ -1,10 +1,12 @@
 'use client'
 
-import { useEffect, useMemo, useState } from 'react'
+import { useEffect, useMemo, useRef, useState } from 'react'
 import Link from 'next/link'
 import { Minus, Plus, ShieldCheck, Truck } from 'lucide-react'
 
 import { calculateMeshLidQuote, type DimensionUnit } from '@/lib/pricing'
+import { saveUnitPreference } from '@/lib/geo'
+import { useVisitorDefaults } from '@/lib/use-visitor-defaults'
 import { INQUIRY_EMAIL } from '@/lib/checkout-config'
 
 const UNITS: DimensionUnit[] = ['in', 'cm', 'mm']
@@ -170,6 +172,26 @@ export function MeshLidOrderBox({
     return () => window.removeEventListener('popstate', syncWindowParam)
   }, [])
 
+  // Visitor default unit (uncontrolled mode only — the parent owns the
+  // unit in controlled mode). Applied once, after the geo lookup
+  // resolves: US visitors keep inches, everyone else gets millimetres.
+  // A stored preference or a manual pick always wins, and a deep-link
+  // unit in the URL wins over geo. The geo default is never saved as a
+  // preference, so travelling to another country picks up the new one.
+  const visitor = useVisitorDefaults(controlledUnit === undefined)
+  const geoAppliedRef = useRef(false)
+  const unitChosenRef = useRef(false)
+  useEffect(() => {
+    if (!visitor.ready || geoAppliedRef.current || unitChosenRef.current) return
+    if (controlledUnit !== undefined) return
+    if (new URLSearchParams(window.location.search).get('unit')) return
+    geoAppliedRef.current = true
+    if (visitor.unit === unit) return
+    setLengthValue(convertDimensionValue(length, unit, visitor.unit))
+    setWidthValue(convertDimensionValue(width, unit, visitor.unit))
+    setUnitValue(visitor.unit)
+  }, [visitor.ready, visitor.unit, unit, length, width, controlledUnit])
+
   const quote = useMemo(
     () =>
       calculateMeshLidQuote({
@@ -193,9 +215,11 @@ export function MeshLidOrderBox({
 
   function handleUnitChange(next: DimensionUnit) {
     if (next === unit) return
+    unitChosenRef.current = true
     setLengthValue(convertDimensionValue(length, unit, next))
     setWidthValue(convertDimensionValue(width, unit, next))
     setUnitValue(next)
+    saveUnitPreference(next)
   }
 
   function handleQuantityChange(next: number) {

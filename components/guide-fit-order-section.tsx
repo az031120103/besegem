@@ -1,9 +1,10 @@
 'use client'
 
-import { useState } from 'react'
+import { useEffect, useRef, useState } from 'react'
 import { LidFitCalculator } from '@/components/lid-fit-calculator'
 import { MeshLidOrderBox } from '@/components/mesh-lid-order-box'
 import type { DimensionUnit } from '@/lib/pricing'
+import { useVisitorDefaults } from '@/lib/use-visitor-defaults'
 import type { UnitSystem } from '@/lib/rimless-tanks'
 
 export interface GuideFitOrderSectionProps {
@@ -17,6 +18,14 @@ export interface GuideFitOrderSectionProps {
 function cmToUnitString(cm: number, unit: DimensionUnit): string {
   const value = unit === 'in' ? cm / 2.54 : unit === 'mm' ? cm * 10 : cm
   return String(Math.round(value * 100) / 100)
+}
+
+function unitToCm(value: string, from: DimensionUnit): number | null {
+  const trimmed = value.trim()
+  if (trimmed === '') return null
+  const parsed = Number(trimmed)
+  if (!Number.isFinite(parsed)) return null
+  return from === 'in' ? parsed * 2.54 : from === 'mm' ? parsed / 10 : parsed
 }
 
 // Brand/size guide section: the fit calculator and the order box share one
@@ -34,6 +43,34 @@ export function GuideFitOrderSection({
   const [length, setLength] = useState(() => cmToUnitString(defaultLengthCm, initialUnit))
   const [width, setWidth] = useState(() => cmToUnitString(defaultWidthCm, initialUnit))
 
+  // The children persist a manual unit pick themselves (in their unit
+  // buttons); this ref only guards the one-time geo default below.
+  const unitChosenRef = useRef(false)
+  const handleUnitChange = (next: DimensionUnit) => {
+    unitChosenRef.current = true
+    setUnit(next)
+  }
+
+  // Visitor default unit, applied once after the geo lookup resolves:
+  // US visitors keep the guide default, everyone else gets millimetres.
+  // A stored preference or a manual pick always wins, and a deep-link
+  // unit in the URL wins over geo. The geo default is never saved as a
+  // preference. Dimensions are converted through centimetres, so the
+  // physical size never changes.
+  const visitor = useVisitorDefaults()
+  const geoAppliedRef = useRef(false)
+  useEffect(() => {
+    if (!visitor.ready || geoAppliedRef.current || unitChosenRef.current) return
+    if (new URLSearchParams(window.location.search).get('unit')) return
+    geoAppliedRef.current = true
+    if (visitor.unit === unit) return
+    const lengthCm = unitToCm(length, unit)
+    const widthCm = unitToCm(width, unit)
+    if (lengthCm !== null) setLength(cmToUnitString(lengthCm, visitor.unit))
+    if (widthCm !== null) setWidth(cmToUnitString(widthCm, visitor.unit))
+    setUnit(visitor.unit)
+  }, [visitor.ready, visitor.unit, unit, length, width])
+
   return (
     <section aria-labelledby="fit-check" className="flex flex-col gap-8 lg:flex-row lg:items-start">
       <div className="flex flex-1 flex-col gap-5">
@@ -45,7 +82,7 @@ export function GuideFitOrderSection({
           unit={unit}
           length={length}
           width={width}
-          onUnitChange={setUnit}
+          onUnitChange={handleUnitChange}
           onLengthChange={setLength}
           onWidthChange={setWidth}
         />
@@ -55,7 +92,7 @@ export function GuideFitOrderSection({
           unit={unit}
           length={length}
           width={width}
-          onUnitChange={setUnit}
+          onUnitChange={handleUnitChange}
           onLengthChange={setLength}
           onWidthChange={setWidth}
           hideDimensionInputs

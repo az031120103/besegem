@@ -1,4 +1,13 @@
 import { calculateMeshLidQuote, type DimensionUnit } from "../lib/pricing";
+import { countryToCurrency, countryToUnit, normalizeCountryCode } from "../lib/geo";
+import {
+  buildFallbackRatesResponse,
+  pickRates,
+  RATES_FETCH_TIMEOUT_MS,
+  RATES_TTL_SECONDS,
+  RATES_UPSTREAM_URL,
+  type RatesResponse,
+} from "../lib/rates";
 
 interface Env {
   STRIPE_SECRET_KEY?: string;
@@ -225,6 +234,110 @@ export default {
     if (pathname === "/api/order" && request.method === "GET") {
       return handleOrder(request, env);
     }
+    if (pathname === "/api/geo" && request.method === "GET") {
+      return handleGeo(request);
+    }
+    if (pathname === "/api/rates" && request.method === "GET") {
+      return handleRates(request);
+    }
     return env.ASSETS.fetch(request);
   },
 };
+
+// Visitor geography from Cloudflare's CF-IPCountry header. Missing or
+// unrecognized country falls back to US defaults; this never throws.
+function handleGeo(request: Request): Response {
+  const country = normalizeCountryCode(request.headers.get("cf-ipcountry"));
+  return json(
+    {
+      country: country ?? "US",
+      currency: countryToCurrency(country),
+      unit: countryToUnit(country),
+    },
+    200,
+  );
+}
+
+// Exchange rates (USD base) with layered caching and a built-in fallback:
+// in-memory cache -> Cache API -> live upstream (4s timeout) -> stale
+// cache -> fallback table. A rate outage always ends in a 200 with
+// source 'cache' or 'fallback', never in a failed request.
+let ratesMemory: { at: number; payload: RatesResponse } | null = null;
+
+// Cloudflare Workers expose the edge cache as `caches.default`, which the
+// DOM lib's CacheStorage type does not declare.
+function edgeCache(): Cache {
+  return (caches as CacheStorage & { default: Cache }).default;
+}
+
+async function handleRates(request: Request): Promise<Response> {
+  const url = new URL(request.url);
+  const base = (url.searchParams.get("base") ?? "USD").toUpperCase();
+  if (base !== "USD") {
+    return cleanError(400, "Only USD base is supported.");
+  }
+  const now = Date.now();
+  if (ratesMemory && now - ratesMemory.at < RATES_TTL_SECONDS * 1000) {
+    return json({ ...ratesMemory.payload, source: "cache" }, 200);
+  }
+
+  const cacheKey = new Request(request.url, { method: "GET" });
+  let stale: RatesResponse | null = null;
+  try {
+    const cached = await edgeCache().match(cacheKey);
+    if (cached) {
+      const payload = (await cached.json()) as RatesResponse;
+      if (
+        payload &&
+        typeof payload.updatedAt === "string" &&
+        now - Date.parse(payload.updatedAt) < RATES_TTL_SECONDS * 1000
+      ) {
+        ratesMemory = { at: now, payload };
+        return json({ ...payload, source: "cache" }, 200);
+      }
+      stale = payload;
+    }
+  } catch {
+    // Cache API unavailable (local dev) — continue to the live fetch.
+  }
+
+  const controller = new AbortController();
+  const timer = setTimeout(() => controller.abort(), RATES_FETCH_TIMEOUT_MS);
+  try {
+    const upstream = await fetch(RATES_UPSTREAM_URL, {
+      signal: controller.signal,
+      headers: { accept: "application/json" },
+    });
+    if (!upstream.ok) throw new Error(`upstream status ${upstream.status}`);
+    const rates = pickRates(await upstream.json());
+    if (!rates) throw new Error("upstream rates malformed");
+    const payload: RatesResponse = {
+      base: "USD",
+      rates,
+      updatedAt: new Date().toISOString(),
+      source: "live",
+      ttlSeconds: RATES_TTL_SECONDS,
+    };
+    ratesMemory = { at: now, payload };
+    try {
+      await edgeCache().put(
+        cacheKey,
+        new Response(JSON.stringify(payload), {
+          headers: {
+            "content-type": "application/json",
+            "cache-control": `public, max-age=${RATES_TTL_SECONDS}`,
+          },
+        }),
+      );
+    } catch {
+      // A cache write failure must not fail the request.
+    }
+    return json(payload, 200);
+  } catch {
+    if (stale) return json({ ...stale, source: "cache" }, 200);
+    if (ratesMemory) return json({ ...ratesMemory.payload, source: "cache" }, 200);
+    return json(buildFallbackRatesResponse(), 200);
+  } finally {
+    clearTimeout(timer);
+  }
+}

@@ -1,6 +1,6 @@
 'use client'
 
-import { useId, useMemo, useState } from 'react'
+import { useEffect, useId, useMemo, useRef, useState } from 'react'
 import { AlertTriangle, CheckCircle2, Ruler } from 'lucide-react'
 import { Button } from '@/components/ui/button'
 import { cn } from '@/lib/utils'
@@ -14,6 +14,8 @@ import {
   type UnitSystem,
 } from '@/lib/rimless-tanks'
 import type { DimensionUnit } from '@/lib/pricing'
+import { saveUnitPreference } from '@/lib/geo'
+import { useVisitorDefaults } from '@/lib/use-visitor-defaults'
 
 export interface LidFitCalculatorProps {
   defaultUnit?: UnitSystem
@@ -119,10 +121,29 @@ export function LidFitCalculator({
 
   function handleUnitChange(next: DimensionUnit) {
     if (next === unit) return
+    unitChosenRef.current = true
     setLengthValue(convertInput(lengthInput, unit, next))
     setWidthValue(convertInput(widthInput, unit, next))
     setUnitValue(next)
+    saveUnitPreference(next)
   }
+
+  // Visitor default unit (uncontrolled mode only — the parent owns the
+  // unit in controlled mode). Applied once, after the geo lookup
+  // resolves. See the order box for the full rule: stored preference or
+  // a manual pick always wins; the geo default is never saved.
+  const visitor = useVisitorDefaults(controlledUnit === undefined)
+  const geoAppliedRef = useRef(false)
+  const unitChosenRef = useRef(false)
+  useEffect(() => {
+    if (!visitor.ready || geoAppliedRef.current || unitChosenRef.current) return
+    if (controlledUnit !== undefined) return
+    geoAppliedRef.current = true
+    if (visitor.unit === unit) return
+    setLengthValue(convertInput(lengthInput, unit, visitor.unit))
+    setWidthValue(convertInput(widthInput, unit, visitor.unit))
+    setUnitValue(visitor.unit)
+  }, [visitor.ready, visitor.unit, unit, lengthInput, widthInput, controlledUnit])
 
   return (
     <section
