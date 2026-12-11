@@ -4,7 +4,7 @@ import { ArrowUpRight } from 'lucide-react'
 import { SiteHeader } from '@/components/site-header'
 import { SiteFooter } from '@/components/site-footer'
 import { TankLidDiagram } from '@/components/tank-lid-diagram'
-import { LidFitCalculator } from '@/components/lid-fit-calculator'
+import { CtaCard } from '@/components/cta-card'
 import {
   MAX_LID_LENGTH_CM,
   MAX_LID_WIDTH_CM,
@@ -88,10 +88,10 @@ export default function SizesPage() {
             </section>
           ))}
 
-          <section aria-labelledby="size-calculator" className="flex flex-col gap-5">
-            <h2 id="size-calculator" className="text-2xl font-bold tracking-tight">Not sure? Enter your tank size</h2>
-            <LidFitCalculator />
-          </section>
+          <CtaCard
+            title="Can't find your exact size?"
+            description="Every BESEGEM lid is cut to order. Enter your tank's outer dimensions in the configurator for an instant price — or email us and we'll help you confirm the fit."
+          />
 
           <nav aria-label="Related pages" className="flex flex-wrap gap-6 border-t border-border pt-8 text-sm font-semibold">
             <Link className="text-primary-text underline underline-offset-4" href="/brands">Browse fit guides by brand</Link>

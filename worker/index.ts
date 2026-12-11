@@ -2,11 +2,13 @@ import { ALLOWED_SHIPPING_COUNTRIES, countryToCurrency, countryToUnit, normalize
 import { computeCheckoutAmounts, decodeCheckoutItems, encodeCheckoutItems, parseCheckoutBody } from "../lib/checkout";
 import {
   buildFallbackRatesResponse,
+  FALLBACK_RATES,
   pickRates,
   RATES_FETCH_TIMEOUT_MS,
   RATES_TTL_SECONDS,
   RATES_UPSTREAM_URL,
   type RatesResponse,
+  type RatesSource,
 } from "../lib/rates";
 
 interface Env {
@@ -51,9 +53,27 @@ async function handleCheckout(request: Request, env: Env): Promise<Response> {
   // USD quotes and its own rates (live/cache/fallback). Zero-decimal
   // currencies (JPY/CLP/VND) convert to whole units, not cents.
   const ratesData = await getRates();
-  const rate = currency === "USD" ? 1 : ratesData.rates[currency];
+  let rate = currency === "USD" ? 1 : ratesData.rates[currency];
+  // The rate source for observability (Stripe metadata + response):
+  // live, cache, or fallback. getRates() only ever returns complete
+  // tables now, but if a rate is still missing for any reason, fall
+  // back to the built-in table — which covers every supported
+  // currency — instead of blocking checkout. Only a currency missing
+  // from the fallback table too (impossible for a supported currency)
+  // still errors.
+  let ratesSource: RatesSource = ratesData.source;
   if (typeof rate !== "number" || !Number.isFinite(rate) || rate <= 0) {
-    return cleanError(500, "Exchange rates are unavailable. Please try again.");
+    const fallbackRate = FALLBACK_RATES[currency];
+    if (
+      typeof fallbackRate === "number" &&
+      Number.isFinite(fallbackRate) &&
+      fallbackRate > 0
+    ) {
+      rate = fallbackRate;
+      ratesSource = "fallback";
+    } else {
+      return cleanError(500, "Exchange rates are unavailable. Please try again.");
+    }
   }
   const { perLineMinor, totalMinor, usdTotalCents } = computeCheckoutAmounts(lines, rate, currency);
 
@@ -106,6 +126,7 @@ async function handleCheckout(request: Request, env: Env): Promise<Response> {
     form.set("metadata[usdTotalCents]", String(line.quote.totalCents));
     form.set("metadata[unitAmountCents]", String(perLineMinor[0]));
     form.set("metadata[exchangeRate]", String(rate));
+    form.set("metadata[ratesSource]", ratesSource);
   } else {
     // Multi-item metadata: one compact value encoding every line's
     // spec and converted unit amount (see lib/checkout.ts). About
@@ -117,6 +138,7 @@ async function handleCheckout(request: Request, env: Env): Promise<Response> {
     form.set("metadata[usdTotalCents]", String(usdTotalCents));
     form.set("metadata[unitAmountCents]", String(totalMinor));
     form.set("metadata[exchangeRate]", String(rate));
+    form.set("metadata[ratesSource]", ratesSource);
   }
 
   let stripeResponse: Response;
@@ -142,6 +164,7 @@ async function handleCheckout(request: Request, env: Env): Promise<Response> {
     url: session.url,
     sessionId: session.id,
     currency,
+    ratesSource,
     // Single item: the per-unit converted amount (as before). Multi
     // item: the total charged amount (all lines, all quantities).
     amountCents: mode === "single" ? perLineMinor[0] : totalMinor,
@@ -269,9 +292,12 @@ function handleGeo(request: Request): Response {
 // Exchange rates (USD base) with layered caching and a built-in fallback:
 // in-memory cache -> Cache API -> live upstream (4s timeout) -> stale
 // cache -> fallback table. A rate outage always ends in a 200 with
-// source 'cache' or 'fallback', never in a failed request. Shared by
-// /api/rates and by checkout, which converts amounts with the same rates,
-// so the displayed price and the charged amount use one rate source.
+// source 'cache' or 'fallback', never in a failed request. Cached tables
+// are validated for completeness (pickRates) before being served — a
+// partial table from an older deployment must never reach checkout.
+// Shared by /api/rates and by checkout, which converts amounts with the
+// same rates, so the displayed price and the charged amount use one rate
+// source.
 let ratesMemory: { at: number; payload: RatesResponse } | null = null;
 const RATES_CACHE_KEY = new Request("https://rates.besegem.local/api/rates?base=USD", {
   method: "GET",
@@ -294,15 +320,25 @@ async function getRates(): Promise<RatesResponse> {
     const cached = await edgeCache().match(RATES_CACHE_KEY);
     if (cached) {
       const payload = (await cached.json()) as RatesResponse;
-      if (
-        payload &&
-        typeof payload.updatedAt === "string" &&
-        now - Date.parse(payload.updatedAt) < RATES_TTL_SECONDS * 1000
-      ) {
+      // A cached table must cover every supported currency. Entries
+      // written by a pre-93 deployment (same cache key, 30 rates)
+      // would otherwise be served with currencies missing, and
+      // checkout in one of those currencies would fail with
+      // "Exchange rates are unavailable" even though the built-in
+      // fallback table has the rate. pickRates() is the all-or-nothing
+      // completeness check: a partial table is ignored outright and
+      // the request falls through to the live fetch (then the
+      // fallback table), never served as "cache".
+      const complete =
+        payload && typeof payload.updatedAt === "string" ? pickRates(payload) : null;
+      if (!complete) {
+        // Partial or malformed cached table — ignore it.
+      } else if (now - Date.parse(payload.updatedAt) < RATES_TTL_SECONDS * 1000) {
         ratesMemory = { at: now, payload };
         return { ...payload, source: "cache" };
+      } else {
+        stale = payload;
       }
-      stale = payload;
     }
   } catch {
     // Cache API unavailable (local dev) — continue to the live fetch.

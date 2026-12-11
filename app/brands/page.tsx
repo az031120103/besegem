@@ -4,6 +4,7 @@ import { ArrowUpRight } from 'lucide-react'
 import { SiteHeader } from '@/components/site-header'
 import { SiteFooter } from '@/components/site-footer'
 import { BrandLogo } from '@/components/brand-logo'
+import { CtaCard } from '@/components/cta-card'
 import { BRAND_GUIDES, MAX_LID_LENGTH_CM, MAX_LID_WIDTH_CM, MAX_TANK_GALLONS } from '@/lib/rimless-tanks'
 
 export const dynamic = 'force-static'
@@ -73,17 +74,10 @@ export default function BrandsPage() {
             ))}
           </ul>
 
-          <nav aria-label="Related pages" className="flex flex-col gap-3 border-t border-border pt-8">
-            <p className="text-sm text-muted-foreground">{"Don't see your brand? Shop by tank size instead."}</p>
-            <div className="flex flex-wrap gap-6 text-sm font-semibold">
-              <Link className="text-primary-text underline underline-offset-4" href="/sizes">
-                Browse lid guides by tank size
-              </Link>
-              <Link className="text-primary-text underline underline-offset-4" href="/products/magnetic-aquarium-mesh-lid">
-                See the magnetic mesh lid kit
-              </Link>
-            </div>
-          </nav>
+          <CtaCard
+            title="Don't see your brand?"
+            description="Every BESEGEM lid is cut to order and fits any rimless tank. Enter your tank's outer dimensions in the configurator for an instant price — or email us and we'll help you confirm the fit."
+          />
 
           <aside aria-label="Trademark disclaimer" className="border-t border-border pt-6">
             <p className="max-w-3xl text-sm leading-relaxed text-muted-foreground">
