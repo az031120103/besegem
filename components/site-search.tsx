@@ -1,6 +1,7 @@
 'use client'
 
 import { useCallback, useEffect, useMemo, useRef, useState } from 'react'
+import { createPortal } from 'react-dom'
 import { Search, X } from 'lucide-react'
 import { SEARCH_QUICK_LINKS, searchSite, type SearchResult } from '@/lib/search'
 
@@ -17,8 +18,24 @@ export function SiteSearch({
 }) {
   const [query, setQuery] = useState('')
   const [activeIndex, setActiveIndex] = useState(0)
+  const [mounted, setMounted] = useState(false)
   const inputRef = useRef<HTMLInputElement>(null)
   const listRef = useRef<HTMLUListElement>(null)
+  // Scroll the active result into view only for keyboard navigation.
+  // Hovering a result also moves the highlight, but scrolling for a
+  // hover feeds back into itself: scroll -> a different item ends up
+  // under the mouse -> mouseenter moves the highlight -> scroll again.
+  // That render/scroll/hover cycle is what froze the page on input
+  // (the highlight reset on each keystroke fired the scroll). The flag
+  // is set only by ArrowUp/ArrowDown below.
+  const scrollOnActiveChangeRef = useRef(false)
+
+  // The portal target (document.body) only exists on the client. The
+  // first render (server prerender + hydration) returns null so there
+  // is no hydration mismatch; the modal mounts after hydration.
+  useEffect(() => {
+    setMounted(true)
+  }, [])
 
   const trimmedQuery = query.trim()
   const results = useMemo(
@@ -26,10 +43,21 @@ export function SiteSearch({
     [trimmedQuery],
   )
   // The custom-build entry is the call to action; keep it visually
-  // separate from the brand/model/size hits.
-  const customEntry = results.find((result) => result.kind === 'custom')
-  const hitResults = results.filter((result) => result.kind !== 'custom')
-  const allResults = [...hitResults, ...(customEntry ? [customEntry] : [])]
+  // separate from the brand/model/size hits. These derivations are
+  // memoized so the arrays (and the keyboard handler that depends on
+  // them) keep stable identities across renders with the same query.
+  const customEntry = useMemo(
+    () => results.find((result) => result.kind === 'custom'),
+    [results],
+  )
+  const hitResults = useMemo(
+    () => results.filter((result) => result.kind !== 'custom'),
+    [results],
+  )
+  const allResults = useMemo(
+    () => [...hitResults, ...(customEntry ? [customEntry] : [])],
+    [hitResults, customEntry],
+  )
 
   useEffect(() => {
     if (open) {
@@ -57,12 +85,26 @@ export function SiteSearch({
     }
   }, [open, onClose])
 
-  useEffect(() => {
+  // The highlight reset lives here, in the input's onChange, instead
+  // of a separate effect watching the query: one state update per
+  // keystroke, no extra render, and no effect that can re-fire.
+  const handleQueryChange = (event: React.ChangeEvent<HTMLInputElement>) => {
+    setQuery(event.target.value)
     setActiveIndex(0)
-  }, [trimmedQuery])
+  }
 
-  // Keep the keyboard-active result in view while navigating.
+  const handleClear = () => {
+    setQuery('')
+    setActiveIndex(0)
+    inputRef.current?.focus()
+  }
+
+  // Keep the keyboard-active result in view while navigating — only
+  // when the highlight moved via the keyboard (see the flag above).
+  // Hover-driven highlight changes deliberately do not scroll.
   useEffect(() => {
+    if (!scrollOnActiveChangeRef.current) return
+    scrollOnActiveChangeRef.current = false
     const list = listRef.current
     if (!list) return
     const active = list.querySelector<HTMLElement>(`[data-index="${activeIndex}"]`)
@@ -73,9 +115,11 @@ export function SiteSearch({
     (event: React.KeyboardEvent) => {
       if (event.key === 'ArrowDown' && allResults.length > 0) {
         event.preventDefault()
+        scrollOnActiveChangeRef.current = true
         setActiveIndex((index) => Math.min(index + 1, allResults.length - 1))
       } else if (event.key === 'ArrowUp' && allResults.length > 0) {
         event.preventDefault()
+        scrollOnActiveChangeRef.current = true
         setActiveIndex((index) => Math.max(index - 1, 0))
       } else if (event.key === 'Enter' && allResults.length > 0) {
         event.preventDefault()
@@ -117,7 +161,13 @@ export function SiteSearch({
     [activeIndex, onClose],
   )
 
-  return (
+  // The modal lives in a portal on document.body, not inside the
+  // sticky header: the header's backdrop-filter makes it the
+  // containing block for fixed descendants, which clipped the old
+  // overlay to the header bar. Until the client has mounted, render
+  // nothing (see the mounted flag above) so prerendered HTML matches.
+  if (!mounted) return null
+  return createPortal(
     <div
       hidden={!open}
       className="fixed inset-0 z-50"
@@ -137,7 +187,7 @@ export function SiteSearch({
             ref={inputRef}
             type="text"
             value={query}
-            onChange={(event) => setQuery(event.target.value)}
+            onChange={handleQueryChange}
             onKeyDown={onInputKeyDown}
             placeholder="Search brands, models, or sizes…"
             aria-label="Search brands, models, or sizes"
@@ -145,14 +195,17 @@ export function SiteSearch({
             className="min-w-0 flex-1 bg-transparent text-base outline-none placeholder:text-muted-foreground"
           />
           {query ? (
-            <button
-              type="button"
-              onClick={() => setQuery('')}
-              aria-label="Clear search"
-              className="inline-flex size-8 shrink-0 items-center justify-center rounded-lg text-muted-foreground transition-colors hover:bg-secondary hover:text-foreground"
-            >
-              <X className="size-4" aria-hidden="true" />
-            </button>
+            <>
+              <button
+                type="button"
+                onClick={handleClear}
+                aria-label="Clear search"
+                className="shrink-0 rounded-lg px-2 py-1 text-sm font-semibold text-muted-foreground transition-colors hover:bg-secondary hover:text-foreground"
+              >
+                Clear
+              </button>
+              <span className="h-5 w-px shrink-0 bg-border" aria-hidden="true" />
+            </>
           ) : null}
           <button
             type="button"
@@ -213,6 +266,7 @@ export function SiteSearch({
           </div>
         )}
       </div>
-    </div>
+    </div>,
+    document.body,
   )
 }

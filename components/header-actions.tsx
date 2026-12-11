@@ -1,6 +1,6 @@
 'use client'
 
-import { useState } from 'react'
+import { useCallback, useState } from 'react'
 import { Search, ShoppingCart } from 'lucide-react'
 import { useCart } from '@/components/cart-provider'
 import { SiteSearch } from '@/components/site-search'
@@ -10,6 +10,10 @@ import { SiteSearch } from '@/components/site-search'
 export function HeaderActions() {
   const { count, openCart } = useCart()
   const [searchOpen, setSearchOpen] = useState(false)
+  // Stable identity: SiteSearch's Esc/body-scroll effect depends on
+  // onClose, so an inline arrow would re-run that effect on every
+  // header render.
+  const closeSearch = useCallback(() => setSearchOpen(false), [])
 
   return (
     <>
@@ -36,7 +40,7 @@ export function HeaderActions() {
           ) : null}
         </button>
       </div>
-      <SiteSearch open={searchOpen} onClose={() => setSearchOpen(false)} />
+      <SiteSearch open={searchOpen} onClose={closeSearch} />
     </>
   )
 }
