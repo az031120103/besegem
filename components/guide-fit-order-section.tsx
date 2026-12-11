@@ -58,6 +58,7 @@ export function GuideFitOrderSection({
           onUnitChange={setUnit}
           onLengthChange={setLength}
           onWidthChange={setWidth}
+          hideDimensionInputs
         />
       </div>
     </section>

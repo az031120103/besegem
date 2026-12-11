@@ -31,9 +31,9 @@ export interface LidFitCalculatorProps {
 }
 
 const UNIT_OPTIONS: ReadonlyArray<{ value: DimensionUnit; label: string; suffix: string }> = [
-  { value: 'in', label: 'Inches (in)', suffix: 'in' },
-  { value: 'cm', label: 'Centimeters (cm)', suffix: 'cm' },
-  { value: 'mm', label: 'Millimeters (mm)', suffix: 'mm' },
+  { value: 'in', label: 'in', suffix: 'in' },
+  { value: 'cm', label: 'cm', suffix: 'cm' },
+  { value: 'mm', label: 'mm', suffix: 'mm' },
 ]
 
 const MAX_LENGTH_IN = cmToInch(MAX_LID_LENGTH_CM)

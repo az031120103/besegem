@@ -84,6 +84,10 @@ export interface MeshLidOrderBoxProps {
   onUnitChange?: (unit: DimensionUnit) => void
   onLengthChange?: (value: string) => void
   onWidthChange?: (value: string) => void
+  // On pages that already show the fit calculator next to this box, hide
+  // the duplicate unit + dimension inputs here; Lid size, price and
+  // checkout keep reading the shared state above.
+  hideDimensionInputs?: boolean
 }
 
 export function MeshLidOrderBox({
@@ -97,6 +101,7 @@ export function MeshLidOrderBox({
   onUnitChange,
   onLengthChange,
   onWidthChange,
+  hideDimensionInputs = false,
 }: MeshLidOrderBoxProps = {}) {
   const [internalUnit, setInternalUnit] = useState<DimensionUnit>(defaultUnit)
   const [internalLength, setInternalLength] = useState<string>(() =>
@@ -217,62 +222,66 @@ export function MeshLidOrderBox({
         </span>
       </div>
 
-      <fieldset className="mt-5">
-        <legend className="text-sm font-medium text-muted-foreground">Unit</legend>
-        <div className="mt-2 inline-flex rounded-lg border border-border p-0.5">
-          {UNITS.map((u) => (
-            <button
-              key={u}
-              type="button"
-              onClick={() => handleUnitChange(u)}
-              aria-pressed={unit === u}
-              className={`min-h-9 rounded-md px-4 text-sm font-semibold transition-colors focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary ${
-                unit === u
-                  ? 'bg-primary text-primary-foreground'
-                  : 'text-muted-foreground hover:text-foreground'
-              }`}
-            >
-              {UNIT_LABELS[u]}
-            </button>
-          ))}
-        </div>
-      </fieldset>
+      {!hideDimensionInputs ? (
+        <>
+          <fieldset className="mt-5">
+            <legend className="text-sm font-medium text-muted-foreground">Unit</legend>
+            <div className="mt-2 inline-flex rounded-lg border border-border p-0.5">
+              {UNITS.map((u) => (
+                <button
+                  key={u}
+                  type="button"
+                  onClick={() => handleUnitChange(u)}
+                  aria-pressed={unit === u}
+                  className={`min-h-9 rounded-md px-4 text-sm font-semibold transition-colors focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary ${
+                    unit === u
+                      ? 'bg-primary text-primary-foreground'
+                      : 'text-muted-foreground hover:text-foreground'
+                  }`}
+                >
+                  {UNIT_LABELS[u]}
+                </button>
+              ))}
+            </div>
+          </fieldset>
 
-      <div className="mt-4 grid grid-cols-2 gap-4">
-        <label className="flex flex-col gap-1.5">
-          <span className="text-sm font-medium text-muted-foreground">Length ({UNIT_LABELS[unit]})</span>
-          <input
-            type="text"
-            inputMode="decimal"
-            autoComplete="off"
-            value={length}
-            onChange={(event) => setLengthValue(sanitizeDimensionInput(event.target.value))}
-            onBlur={(event) => {
-              const value = event.target.value
-              if (value.endsWith('.')) setLengthValue(value.slice(0, -1))
-            }}
-            className="min-h-11 rounded-lg border border-border bg-background px-3 text-base font-semibold focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary"
-          />
-        </label>
-        <label className="flex flex-col gap-1.5">
-          <span className="text-sm font-medium text-muted-foreground">Width ({UNIT_LABELS[unit]})</span>
-          <input
-            type="text"
-            inputMode="decimal"
-            autoComplete="off"
-            value={width}
-            onChange={(event) => setWidthValue(sanitizeDimensionInput(event.target.value))}
-            onBlur={(event) => {
-              const value = event.target.value
-              if (value.endsWith('.')) setWidthValue(value.slice(0, -1))
-            }}
-            className="min-h-11 rounded-lg border border-border bg-background px-3 text-base font-semibold focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary"
-          />
-        </label>
-      </div>
-      <p className="mt-2 text-xs text-muted-foreground">
-        Sides can be swapped — we use the longer and shorter of the two. Valid range: 15×15 cm to 200×60 cm.
-      </p>
+          <div className="mt-4 grid grid-cols-2 gap-4">
+            <label className="flex flex-col gap-1.5">
+              <span className="text-sm font-medium text-muted-foreground">Length ({UNIT_LABELS[unit]})</span>
+              <input
+                type="text"
+                inputMode="decimal"
+                autoComplete="off"
+                value={length}
+                onChange={(event) => setLengthValue(sanitizeDimensionInput(event.target.value))}
+                onBlur={(event) => {
+                  const value = event.target.value
+                  if (value.endsWith('.')) setLengthValue(value.slice(0, -1))
+                }}
+                className="min-h-11 rounded-lg border border-border bg-background px-3 text-base font-semibold focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary"
+              />
+            </label>
+            <label className="flex flex-col gap-1.5">
+              <span className="text-sm font-medium text-muted-foreground">Width ({UNIT_LABELS[unit]})</span>
+              <input
+                type="text"
+                inputMode="decimal"
+                autoComplete="off"
+                value={width}
+                onChange={(event) => setWidthValue(sanitizeDimensionInput(event.target.value))}
+                onBlur={(event) => {
+                  const value = event.target.value
+                  if (value.endsWith('.')) setWidthValue(value.slice(0, -1))
+                }}
+                className="min-h-11 rounded-lg border border-border bg-background px-3 text-base font-semibold focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary"
+              />
+            </label>
+          </div>
+          <p className="mt-2 text-xs text-muted-foreground">
+            Sides can be swapped — we use the longer and shorter of the two. Valid range: 15×15 cm to 200×60 cm.
+          </p>
+        </>
+      ) : null}
 
       <label className="mt-4 flex cursor-pointer items-center gap-3 rounded-lg border border-border bg-background px-4 py-3">
         <input
