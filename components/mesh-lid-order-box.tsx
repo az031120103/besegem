@@ -1,0 +1,249 @@
+'use client'
+
+import { useMemo, useState } from 'react'
+import Link from 'next/link'
+import { Minus, Plus, ShieldCheck, Truck } from 'lucide-react'
+
+import { calculateMeshLidQuote, type DimensionUnit } from '@/lib/pricing'
+import { INQUIRY_EMAIL } from '@/lib/checkout-config'
+
+const UNITS: DimensionUnit[] = ['in', 'cm', 'mm']
+
+const UNIT_LABELS: Record<DimensionUnit, string> = {
+  in: 'in',
+  cm: 'cm',
+  mm: 'mm',
+}
+
+// 24 × 12 in = 610 × 305 mm, a common 29-gallon footprint.
+const INITIAL_LENGTH = 24
+const INITIAL_WIDTH = 12
+
+interface CheckoutResponse {
+  url?: string
+  error?: string
+}
+
+export function MeshLidOrderBox() {
+  const [unit, setUnit] = useState<DimensionUnit>('in')
+  const [length, setLength] = useState(INITIAL_LENGTH)
+  const [width, setWidth] = useState(INITIAL_WIDTH)
+  const [hasFeedingWindow, setHasFeedingWindow] = useState(true)
+  const [quantity, setQuantity] = useState(1)
+  const [submitting, setSubmitting] = useState(false)
+  const [checkoutError, setCheckoutError] = useState<string | null>(null)
+
+  const quote = useMemo(
+    () => calculateMeshLidQuote({ length, width, unit, hasFeedingWindow }),
+    [length, width, unit, hasFeedingWindow],
+  )
+
+  const unitPriceCents = quote.valid ? quote.baseCents + quote.feedingWindowCents : 0
+  const totalCents = unitPriceCents * quantity
+
+  const formattedUnitPrice = quote.valid
+    ? `$${(unitPriceCents / 100).toFixed(2)}`
+    : null
+  const formattedTotal = quote.valid ? `$${(totalCents / 100).toFixed(2)}` : null
+
+  const canSubmit = quote.valid && !submitting
+
+  function handleQuantityChange(next: number) {
+    setQuantity(Math.min(20, Math.max(1, next)))
+  }
+
+  async function handleCheckout() {
+    if (!quote.valid) return
+    setSubmitting(true)
+    setCheckoutError(null)
+    try {
+      const response = await fetch('/api/checkout', {
+        method: 'POST',
+        headers: { 'content-type': 'application/json' },
+        body: JSON.stringify({ length, width, unit, hasFeedingWindow, quantity }),
+      })
+      const data = (await response.json()) as CheckoutResponse
+      if (response.ok && data.url) {
+        window.location.href = data.url
+        return
+      }
+      setCheckoutError(
+        data.error ?? 'Checkout could not be started. Please try again.',
+      )
+    } catch {
+      setCheckoutError('Checkout could not be started. Please try again.')
+    } finally {
+      setSubmitting(false)
+    }
+  }
+
+  return (
+    <div id="order-calculator" className="scroll-mt-24 rounded-2xl border border-border bg-card p-5 sm:p-6">
+      <div className="flex items-baseline justify-between gap-4">
+        <h2 className="text-2xl font-extrabold tracking-tight">Build your lid</h2>
+        <span className="inline-flex items-center gap-1.5 rounded-full bg-secondary px-3 py-1 text-xs font-semibold text-secondary-foreground">
+          <Truck className="size-3.5" aria-hidden="true" />
+          Free Worldwide Shipping
+        </span>
+      </div>
+
+      <fieldset className="mt-5">
+        <legend className="text-sm font-medium text-muted-foreground">Unit</legend>
+        <div className="mt-2 inline-flex rounded-lg border border-border p-0.5">
+          {UNITS.map((u) => (
+            <button
+              key={u}
+              type="button"
+              onClick={() => setUnit(u)}
+              aria-pressed={unit === u}
+              className={`min-h-9 rounded-md px-4 text-sm font-semibold transition-colors focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary ${
+                unit === u
+                  ? 'bg-primary text-primary-foreground'
+                  : 'text-muted-foreground hover:text-foreground'
+              }`}
+            >
+              {UNIT_LABELS[u]}
+            </button>
+          ))}
+        </div>
+      </fieldset>
+
+      <div className="mt-4 grid grid-cols-2 gap-4">
+        <label className="flex flex-col gap-1.5">
+          <span className="text-sm font-medium text-muted-foreground">Length ({UNIT_LABELS[unit]})</span>
+          <input
+            type="number"
+            inputMode="decimal"
+            min={0}
+            step="any"
+            value={length}
+            onChange={(event) => setLength(Number(event.target.value))}
+            className="min-h-11 rounded-lg border border-border bg-background px-3 text-base font-semibold focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary"
+          />
+        </label>
+        <label className="flex flex-col gap-1.5">
+          <span className="text-sm font-medium text-muted-foreground">Width ({UNIT_LABELS[unit]})</span>
+          <input
+            type="number"
+            inputMode="decimal"
+            min={0}
+            step="any"
+            value={width}
+            onChange={(event) => setWidth(Number(event.target.value))}
+            className="min-h-11 rounded-lg border border-border bg-background px-3 text-base font-semibold focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary"
+          />
+        </label>
+      </div>
+      <p className="mt-2 text-xs text-muted-foreground">
+        Sides can be swapped — we use the longer and shorter of the two. Valid range: 15×15 cm to 200×60 cm.
+      </p>
+
+      <label className="mt-4 flex cursor-pointer items-center gap-3 rounded-lg border border-border bg-background px-4 py-3">
+        <input
+          type="checkbox"
+          checked={hasFeedingWindow}
+          onChange={(event) => setHasFeedingWindow(event.target.checked)}
+          className="size-4 accent-[var(--primary)]"
+        />
+        <span className="font-medium">Feeding window</span>
+        <span className="ml-auto text-sm font-semibold text-primary-text">+$4.00</span>
+      </label>
+
+      <div className="mt-4 flex items-center justify-between gap-4">
+        <span className="text-sm font-medium text-muted-foreground">Quantity</span>
+        <div className="inline-flex items-center rounded-lg border border-border">
+          <button
+            type="button"
+            onClick={() => handleQuantityChange(quantity - 1)}
+            disabled={quantity <= 1}
+            aria-label="Decrease quantity"
+            className="inline-flex size-9 items-center justify-center text-muted-foreground transition-colors hover:text-foreground disabled:opacity-40"
+          >
+            <Minus className="size-4" aria-hidden="true" />
+          </button>
+          <span aria-live="polite" className="w-8 text-center text-base font-bold">
+            {quantity}
+          </span>
+          <button
+            type="button"
+            onClick={() => handleQuantityChange(quantity + 1)}
+            disabled={quantity >= 20}
+            aria-label="Increase quantity"
+            className="inline-flex size-9 items-center justify-center text-muted-foreground transition-colors hover:text-foreground disabled:opacity-40"
+          >
+            <Plus className="size-4" aria-hidden="true" />
+          </button>
+        </div>
+      </div>
+
+      {quote.valid ? (
+        <dl className="mt-5 space-y-2 rounded-lg border border-border bg-background p-4 text-sm">
+          <div className="flex justify-between gap-4">
+            <dt className="text-muted-foreground">Lid size</dt>
+            <dd className="font-semibold">
+              {quote.longMm} × {quote.shortMm} mm
+              <span className="font-normal text-muted-foreground">
+                {' '}({(quote.longMm / 10).toFixed(1)} × {(quote.shortMm / 10).toFixed(1)} cm)
+              </span>
+            </dd>
+          </div>
+          <div className="flex justify-between gap-4">
+            <dt className="text-muted-foreground">Unit price</dt>
+            <dd className="font-semibold">{formattedUnitPrice}</dd>
+          </div>
+          {quantity > 1 ? (
+            <div className="flex justify-between gap-4">
+              <dt className="text-muted-foreground">
+                Total (× {quantity})
+              </dt>
+              <dd className="text-lg font-extrabold">{formattedTotal}</dd>
+            </div>
+          ) : (
+            <div className="flex justify-between gap-4 border-t border-border pt-2">
+              <dt className="text-muted-foreground">Total</dt>
+              <dd className="text-lg font-extrabold">{formattedTotal}</dd>
+            </div>
+          )}
+        </dl>
+      ) : quote.errorCode === 'OVERSIZE' ? (
+        <div className="mt-5 rounded-lg border border-border bg-secondary p-4 text-sm leading-relaxed">
+          Sizes above 200 × 60 cm are beyond our standard range and need a custom quote.{' '}
+          <a
+            href={`mailto:${INQUIRY_EMAIL}?subject=${encodeURIComponent('Custom oversize mesh lid quote')}`}
+            className="font-semibold underline underline-offset-4"
+          >
+            Contact us
+          </a>{' '}
+          for an oversize custom order, or{' '}
+          <Link href="/about" className="font-semibold underline underline-offset-4">
+            learn more about us
+          </Link>
+          .
+        </div>
+      ) : (
+        <p role="alert" className="mt-5 rounded-lg border border-destructive/30 bg-destructive/10 p-4 text-sm font-medium text-destructive">
+          Please enter positive dimensions for length and width.
+        </p>
+      )}
+
+      {checkoutError ? (
+        <p role="alert" className="mt-3 rounded-lg border border-destructive/30 bg-destructive/10 p-4 text-sm font-medium text-destructive">
+          {checkoutError}
+        </p>
+      ) : null}
+
+      <button
+        type="button"
+        onClick={handleCheckout}
+        disabled={!canSubmit}
+        className="mt-5 inline-flex min-h-12 w-full items-center justify-center gap-2 rounded-full bg-primary px-5 py-3 font-semibold text-primary-foreground transition-opacity hover:opacity-90 disabled:pointer-events-none disabled:opacity-50 focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-primary"
+      >
+        {submitting ? 'Redirecting to Stripe…' : 'Proceed to Checkout'}
+      </button>
+      <p className="mt-3 flex items-center justify-center gap-1.5 text-xs text-muted-foreground">
+        <ShieldCheck className="size-3.5" aria-hidden="true" />
+        Secure checkout powered by Stripe
+      </p>
+    </div>
+  )
+}

@@ -1,9 +1,9 @@
 import Image from 'next/image'
 import Link from 'next/link'
-import { ArrowUpRight, Check } from 'lucide-react'
-import { AMAZON_FEEDING_WINDOW_URL } from '@/lib/links'
+import { Check } from 'lucide-react'
 import { SiteFooter } from '@/components/site-footer'
 import { SiteHeader } from '@/components/site-header'
+import { MeshLidOrderBox } from '@/components/mesh-lid-order-box'
 
 const siteUrl = 'https://www.besegem.com'
 const productUrl = `${siteUrl}/products/magnetic-aquarium-mesh-lid`
@@ -22,8 +22,7 @@ const structuredData = {
       '@type': 'Product',
       '@id': `${productUrl}#product`,
       name: 'BESEGEM Magnetic Aquarium Mesh Lid with Feeding Window',
-      sku: 'B0H97H9M92',
-      productID: 'B0H97H9M92',
+      sku: 'BSEG-MESH-FW',
       description:
         'A cut-to-fit black nylon mesh aquarium cover with a built-in feeding window and magnetic fit kit. Designed to fit multiple aquarium sizes.',
       image: `${siteUrl}/images/feeding-window.png`,
@@ -38,15 +37,13 @@ const structuredData = {
         bestRating: '5',
       },
       offers: {
-        '@type': 'Offer',
-        url: AMAZON_FEEDING_WINDOW_URL,
+        '@type': 'AggregateOffer',
+        url: productUrl,
         priceCurrency: 'USD',
-        price: '23.90',
+        lowPrice: '29.90',
+        highPrice: '133.00',
+        offerCount: '20',
         availability: 'https://schema.org/InStock',
-        inventoryLevel: {
-          '@type': 'QuantitativeValue',
-          value: 100,
-        },
         itemCondition: 'https://schema.org/NewCondition',
       },
       additionalProperty: [
@@ -122,30 +119,26 @@ export function MagneticAquariumMeshLidPage() {
         </nav>
 
         <section className="border-b border-border">
-          <div className="mx-auto grid max-w-6xl items-center gap-10 px-5 py-12 md:grid-cols-[1.05fr_1fr] md:py-20">
+          <div className="mx-auto grid max-w-6xl items-start gap-10 px-5 py-12 md:grid-cols-[1.05fr_1fr] md:py-20">
             <div className="flex flex-col items-start gap-6">
               <p className="font-mono text-xs uppercase tracking-[0.25em] text-primary-text">BESEGEM Product Guide</p>
               <h1 className="text-4xl font-extrabold leading-tight tracking-tight text-balance md:text-6xl">
                 Magnetic Aquarium Mesh Lid with Feeding Window
               </h1>
               <p className="max-w-xl text-lg leading-relaxed text-muted-foreground text-pretty">
-                A cut-to-fit black nylon mesh aquarium cover with a built-in feeding opening and magnetic fit kit. Designed to fit multiple aquarium sizes.
+                A cut-to-fit black nylon mesh aquarium cover with a built-in feeding opening and magnetic fit kit. Enter your tank size for an instant price, shipped free worldwide.
               </p>
               <dl className="grid w-full max-w-xl grid-cols-2 gap-3 rounded-2xl border border-border bg-card p-4 sm:grid-cols-3">
-                <div><dt className="text-sm text-muted-foreground">Amazon price</dt><dd className="mt-1 text-xl font-bold">$23.90</dd></div>
+                <div><dt className="text-sm text-muted-foreground">Starting price</dt><dd className="mt-1 text-xl font-bold">$29.90</dd></div>
                 <div><dt className="text-sm text-muted-foreground">Customer rating</dt><dd className="mt-1 text-xl font-bold">4.5 / 5 <span className="text-sm font-medium text-muted-foreground">(2 reviews)</span></dd></div>
-                <div><dt className="text-sm text-muted-foreground">Inventory shown</dt><dd className="mt-1 text-xl font-bold">100 units</dd></div>
+                <div><dt className="text-sm text-muted-foreground">Shipping</dt><dd className="mt-1 text-xl font-bold">Free, worldwide</dd></div>
               </dl>
-              <p className="text-sm text-muted-foreground">Amazon prices, reviews, and availability may change. Check the live listing for the latest details.</p>
               <div className="flex flex-wrap gap-3">
                 <a
-                  href={AMAZON_FEEDING_WINDOW_URL}
-                  target="_blank"
-                  rel="noopener noreferrer"
+                  href="#order-calculator"
                   className="inline-flex min-h-12 items-center gap-2 rounded-full bg-primary px-5 py-3 font-semibold text-primary-foreground transition-opacity hover:opacity-90 focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-primary"
                 >
-                  Shop Feeding Window
-                  <ArrowUpRight className="size-4" aria-hidden="true" />
+                  Price Your Lid
                 </a>
               </div>
               <p className="max-w-lg text-sm leading-relaxed text-muted-foreground">
@@ -153,14 +146,17 @@ export function MagneticAquariumMeshLidPage() {
                 jumping or a substitute for checking the fit around equipment.
               </p>
             </div>
+            <MeshLidOrderBox />
+          </div>
+          <div className="mx-auto max-w-6xl px-5 pb-12 md:pb-20">
             <Image
               src="/images/feeding-window.png"
               alt="BESEGEM magnetic aquarium mesh lid with its feeding window open"
               width={1024}
               height={1024}
-              sizes="(max-width: 768px) calc(100vw - 2.5rem), 45vw"
+              sizes="(max-width: 768px) calc(100vw - 2.5rem), 100vw"
               priority
-              className="aspect-square w-full rounded-2xl object-cover"
+              className="aspect-[2/1] w-full rounded-2xl object-cover"
             />
           </div>
         </section>
@@ -175,7 +171,7 @@ export function MagneticAquariumMeshLidPage() {
                 </h2>
               </div>
               <p className="leading-relaxed text-muted-foreground">
-                The mesh can be trimmed for a tailored fit across multiple aquarium sizes. Check the live Amazon listing for fit guidance and account for filters, cables, and other equipment before installation.
+                The mesh can be trimmed for a tailored fit across multiple aquarium sizes. Use the order calculator above for fit guidance and account for filters, cables, and other equipment before installation.
               </p>
               <dl className="divide-y divide-border border-y border-border">
                 <div className="flex justify-between gap-4 py-3"><dt className="text-muted-foreground">Material</dt><dd className="text-right font-medium">Nylon mesh</dd></div>
@@ -263,8 +259,8 @@ export function MagneticAquariumMeshLidPage() {
                   How should I check the fit?
                 </summary>
                 <p className="mt-3 max-w-3xl leading-relaxed text-muted-foreground">
-                  Measure the outside perimeter of your tank, account for filters and cables, and compare your
-                  measurements with the current size details on the product listing before ordering.
+                  Measure the outside perimeter of your tank, account for filters and cables, and enter the
+                  dimensions in the order calculator above before ordering.
                 </p>
               </details>
             </div>
