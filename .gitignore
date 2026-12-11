@@ -16,3 +16,4 @@ node_modules
 .DS_Store
 # Cloudflare Pages static-export output
 out/
+.env
