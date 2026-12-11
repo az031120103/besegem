@@ -1,4 +1,4 @@
-import { ArrowRight } from 'lucide-react'
+import { Truck } from 'lucide-react'
 import { CurrencySwitcher } from '@/components/currency-switcher'
 
 const links = [
@@ -20,16 +20,14 @@ export function SiteHeader() {
           <span className="mesh size-8 rounded-lg bg-primary text-primary-foreground/40" aria-hidden="true" />
           <span className="text-xl font-bold tracking-tight">BESEGEM</span>
         </a>
-        <p className="hidden text-sm font-medium text-muted-foreground lg:block">Thoughtful covers for happier fishkeeping</p>
-        <a href="/products/magnetic-aquarium-mesh-lid#order-calculator" className="inline-flex shrink-0 items-center gap-2 rounded-full border border-border bg-card px-4 py-2.5 text-sm font-semibold text-card-foreground shadow-sm transition-shadow hover:shadow-md">
-          Order Custom Lid <ArrowRight className="size-4" aria-hidden="true" />
-        </a>
+        <p className="hidden min-w-0 flex-1 items-center justify-center gap-1.5 text-sm font-medium text-muted-foreground md:flex">
+          <Truck className="size-4 shrink-0" aria-hidden="true" />
+          <span className="truncate">Free Worldwide Shipping</span>
+        </p>
+        <CurrencySwitcher />
       </div>
       <nav aria-label="Main navigation" className="mx-auto max-w-6xl overflow-x-auto px-5">
         <ul className="flex w-max items-center gap-7 text-sm font-medium text-muted-foreground md:gap-9">
-          <li className="flex items-center">
-            <CurrencySwitcher />
-          </li>
           {links.map((link) => (
             <li key={link.href}>
               <a href={link.href} className="block border-b-2 border-transparent py-3 transition-colors hover:border-primary hover:text-foreground focus-visible:border-primary focus-visible:text-foreground">

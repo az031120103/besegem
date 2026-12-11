@@ -40,12 +40,15 @@ export function SiteFooter() {
           </div>
           </div>
         </div>
-        <div className="flex flex-col gap-5 border-t border-border pt-6">
-          <div className="flex flex-col gap-3">
+        <div className="flex flex-col gap-4 border-t border-border pt-6 lg:flex-row lg:items-center lg:justify-between">
+          <div className="flex flex-col gap-1 text-sm text-muted-foreground sm:flex-row sm:items-center sm:gap-6">
+            <p>{`© ${new Date().getFullYear()} BESEGEM · BESE Aquariums`}</p>
+            <p>Direct-to-consumer store · support@besegem.com</p>
+          </div>
+          <div className="flex flex-wrap items-center gap-x-3 gap-y-2">
             <p className="text-xs font-semibold uppercase tracking-[0.2em] text-muted-foreground">We accept</p>
             <PaymentBadges />
           </div>
-          <div className="flex flex-col gap-3 text-sm text-muted-foreground md:flex-row md:items-center md:justify-between"><p>{`© ${new Date().getFullYear()} BESEGEM · BESE Aquariums`}</p><p>Direct-to-consumer store · support@besegem.com</p></div>
         </div>
       </div>
     </footer>

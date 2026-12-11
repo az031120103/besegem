@@ -2,7 +2,7 @@
 
 import { useEffect, useMemo, useRef, useState } from 'react'
 import Link from 'next/link'
-import { Minus, Plus, ShieldCheck, Truck } from 'lucide-react'
+import { Minus, Plus, Truck } from 'lucide-react'
 
 import { calculateMeshLidQuote, FEEDING_WINDOW_CENTS, type DimensionUnit } from '@/lib/pricing'
 import { saveUnitPreference } from '@/lib/geo'
@@ -436,10 +436,6 @@ export function MeshLidOrderBox({
       >
         {submitting ? 'Redirecting to Stripe…' : 'Proceed to Checkout'}
       </button>
-      <p className="mt-3 flex items-center justify-center gap-1.5 text-xs text-muted-foreground">
-        <ShieldCheck className="size-3.5" aria-hidden="true" />
-        Secure checkout powered by Stripe
-      </p>
     </div>
   )
 }
