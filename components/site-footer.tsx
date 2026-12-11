@@ -1,4 +1,5 @@
 import { ArrowRight, Mail } from 'lucide-react'
+import { PaymentBadges } from '@/components/payment-badges'
 
 export function SiteFooter() {
   return (
@@ -39,7 +40,13 @@ export function SiteFooter() {
           </div>
           </div>
         </div>
-        <div className="flex flex-col gap-3 border-t border-border pt-6 text-sm text-muted-foreground md:flex-row md:items-center md:justify-between"><p>{`© ${new Date().getFullYear()} BESEGEM · BESE Aquariums`}</p><p>Direct-to-consumer store · support@besegem.com</p></div>
+        <div className="flex flex-col gap-5 border-t border-border pt-6">
+          <div className="flex flex-col gap-3">
+            <p className="text-xs font-semibold uppercase tracking-[0.2em] text-muted-foreground">We accept</p>
+            <PaymentBadges />
+          </div>
+          <div className="flex flex-col gap-3 text-sm text-muted-foreground md:flex-row md:items-center md:justify-between"><p>{`© ${new Date().getFullYear()} BESEGEM · BESE Aquariums`}</p><p>Direct-to-consumer store · support@besegem.com</p></div>
+        </div>
       </div>
     </footer>
   )
