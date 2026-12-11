@@ -11,7 +11,7 @@
 
 function Chip({ children }: { children: React.ReactNode }) {
   return (
-    <li className="flex h-8 w-12 items-center justify-center rounded-md border border-border bg-white shadow-sm">
+    <li className="flex h-7 w-10 items-center justify-center rounded border border-border bg-white shadow-sm">
       {children}
     </li>
   )
@@ -19,9 +19,9 @@ function Chip({ children }: { children: React.ReactNode }) {
 
 export function PaymentBadges() {
   return (
-    <ul className="flex flex-wrap items-center gap-2" aria-label="Accepted payment methods">
+    <ul className="flex flex-wrap items-center gap-1.5" aria-label="Accepted payment methods">
       <Chip>
-        <svg viewBox="0 8 24 8" className="h-auto w-9" role="img" aria-label="Visa">
+        <svg viewBox="0 8 24 8" className="h-auto w-7" role="img" aria-label="Visa">
           <title>Visa</title>
           <path
             fill="#1A1F71"
@@ -30,7 +30,7 @@ export function PaymentBadges() {
         </svg>
       </Chip>
       <Chip>
-        <svg viewBox="1.5 5 21 14" className="h-5 w-auto" role="img" aria-label="Mastercard">
+        <svg viewBox="1.5 5 21 14" className="h-4 w-auto" role="img" aria-label="Mastercard">
           <title>Mastercard</title>
           <circle cx="8.5" cy="12" r="7" fill="#EB001B" />
           <circle cx="15.5" cy="12" r="7" fill="#F79E1B" />
@@ -38,7 +38,7 @@ export function PaymentBadges() {
         </svg>
       </Chip>
       <Chip>
-        <svg viewBox="0 0 34 20" className="h-5 w-auto" role="img" aria-label="American Express">
+        <svg viewBox="0 0 34 20" className="h-4 w-auto" role="img" aria-label="American Express">
           <title>American Express</title>
           <rect width="34" height="20" rx="3" fill="#2E77BC" />
           <text
@@ -55,7 +55,7 @@ export function PaymentBadges() {
         </svg>
       </Chip>
       <Chip>
-        <svg viewBox="0 0 24 24" className="h-5 w-auto" role="img" aria-label="Apple Pay">
+        <svg viewBox="0 0 24 24" className="h-4 w-auto" role="img" aria-label="Apple Pay">
           <title>Apple Pay</title>
           <path
             fill="#000000"
@@ -64,7 +64,7 @@ export function PaymentBadges() {
         </svg>
       </Chip>
       <Chip>
-        <svg viewBox="0 7 24 8.5" className="h-auto w-9" role="img" aria-label="Google Pay">
+        <svg viewBox="0 7 24 8.5" className="h-auto w-7" role="img" aria-label="Google Pay">
           <title>Google Pay</title>
           <path
             fill="#000000"
@@ -73,7 +73,7 @@ export function PaymentBadges() {
         </svg>
       </Chip>
       <Chip>
-        <svg viewBox="0 0 26 26" className="h-5 w-auto" role="img" aria-label="Link">
+        <svg viewBox="0 0 26 26" className="h-4 w-auto" role="img" aria-label="Link">
           <title>Link</title>
           <circle cx="13" cy="13" r="13" fill="#00D66F" />
           <path
@@ -83,7 +83,7 @@ export function PaymentBadges() {
         </svg>
       </Chip>
       <Chip>
-        <svg viewBox="0 8 24 8.5" className="h-auto w-9" role="img" aria-label="JCB">
+        <svg viewBox="0 8 24 8.5" className="h-auto w-7" role="img" aria-label="JCB">
           <title>JCB</title>
           <path
             fill="#0B4EA2"

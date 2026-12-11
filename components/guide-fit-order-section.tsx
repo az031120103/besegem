@@ -4,7 +4,7 @@ import { useCallback, useEffect, useRef, useState } from 'react'
 import { LidFitCalculator } from '@/components/lid-fit-calculator'
 import { MeshLidOrderBox } from '@/components/mesh-lid-order-box'
 import type { DimensionUnit } from '@/lib/pricing'
-import { saveUnitPreference } from '@/lib/geo'
+import { loadStoredUnit, saveUnitPreference } from '@/lib/geo'
 import { useVisitorDefaults } from '@/lib/use-visitor-defaults'
 import { useCurrencyUnitSync } from '@/lib/use-currency-unit-sync'
 import type { UnitSystem } from '@/lib/rimless-tanks'
@@ -41,9 +41,17 @@ export function GuideFitOrderSection({
   contextLabel,
 }: GuideFitOrderSectionProps) {
   const initialUnit: DimensionUnit = defaultUnit === 'imperial' ? 'in' : 'cm'
-  const [unit, setUnit] = useState<DimensionUnit>(initialUnit)
-  const [length, setLength] = useState(() => cmToUnitString(defaultLengthCm, initialUnit))
-  const [width, setWidth] = useState(() => cmToUnitString(defaultWidthCm, initialUnit))
+  // The unit starts from the stored preference (lazy initializer, so
+  // the first client render already shows it) and falls back to the
+  // guide default. Dimensions are converted into that same unit, so a
+  // returning visitor never sees the default unit flash first.
+  const [unit, setUnit] = useState<DimensionUnit>(() => loadStoredUnit() ?? initialUnit)
+  const [length, setLength] = useState(() =>
+    cmToUnitString(defaultLengthCm, loadStoredUnit() ?? initialUnit),
+  )
+  const [width, setWidth] = useState(() =>
+    cmToUnitString(defaultWidthCm, loadStoredUnit() ?? initialUnit),
+  )
 
   // The children persist a manual unit pick themselves (in their unit
   // buttons); this ref only guards the one-time geo default below.
@@ -83,6 +91,9 @@ export function GuideFitOrderSection({
   const geoAppliedRef = useRef(false)
   useEffect(() => {
     if (!visitor.ready || geoAppliedRef.current || unitChosenRef.current) return
+    // A stored unit already owns the initial state (lazy initializer
+    // above) — the geo default must never overwrite it.
+    if (loadStoredUnit()) return
     if (new URLSearchParams(window.location.search).get('unit')) return
     geoAppliedRef.current = true
     if (visitor.unit === unit) return

@@ -5,7 +5,7 @@ import Link from 'next/link'
 import { Minus, Plus, Truck } from 'lucide-react'
 
 import { calculateMeshLidQuote, FEEDING_WINDOW_CENTS, type DimensionUnit } from '@/lib/pricing'
-import { saveUnitPreference } from '@/lib/geo'
+import { loadStoredUnit, saveUnitPreference } from '@/lib/geo'
 import { useVisitorDefaults } from '@/lib/use-visitor-defaults'
 import { useCurrencyUnitSync } from '@/lib/use-currency-unit-sync'
 import { useCurrency } from '@/components/currency-provider'
@@ -110,17 +110,25 @@ export function MeshLidOrderBox({
   onWidthChange,
   hideDimensionInputs = false,
 }: MeshLidOrderBoxProps = {}) {
-  const [internalUnit, setInternalUnit] = useState<DimensionUnit>(defaultUnit)
-  const [internalLength, setInternalLength] = useState<string>(() =>
-    defaultLengthCm !== undefined
-      ? convertDimensionValue(String(defaultLengthCm), 'cm', defaultUnit)
-      : String(INITIAL_LENGTH),
+  // The unit starts from the stored preference (lazy initializer, so
+  // the first client render already shows it) and falls back to the
+  // page default. Dimensions are converted into that same unit, so a
+  // returning visitor never sees the default unit flash first.
+  const [internalUnit, setInternalUnit] = useState<DimensionUnit>(
+    () => loadStoredUnit() ?? defaultUnit,
   )
-  const [internalWidth, setInternalWidth] = useState<string>(() =>
-    defaultWidthCm !== undefined
-      ? convertDimensionValue(String(defaultWidthCm), 'cm', defaultUnit)
-      : String(INITIAL_WIDTH),
-  )
+  const [internalLength, setInternalLength] = useState<string>(() => {
+    const unit0 = loadStoredUnit() ?? defaultUnit
+    return defaultLengthCm !== undefined
+      ? convertDimensionValue(String(defaultLengthCm), 'cm', unit0)
+      : String(INITIAL_LENGTH)
+  })
+  const [internalWidth, setInternalWidth] = useState<string>(() => {
+    const unit0 = loadStoredUnit() ?? defaultUnit
+    return defaultWidthCm !== undefined
+      ? convertDimensionValue(String(defaultWidthCm), 'cm', unit0)
+      : String(INITIAL_WIDTH)
+  })
   const [hasFeedingWindow, setHasFeedingWindow] = useState(defaultHasFeedingWindow)
   const [quantity, setQuantity] = useState(1)
   const [submitting, setSubmitting] = useState(false)
@@ -189,6 +197,9 @@ export function MeshLidOrderBox({
   useEffect(() => {
     if (!visitor.ready || geoAppliedRef.current || unitChosenRef.current) return
     if (controlledUnit !== undefined) return
+    // A stored unit already owns the initial state (lazy initializer
+    // above) — the geo default must never overwrite it.
+    if (loadStoredUnit()) return
     if (new URLSearchParams(window.location.search).get('unit')) return
     geoAppliedRef.current = true
     if (visitor.unit === unit) return

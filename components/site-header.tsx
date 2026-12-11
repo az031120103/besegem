@@ -1,5 +1,4 @@
 import { Truck } from 'lucide-react'
-import { CurrencySwitcher } from '@/components/currency-switcher'
 
 const links = [
   { href: '/#versions', label: 'Explore lids' },
@@ -24,7 +23,6 @@ export function SiteHeader() {
           <Truck className="size-4 shrink-0" aria-hidden="true" />
           <span className="truncate">Free Worldwide Shipping</span>
         </p>
-        <CurrencySwitcher />
       </div>
       <nav aria-label="Main navigation" className="mx-auto max-w-6xl overflow-x-auto px-5">
         <ul className="flex w-max items-center gap-7 text-sm font-medium text-muted-foreground md:gap-9">

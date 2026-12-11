@@ -14,7 +14,7 @@ import {
   type UnitSystem,
 } from '@/lib/rimless-tanks'
 import type { DimensionUnit } from '@/lib/pricing'
-import { saveUnitPreference } from '@/lib/geo'
+import { loadStoredUnit, saveUnitPreference } from '@/lib/geo'
 import { useVisitorDefaults } from '@/lib/use-visitor-defaults'
 import { useCurrencyUnitSync } from '@/lib/use-currency-unit-sync'
 
@@ -89,9 +89,17 @@ export function LidFitCalculator({
   const resultId = `${baseId}-result`
 
   const initialUnit: DimensionUnit = defaultUnit === 'imperial' ? 'in' : 'cm'
-  const [internalUnit, setInternalUnit] = useState<DimensionUnit>(initialUnit)
-  const [internalLength, setInternalLength] = useState<string>(() => cmToDisplay(defaultLengthCm, initialUnit))
-  const [internalWidth, setInternalWidth] = useState<string>(() => cmToDisplay(defaultWidthCm, initialUnit))
+  // The unit starts from the stored preference (lazy initializer, so
+  // the first client render already shows it) and falls back to the
+  // page default. Dimensions are converted into that same unit, so a
+  // returning visitor never sees the default unit flash first.
+  const [internalUnit, setInternalUnit] = useState<DimensionUnit>(() => loadStoredUnit() ?? initialUnit)
+  const [internalLength, setInternalLength] = useState<string>(() =>
+    cmToDisplay(defaultLengthCm, loadStoredUnit() ?? initialUnit),
+  )
+  const [internalWidth, setInternalWidth] = useState<string>(() =>
+    cmToDisplay(defaultWidthCm, loadStoredUnit() ?? initialUnit),
+  )
 
   // Controlled mode: the parent owns unit + dimensions.
   const unit = controlledUnit ?? internalUnit
@@ -145,6 +153,9 @@ export function LidFitCalculator({
   useEffect(() => {
     if (!visitor.ready || geoAppliedRef.current || unitChosenRef.current) return
     if (controlledUnit !== undefined) return
+    // A stored unit already owns the initial state (lazy initializer
+    // above) — the geo default must never overwrite it.
+    if (loadStoredUnit()) return
     geoAppliedRef.current = true
     if (visitor.unit === unit) return
     setLengthValue(convertInput(lengthInput, unit, visitor.unit))
