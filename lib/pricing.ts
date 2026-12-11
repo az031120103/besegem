@@ -84,8 +84,12 @@ export function calculateMeshLidQuote({
 
   const lMm = toMillimeters(length, unit);
   const wMm = toMillimeters(width, unit);
-  const longMm = Math.max(lMm, wMm);
-  const shortMm = Math.min(lMm, wMm);
+  // Round to 0.1 mm: 24 in × 25.4 = 609.5999999999999 in floating point,
+  // which leaked into the displayed lid size. The final Math.round in the
+  // price below absorbs the sub-cent difference, so prices are unchanged.
+  const roundToTenthMm = (value: number) => Math.round(value * 10) / 10;
+  const longMm = roundToTenthMm(Math.max(lMm, wMm));
+  const shortMm = roundToTenthMm(Math.min(lMm, wMm));
   const perimeterMm = (longMm + shortMm) * 2;
 
   if (shortMm < MIN_SIDE_MM) {
