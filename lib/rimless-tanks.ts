@@ -793,8 +793,12 @@ export function checkLidFit(lengthCm: number, widthCm: number): LidFitResult {
     return { fits: false, reason: 'Length and width must both be greater than 0 cm.' }
   }
 
-  const longSide = Math.max(lengthCm, widthCm)
-  const shortSide = Math.min(lengthCm, widthCm)
+  // Round to 1 decimal before any comparison or message: a millimetre
+  // input reaches here as value / 10, and 2483.8 / 10 is
+  // 248.38000000000002 in floating point — without this rounding the
+  // tail leaked straight into the "over the maximum" reason strings.
+  const longSide = Math.round(Math.max(lengthCm, widthCm) * 10) / 10
+  const shortSide = Math.round(Math.min(lengthCm, widthCm) * 10) / 10
 
   if (longSide > MAX_LID_LENGTH_CM && shortSide > MAX_LID_WIDTH_CM) {
     return {

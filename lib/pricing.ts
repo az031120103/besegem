@@ -32,14 +32,14 @@ export interface MeshLidQuote {
 }
 
 export function toMillimeters(value: number, unit: DimensionUnit): number {
-  switch (unit) {
-    case "mm":
-      return value;
-    case "cm":
-      return value * 10;
-    case "in":
-      return value * 25.4;
-  }
+  // Round to 0.1 mm here, not only in the quote below: 24 in × 25.4 =
+  // 609.5999999999999 in floating point, and any caller displaying or
+  // comparing the raw conversion would leak the tail. Rounding at the
+  // source is idempotent with the quote's own 0.1 mm rounding, so prices
+  // are unchanged.
+  const mm =
+    unit === "mm" ? value : unit === "cm" ? value * 10 : value * 25.4;
+  return Math.round(mm * 10) / 10;
 }
 
 function formatUsd(cents: number): string {

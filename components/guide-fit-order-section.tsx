@@ -4,6 +4,7 @@ import { useCallback, useEffect, useRef, useState } from 'react'
 import { LidFitCalculator } from '@/components/lid-fit-calculator'
 import { MeshLidOrderBox } from '@/components/mesh-lid-order-box'
 import type { DimensionUnit } from '@/lib/pricing'
+import { cmToUnitString, unitToCm } from '@/lib/dimensions'
 import { loadStoredUnit, resolveInitialUnit, saveUnitPreference } from '@/lib/geo'
 import { useVisitorDefaults } from '@/lib/use-visitor-defaults'
 import { useCurrencyUnitSync } from '@/lib/use-currency-unit-sync'
@@ -16,19 +17,9 @@ export interface GuideFitOrderSectionProps {
   contextLabel?: string
 }
 
-// At most 2 decimals, trailing zeros trimmed ("20", "11.81", "508").
-function cmToUnitString(cm: number, unit: DimensionUnit): string {
-  const value = unit === 'in' ? cm / 2.54 : unit === 'mm' ? cm * 10 : cm
-  return String(Math.round(value * 100) / 100)
-}
-
-function unitToCm(value: string, from: DimensionUnit): number | null {
-  const trimmed = value.trim()
-  if (trimmed === '') return null
-  const parsed = Number(trimmed)
-  if (!Number.isFinite(parsed)) return null
-  return from === 'in' ? parsed * 2.54 : from === 'mm' ? parsed / 10 : parsed
-}
+// Dimension conversion lives in lib/dimensions.ts (mm integers, cm 1
+// decimal, in 2 decimals) so the guide section, order box and fit
+// calculator share one rule.
 
 // Brand/size guide section: the fit calculator and the order box share one
 // size + unit, so picking cm in the fit check switches the order box too

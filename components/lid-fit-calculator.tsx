@@ -9,11 +9,17 @@ import {
   MAX_LID_WIDTH_CM,
   checkLidFit,
   cmToInch,
-  inchToCm,
   type LidFitResult,
   type UnitSystem,
 } from '@/lib/rimless-tanks'
 import type { DimensionUnit } from '@/lib/pricing'
+import {
+  DIMENSION_STEPS,
+  convertDimensionValue,
+  formatDimensionValue,
+  sanitizeDimensionInput,
+  toCm,
+} from '@/lib/dimensions'
 import { loadStoredUnit, resolveInitialUnit, saveUnitPreference } from '@/lib/geo'
 import { useVisitorDefaults } from '@/lib/use-visitor-defaults'
 import { useCurrencyUnitSync } from '@/lib/use-currency-unit-sync'
@@ -50,26 +56,22 @@ function parseInput(value: string): number | null {
   return Number.isFinite(parsed) ? parsed : Number.NaN
 }
 
-function formatOneDecimal(value: number): string {
-  return String(Math.round(value * 10) / 10)
-}
-
+// Default/preset sizes (in cm) shown in the current unit, at the unit's
+// precision: mm integers, cm 1 decimal, in 2 decimals. (cmToInch rounds
+// to 1 decimal, so inches go through the raw cm value instead.)
 function cmToDisplay(cm: number | undefined, unit: DimensionUnit): string {
   if (cm === undefined || !Number.isFinite(cm) || cm <= 0) return ''
-  return formatOneDecimal(unit === 'in' ? cmToInch(cm) : unit === 'mm' ? cm * 10 : cm)
+  return unit === 'in'
+    ? formatDimensionValue(cm / 2.54, 'in')
+    : unit === 'mm'
+      ? formatDimensionValue(cm * 10, 'mm')
+      : formatDimensionValue(cm, 'cm')
 }
 
-function convertInput(value: string, from: DimensionUnit, to: DimensionUnit): string {
-  if (from === to) return value
-  const parsed = parseInput(value)
-  if (parsed === null || Number.isNaN(parsed)) return value
-  const cm = toCm(parsed, from)
-  return formatOneDecimal(to === 'in' ? cmToInch(cm) : to === 'mm' ? cm * 10 : cm)
-}
-
-function toCm(value: number, unit: DimensionUnit): number {
-  return unit === 'in' ? inchToCm(value) : unit === 'mm' ? value / 10 : value
-}
+// Dimension precision (decimals, sanitizing, conversion) lives in
+// lib/dimensions.ts so the order box, fit calculator and guide section
+// share one rule: mm integers only, cm at most 1 decimal, in at most 2.
+// convertInput / toCm below are the shared helpers, imported above.
 
 export function LidFitCalculator({
   defaultUnit = 'imperial',
@@ -136,8 +138,8 @@ export function LidFitCalculator({
   function handleUnitChange(next: DimensionUnit) {
     if (next === unit) return
     unitChosenRef.current = true
-    setLengthValue(convertInput(lengthInput, unit, next))
-    setWidthValue(convertInput(widthInput, unit, next))
+    setLengthValue(convertDimensionValue(lengthInput, unit, next))
+    setWidthValue(convertDimensionValue(widthInput, unit, next))
     setUnitValue(next)
     saveUnitPreference(next)
   }
@@ -163,8 +165,8 @@ export function LidFitCalculator({
     if (loadStoredUnit()) return
     geoAppliedRef.current = true
     if (visitor.unit === unit) return
-    setLengthValue(convertInput(lengthInput, unit, visitor.unit))
-    setWidthValue(convertInput(widthInput, unit, visitor.unit))
+    setLengthValue(convertDimensionValue(lengthInput, unit, visitor.unit))
+    setWidthValue(convertDimensionValue(widthInput, unit, visitor.unit))
     setUnitValue(visitor.unit)
   }, [visitor.ready, visitor.unit, unit, lengthInput, widthInput, controlledUnit])
 
@@ -206,8 +208,8 @@ export function LidFitCalculator({
       </div>
 
       <div className="grid gap-4 sm:grid-cols-2">
-        <DimensionField id={lengthId} label="Tank length" value={lengthInput} suffix={suffix} onChange={setLengthValue} describedBy={resultId} />
-        <DimensionField id={widthId} label="Tank width" value={widthInput} suffix={suffix} onChange={setWidthValue} describedBy={resultId} />
+        <DimensionField id={lengthId} label="Tank length" value={lengthInput} suffix={suffix} unit={unit} onChange={setLengthValue} describedBy={resultId} />
+        <DimensionField id={widthId} label="Tank width" value={widthInput} suffix={suffix} unit={unit} onChange={setWidthValue} describedBy={resultId} />
       </div>
 
       <div id={resultId} aria-live="polite">
@@ -222,11 +224,15 @@ interface DimensionFieldProps {
   label: string
   value: string
   suffix: string
+  unit: DimensionUnit
   describedBy: string
   onChange: (value: string) => void
 }
 
-function DimensionField({ id, label, value, suffix, describedBy, onChange }: DimensionFieldProps) {
+// Placeholder decimals match the unit's precision (mm integers, cm 1 decimal, in 2).
+const PLACEHOLDERS: Record<DimensionUnit, string> = { mm: '0', cm: '0.0', in: '0.00' }
+
+function DimensionField({ id, label, value, suffix, unit, describedBy, onChange }: DimensionFieldProps) {
   return (
     <div className="flex flex-col gap-2">
       <label htmlFor={id} className="text-sm font-semibold">
@@ -235,14 +241,14 @@ function DimensionField({ id, label, value, suffix, describedBy, onChange }: Dim
       <div className="flex items-center rounded-xl border border-input bg-background focus-within:border-ring focus-within:ring-3 focus-within:ring-ring/30">
         <input
           id={id}
-          type="number"
+          type="text"
           inputMode="decimal"
-          min={0}
-          step={0.1}
+          autoComplete="off"
+          step={DIMENSION_STEPS[unit]}
           value={value}
-          placeholder="0.0"
+          placeholder={PLACEHOLDERS[unit]}
           aria-describedby={describedBy}
-          onChange={(event) => onChange(event.target.value)}
+          onChange={(event) => onChange(sanitizeDimensionInput(event.target.value, unit))}
           className="min-h-12 w-full min-w-0 bg-transparent px-4 font-mono text-lg outline-none placeholder:text-muted-foreground"
         />
         <span className="px-4 font-mono text-sm text-muted-foreground" aria-hidden="true">
@@ -288,7 +294,7 @@ function FitResult({ result }: { result: LidFitResult | null }) {
         <div className="flex flex-col gap-1 rounded-xl bg-background p-4">
           <dt className="text-xs font-semibold text-muted-foreground">Metric</dt>
           <dd className="font-mono text-lg font-semibold text-foreground">
-            {`${formatOneDecimal(result.lengthCm * 10)} × ${formatOneDecimal(result.widthCm * 10)} mm`}
+            {`${Math.round(result.lengthCm * 10)} × ${Math.round(result.widthCm * 10)} mm`}
           </dd>
         </div>
         <div className="flex flex-col gap-1 rounded-xl bg-background p-4">

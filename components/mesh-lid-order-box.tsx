@@ -5,6 +5,12 @@ import Link from 'next/link'
 import { Minus, Plus, Truck } from 'lucide-react'
 
 import { calculateMeshLidQuote, FEEDING_WINDOW_CENTS, type DimensionUnit } from '@/lib/pricing'
+import {
+  DIMENSION_STEPS,
+  convertDimensionValue,
+  formatDimensionValue,
+  sanitizeDimensionInput,
+} from '@/lib/dimensions'
 import { loadStoredUnit, saveUnitPreference } from '@/lib/geo'
 import { useVisitorDefaults } from '@/lib/use-visitor-defaults'
 import { useCurrencyUnitSync } from '@/lib/use-currency-unit-sync'
@@ -30,24 +36,9 @@ const PLACEHOLDERS: Record<DimensionUnit, { length: string; width: string }> = {
   mm: { length: 'e.g. 610', width: 'e.g. 305' },
 }
 
-// Plain dimension entry: digits and one decimal point with at most 2 decimal
-// places, no leading zeros ("02000" becomes "2000"). Kept as strings so the
-// displayed value is always exactly the sanitized text.
-function sanitizeDimensionInput(raw: string): string {
-  let cleaned = raw.replace(/[^0-9.]/g, '')
-  const dotIndex = cleaned.indexOf('.')
-  if (dotIndex !== -1) {
-    const intPart = cleaned.slice(0, dotIndex)
-    const decPart = cleaned
-      .slice(dotIndex + 1)
-      .replace(/\./g, '')
-      .slice(0, 2)
-    cleaned = `${intPart}.${decPart}`
-  }
-  const [intPart, decPart] = cleaned.split('.')
-  const trimmedInt = intPart.replace(/^0+(?=\d)/, '')
-  return decPart === undefined ? trimmedInt : `${trimmedInt}.${decPart}`
-}
+// Dimension precision (decimals, sanitizing, conversion) lives in
+// lib/dimensions.ts so the order box, fit calculator and guide section
+// share one rule: mm integers only, cm at most 1 decimal, in at most 2.
 
 function parseDimension(value: string): number {
   const parsed = Number(value)
@@ -56,24 +47,11 @@ function parseDimension(value: string): number {
 
 const MM_PER_UNIT: Record<DimensionUnit, number> = { in: 25.4, cm: 10, mm: 1 }
 
-// At most 2 decimals, trailing zeros trimmed ("609.6", "24", "60.96").
-function formatDimensionValue(value: number): string {
-  return String(Math.round(value * 100) / 100)
-}
-
-function convertDimensionValue(value: string, from: DimensionUnit, to: DimensionUnit): string {
-  if (from === to) return value
-  const trimmed = value.trim()
-  if (trimmed === '') return value
-  const parsed = Number(trimmed)
-  if (!Number.isFinite(parsed)) return value
-  return formatDimensionValue((parsed * MM_PER_UNIT[from]) / MM_PER_UNIT[to])
-}
-
-// Lid size in the currently selected unit only.
+// Lid size in the currently selected unit only, at the unit's precision
+// (mm integer, cm 1 decimal, in 2 decimals).
 function formatLidSize(longMm: number, shortMm: number, unit: DimensionUnit): string {
   const factor = MM_PER_UNIT[unit]
-  return `${formatDimensionValue(longMm / factor)} × ${formatDimensionValue(shortMm / factor)} ${UNIT_LABELS[unit]}`
+  return `${formatDimensionValue(longMm / factor, unit)} × ${formatDimensionValue(shortMm / factor, unit)} ${UNIT_LABELS[unit]}`
 }
 
 interface CheckoutResponse {
@@ -177,9 +155,13 @@ export function MeshLidOrderBox({
     const paramLength = params.get('length')
     const paramWidth = params.get('width')
     const paramWindow = params.get('window')
+    // Sanitize the deep-link dimensions with the unit they arrive in,
+    // so a mm link can never carry decimals into the box.
+    const linkUnit: DimensionUnit =
+      paramUnit === 'in' || paramUnit === 'cm' || paramUnit === 'mm' ? paramUnit : unit
     if (paramUnit === 'in' || paramUnit === 'cm' || paramUnit === 'mm') setUnitValue(paramUnit)
-    if (paramLength !== null && paramLength !== '') setLengthValue(sanitizeDimensionInput(paramLength))
-    if (paramWidth !== null && paramWidth !== '') setWidthValue(sanitizeDimensionInput(paramWidth))
+    if (paramLength !== null && paramLength !== '') setLengthValue(sanitizeDimensionInput(paramLength, linkUnit))
+    if (paramWidth !== null && paramWidth !== '') setWidthValue(sanitizeDimensionInput(paramWidth, linkUnit))
     if (paramWindow === '1') setHasFeedingWindow(true)
     else if (paramWindow === '0') setHasFeedingWindow(false)
   }, [])
@@ -363,9 +345,10 @@ export function MeshLidOrderBox({
                 type="text"
                 inputMode="decimal"
                 autoComplete="off"
+                step={DIMENSION_STEPS[unit]}
                 placeholder={PLACEHOLDERS[unit].length}
                 value={length}
-                onChange={(event) => setLengthValue(sanitizeDimensionInput(event.target.value))}
+                onChange={(event) => setLengthValue(sanitizeDimensionInput(event.target.value, unit))}
                 onBlur={(event) => {
                   const value = event.target.value
                   if (value.endsWith('.')) setLengthValue(value.slice(0, -1))
@@ -379,9 +362,10 @@ export function MeshLidOrderBox({
                 type="text"
                 inputMode="decimal"
                 autoComplete="off"
+                step={DIMENSION_STEPS[unit]}
                 placeholder={PLACEHOLDERS[unit].width}
                 value={width}
-                onChange={(event) => setWidthValue(sanitizeDimensionInput(event.target.value))}
+                onChange={(event) => setWidthValue(sanitizeDimensionInput(event.target.value, unit))}
                 onBlur={(event) => {
                   const value = event.target.value
                   if (value.endsWith('.')) setWidthValue(value.slice(0, -1))
