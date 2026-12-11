@@ -3,6 +3,7 @@ import Link from 'next/link'
 import { ArrowUpRight } from 'lucide-react'
 import { SiteHeader } from '@/components/site-header'
 import { SiteFooter } from '@/components/site-footer'
+import { TankLidDiagram } from '@/components/tank-lid-diagram'
 import { LidFitCalculator } from '@/components/lid-fit-calculator'
 import {
   MAX_LID_LENGTH_CM,
@@ -65,6 +66,13 @@ export default function SizesPage() {
                       href={`/sizes/${size.slug}`}
                       className="group flex h-full flex-col gap-3 rounded-2xl border border-border bg-card p-6 text-card-foreground transition-colors hover:border-primary focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary"
                     >
+                      <div className="flex h-36 items-center justify-center rounded-xl bg-secondary">
+                        <TankLidDiagram
+                          lengthCm={size.typicalLengthCm}
+                          widthCm={size.typicalWidthCm}
+                          className="h-full w-full"
+                        />
+                      </div>
                       <div className="flex items-start justify-between gap-3">
                         <h3 className="text-lg font-bold">{size.title}</h3>
                         <ArrowUpRight aria-hidden="true" className="size-5 shrink-0 text-muted-foreground transition-colors group-hover:text-primary-text" />

@@ -3,6 +3,7 @@ import Link from 'next/link'
 import { ArrowUpRight } from 'lucide-react'
 import { SiteHeader } from '@/components/site-header'
 import { SiteFooter } from '@/components/site-footer'
+import { BrandLogo } from '@/components/brand-logo'
 import { BRAND_GUIDES, MAX_LID_LENGTH_CM, MAX_LID_WIDTH_CM, MAX_TANK_GALLONS } from '@/lib/rimless-tanks'
 
 export const dynamic = 'force-static'
@@ -47,10 +48,13 @@ export default function BrandsPage() {
                   className="group flex h-full flex-col gap-4 rounded-2xl border border-border bg-card p-6 text-card-foreground transition-colors hover:border-primary focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary"
                 >
                   <div className="flex items-start justify-between gap-3">
-                    <h3 className="flex flex-col gap-1">
-                      <span className="text-sm font-medium text-muted-foreground">BESEGEM lid for</span>
-                      <span className="text-xl font-bold">{brand.name}</span>
-                    </h3>
+                    <div className="flex items-start gap-3">
+                      <BrandLogo slug={brand.slug} />
+                      <h3 className="flex flex-col gap-1">
+                        <span className="text-sm font-medium text-muted-foreground">BESEGEM lid for</span>
+                        <span className="text-xl font-bold">{brand.name}</span>
+                      </h3>
+                    </div>
                     <ArrowUpRight aria-hidden="true" className="size-5 shrink-0 text-muted-foreground transition-colors group-hover:text-primary-text" />
                   </div>
                   <dl className="flex flex-col gap-2 text-sm">

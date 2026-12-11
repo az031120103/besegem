@@ -3,6 +3,7 @@ import Link from 'next/link'
 import { notFound } from 'next/navigation'
 import { SiteHeader } from '@/components/site-header'
 import { SiteFooter } from '@/components/site-footer'
+import { TankLidDiagram } from '@/components/tank-lid-diagram'
 import { GuideFitOrderSection } from '@/components/guide-fit-order-section'
 import {
   MAX_LID_LENGTH_CM,
@@ -123,8 +124,16 @@ export default async function SizePage({ params }: SizePageProps) {
             <div className="flex flex-col gap-3 md:w-80">
               <h2 id="typical-size" className="text-2xl font-bold tracking-tight">Typical footprint</h2>
               <p className="font-mono text-2xl font-bold">{dimensionsLabel(guide)}</p>
+              <TankLidDiagram
+                lengthCm={guide.typicalLengthCm}
+                widthCm={guide.typicalWidthCm}
+                className="h-auto w-full max-w-80"
+              />
               <p className="text-sm leading-relaxed text-muted-foreground">
                 Outer glass length × width. Measure your own tank before cutting.
+              </p>
+              <p className="text-xs leading-relaxed text-muted-foreground">
+                Schematic — footprint drawn to scale; wall height is illustrative.
               </p>
             </div>
             <div className="flex flex-1 flex-col gap-3">
