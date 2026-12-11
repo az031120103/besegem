@@ -3,7 +3,6 @@ import Link from 'next/link'
 import { ArrowUpRight } from 'lucide-react'
 import { SiteHeader } from '@/components/site-header'
 import { SiteFooter } from '@/components/site-footer'
-import { BrandLogo } from '@/components/brand-logo'
 import { CtaCard } from '@/components/cta-card'
 import { BRAND_GUIDES, MAX_LID_LENGTH_CM, MAX_LID_WIDTH_CM, MAX_TANK_GALLONS } from '@/lib/rimless-tanks'
 
@@ -49,21 +48,31 @@ export default function BrandsPage() {
                   className="group flex h-full flex-col gap-4 rounded-2xl border border-border bg-card p-6 text-card-foreground transition-colors hover:border-primary focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary"
                 >
                   <div className="flex items-start justify-between gap-3">
-                    <div className="flex items-start gap-3">
-                      <BrandLogo slug={brand.slug} />
-                      <h3 className="flex flex-col gap-1">
-                        <span className="text-sm font-medium text-muted-foreground">BESEGEM lid for</span>
-                        <span className="text-xl font-bold">{brand.name}</span>
-                      </h3>
-                    </div>
+                    <h3 className="flex min-w-0 flex-col gap-1">
+                      <span className="text-sm font-medium text-muted-foreground">BESEGEM lid for</span>
+                      <span className="block min-h-[3.75rem] text-2xl leading-tight font-extrabold tracking-tight text-balance">
+                        {brand.name}
+                      </span>
+                    </h3>
                     <ArrowUpRight aria-hidden="true" className="size-5 shrink-0 text-muted-foreground transition-colors group-hover:text-primary-text" />
                   </div>
-                  <dl className="flex flex-col gap-2 text-sm">
-                    <div className="flex justify-between gap-3">
-                      <dt className="text-muted-foreground">Regions</dt>
-                      <dd className="font-mono font-semibold">{brand.regionFocus.join(' · ')}</dd>
+                  <dl className="flex flex-col gap-4 text-sm">
+                    <div className="flex flex-col gap-2">
+                      <dt className="text-xs font-semibold tracking-wider text-muted-foreground uppercase">Regions</dt>
+                      <dd>
+                        <ul className="flex flex-wrap gap-1.5">
+                          {brand.regionFocus.map((region) => (
+                            <li
+                              key={region}
+                              className="rounded-full border border-border bg-secondary px-2.5 py-0.5 text-xs font-semibold text-secondary-foreground"
+                            >
+                              {region}
+                            </li>
+                          ))}
+                        </ul>
+                      </dd>
                     </div>
-                    <div className="flex justify-between gap-3">
+                    <div className="flex justify-between gap-3 border-t border-border pt-4">
                       <dt className="text-muted-foreground">Models covered</dt>
                       <dd className="font-mono font-semibold">{brand.models.length}</dd>
                     </div>
