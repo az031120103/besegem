@@ -258,6 +258,25 @@ export const COUNTRY_OPTIONS: readonly CountryOption[] = [
   { code: 'ZM', name: 'Zambia', currency: 'ZMW' },
 ]
 
+// Stripe Checkout `shipping_address_collection.allowed_countries`
+// accepts ISO 3166-1 alpha-2 codes except the codes in Stripe's
+// unsupported list (Stripe API enum: AS, CX, CC, CU, HM, IR, KP, MH,
+// FM, NF, MP, PW, SD, SY, UM, VI). None of the 130 selectable
+// countries is in that list today, so the whitelist aligns 1:1 with
+// COUNTRY_OPTIONS — the filter below is a safety net so a future
+// addition can never break Checkout session creation (Stripe rejects
+// the whole session when any listed code is unsupported).
+export const STRIPE_UNSUPPORTED_SHIPPING_COUNTRIES: ReadonlySet<string> = new Set([
+  'AS', 'CX', 'CC', 'CU', 'HM', 'IR', 'KP', 'MH',
+  'FM', 'NF', 'MP', 'PW', 'SD', 'SY', 'UM', 'VI',
+])
+
+// The shipping whitelist, derived from the selectable countries — one
+// source of truth, so adding a country automatically adds it here.
+export const ALLOWED_SHIPPING_COUNTRIES: readonly string[] = COUNTRY_OPTIONS.map(
+  (option) => option.code,
+).filter((code) => !STRIPE_UNSUPPORTED_SHIPPING_COUNTRIES.has(code))
+
 // Visitor country (CF-IPCountry) -> display currency. Derived from the
 // country list above, so adding a country automatically adds its
 // mapping. Only the listed markets map away from USD; every other

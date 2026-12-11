@@ -19,9 +19,15 @@ const UNIT_LABELS: Record<DimensionUnit, string> = {
   mm: 'mm',
 }
 
-// 24 × 12 in = 610 × 305 mm, a common 29-gallon footprint.
-const INITIAL_LENGTH = 24
-const INITIAL_WIDTH = 12
+// Example values shown as grey placeholder text (never real values):
+// the 24 × 12 in footprint is the common 29-gallon size, 60 × 30 cm
+// is the guide default. The unit switch below keeps the placeholders
+// in the currently selected unit.
+const PLACEHOLDERS: Record<DimensionUnit, { length: string; width: string }> = {
+  in: { length: 'e.g. 24', width: 'e.g. 12' },
+  cm: { length: 'e.g. 60', width: 'e.g. 30' },
+  mm: { length: 'e.g. 610', width: 'e.g. 305' },
+}
 
 // Plain dimension entry: digits and one decimal point with at most 2 decimal
 // places, no leading zeros ("02000" becomes "2000"). Kept as strings so the
@@ -117,17 +123,22 @@ export function MeshLidOrderBox({
   const [internalUnit, setInternalUnit] = useState<DimensionUnit>(
     () => loadStoredUnit() ?? defaultUnit,
   )
+  // Dimensions start empty in uncontrolled mode: no pre-filled size,
+  // only example placeholders. A guide that passes its tank size via
+  // defaultLengthCm/defaultWidthCm still prefills (that is a real
+  // size, not a default), and ?length=/?width= deep links still
+  // prefill through the effect below.
   const [internalLength, setInternalLength] = useState<string>(() => {
     const unit0 = loadStoredUnit() ?? defaultUnit
     return defaultLengthCm !== undefined
       ? convertDimensionValue(String(defaultLengthCm), 'cm', unit0)
-      : String(INITIAL_LENGTH)
+      : ''
   })
   const [internalWidth, setInternalWidth] = useState<string>(() => {
     const unit0 = loadStoredUnit() ?? defaultUnit
     return defaultWidthCm !== undefined
       ? convertDimensionValue(String(defaultWidthCm), 'cm', unit0)
-      : String(INITIAL_WIDTH)
+      : ''
   })
   const [hasFeedingWindow, setHasFeedingWindow] = useState(defaultHasFeedingWindow)
   const [quantity, setQuantity] = useState(1)
@@ -225,11 +236,16 @@ export function MeshLidOrderBox({
   // rates and rounded per unit — the same rounding the server applies —
   // so the displayed total always equals the charged total.
   const { currency, convertCents, formatCents, formatConverted } = useCurrency()
+  const formattedBasePrice = quote.valid ? formatCents(quote.baseCents) : null
   const formattedUnitPrice = quote.valid ? formatCents(unitPriceCents) : null
   const formattedTotal = quote.valid
     ? formatConverted(convertCents(unitPriceCents) * quantity)
     : null
   const formattedWindowSurcharge = formatCents(FEEDING_WINDOW_CENTS)
+
+  // No dimensions typed yet (as opposed to dimensions typed but
+  // invalid): the empty state shows a neutral prompt, never an error.
+  const dimensionsEmpty = length.trim() === '' || width.trim() === ''
 
   const canSubmit = quote.valid && !submitting
 
@@ -279,13 +295,7 @@ export function MeshLidOrderBox({
 
   return (
     <div id="order-calculator" className="scroll-mt-24 rounded-2xl border border-border bg-card p-5 sm:p-6">
-      <div className="flex items-baseline justify-between gap-4">
-        <h2 className="text-2xl font-extrabold tracking-tight">Build your lid</h2>
-        <span className="inline-flex items-center gap-1.5 rounded-full bg-secondary px-3 py-1 text-xs font-semibold text-secondary-foreground">
-          <Truck className="size-3.5" aria-hidden="true" />
-          Free Worldwide Shipping
-        </span>
-      </div>
+      <h2 className="text-2xl font-extrabold tracking-tight">Build your lid</h2>
 
       {!hideDimensionInputs ? (
         <>
@@ -317,6 +327,7 @@ export function MeshLidOrderBox({
                 type="text"
                 inputMode="decimal"
                 autoComplete="off"
+                placeholder={PLACEHOLDERS[unit].length}
                 value={length}
                 onChange={(event) => setLengthValue(sanitizeDimensionInput(event.target.value))}
                 onBlur={(event) => {
@@ -332,6 +343,7 @@ export function MeshLidOrderBox({
                 type="text"
                 inputMode="decimal"
                 autoComplete="off"
+                placeholder={PLACEHOLDERS[unit].width}
                 value={width}
                 onChange={(event) => setWidthValue(sanitizeDimensionInput(event.target.value))}
                 onBlur={(event) => {
@@ -342,6 +354,10 @@ export function MeshLidOrderBox({
               />
             </label>
           </div>
+          <p className="mt-2 text-xs leading-relaxed text-muted-foreground">
+            Measure the outer dimensions of your tank. We make your lid slightly larger than your
+            measurements to ensure full coverage — never smaller.
+          </p>
           <p className="mt-2 text-xs text-muted-foreground">
             Sides can be swapped — we use the longer and shorter of the two. Valid range: 15×15 cm to 200×60 cm.
           </p>
@@ -395,22 +411,34 @@ export function MeshLidOrderBox({
             </dd>
           </div>
           <div className="flex justify-between gap-4">
+            <dt className="text-muted-foreground">Lid</dt>
+            <dd className="font-semibold">{formattedBasePrice}</dd>
+          </div>
+          {hasFeedingWindow ? (
+            <div className="flex justify-between gap-4">
+              <dt className="text-muted-foreground">Feeding window</dt>
+              <dd className="font-semibold">+{formattedWindowSurcharge}</dd>
+            </div>
+          ) : null}
+          <div className="flex justify-between gap-4">
             <dt className="text-muted-foreground">Unit price</dt>
             <dd className="font-semibold">{formattedUnitPrice}</dd>
           </div>
-          {quantity > 1 ? (
-            <div className="flex justify-between gap-4">
-              <dt className="text-muted-foreground">
-                Total (× {quantity})
-              </dt>
-              <dd className="text-lg font-extrabold">{formattedTotal}</dd>
-            </div>
-          ) : (
-            <div className="flex justify-between gap-4 border-t border-border pt-2">
-              <dt className="text-muted-foreground">Total</dt>
-              <dd className="text-lg font-extrabold">{formattedTotal}</dd>
-            </div>
-          )}
+          <div className="flex justify-between gap-4">
+            <dt className="flex items-center gap-1.5 text-muted-foreground">
+              <Truck className="size-3.5" aria-hidden="true" />
+              Free Worldwide Shipping
+            </dt>
+            <dd className="font-semibold">Free</dd>
+          </div>
+          <div className="flex justify-between gap-4">
+            <dt className="text-muted-foreground">Quantity</dt>
+            <dd className="font-semibold">× {quantity}</dd>
+          </div>
+          <div className="flex justify-between gap-4 border-t border-border pt-2">
+            <dt className="text-muted-foreground">Total</dt>
+            <dd className="text-lg font-extrabold">{formattedTotal}</dd>
+          </div>
         </dl>
       ) : quote.errorCode === 'OVERSIZE' ? (
         <div className="mt-5 rounded-lg border border-border bg-secondary p-4 text-sm leading-relaxed">
@@ -427,6 +455,10 @@ export function MeshLidOrderBox({
           </Link>
           .
         </div>
+      ) : dimensionsEmpty ? (
+        <p className="mt-5 rounded-lg border border-border bg-secondary p-4 text-sm leading-relaxed text-muted-foreground">
+          Enter your tank&apos;s length and width above to see your lid size and price.
+        </p>
       ) : (
         <p role="alert" className="mt-5 rounded-lg border border-destructive/30 bg-destructive/10 p-4 text-sm font-medium text-destructive">
           Please enter positive dimensions for length and width.

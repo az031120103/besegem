@@ -1,15 +1,5 @@
 import { Truck } from 'lucide-react'
-
-const links = [
-  { href: '/#versions', label: 'Explore lids' },
-  { href: '/products/magnetic-aquarium-mesh-lid', label: 'Product details' },
-  { href: '/#reviews', label: 'Reviews' },
-  { href: '/#features', label: 'Features' },
-  { href: '/#install', label: 'How to install' },
-  { href: '/#specs', label: 'Sizing' },
-  { href: '/blog', label: 'Care guides' },
-  { href: '/#faq', label: 'FAQ' },
-]
+import { SiteNav } from '@/components/site-nav'
 
 export function SiteHeader() {
   return (
@@ -24,17 +14,7 @@ export function SiteHeader() {
           <span className="truncate">Free Worldwide Shipping</span>
         </p>
       </div>
-      <nav aria-label="Main navigation" className="mx-auto max-w-6xl overflow-x-auto px-5">
-        <ul className="flex w-max items-center gap-7 text-sm font-medium text-muted-foreground md:gap-9">
-          {links.map((link) => (
-            <li key={link.href}>
-              <a href={link.href} className="block border-b-2 border-transparent py-3 transition-colors hover:border-primary hover:text-foreground focus-visible:border-primary focus-visible:text-foreground">
-                {link.label}
-              </a>
-            </li>
-          ))}
-        </ul>
-      </nav>
+      <SiteNav />
     </header>
   )
 }

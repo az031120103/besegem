@@ -1,5 +1,5 @@
 import { calculateMeshLidQuote, type DimensionUnit } from "../lib/pricing";
-import { countryToCurrency, countryToUnit, normalizeCountryCode, type CurrencyCode } from "../lib/geo";
+import { ALLOWED_SHIPPING_COUNTRIES, countryToCurrency, countryToUnit, normalizeCountryCode, type CurrencyCode } from "../lib/geo";
 import { convertUsdCents, isSupportedCurrency, SUPPORTED_CURRENCIES } from "../lib/currency";
 import {
   buildFallbackRatesResponse,
@@ -14,12 +14,6 @@ interface Env {
   STRIPE_SECRET_KEY?: string;
   ASSETS: { fetch(request: Request): Promise<Response> };
 }
-
-const ALLOWED_SHIPPING_COUNTRIES = [
-  "US", "CA", "GB", "AU", "NZ", "DE", "FR", "IT", "ES", "NL", "BE", "AT",
-  "CH", "SE", "NO", "DK", "FI", "IE", "PT", "PL", "CZ", "JP", "SG", "KR",
-  "HK", "TW", "MY", "AE", "IL", "MX", "BR",
-];
 
 function json(body: unknown, status: number): Response {
   return new Response(JSON.stringify(body), {
