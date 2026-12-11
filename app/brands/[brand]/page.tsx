@@ -192,7 +192,12 @@ export default async function BrandPage({ params }: BrandPageProps) {
               />
             </div>
             <div className="lg:w-96">
-              <LidCtaCard contextLabel={contextLabel} />
+              <LidCtaCard
+                contextLabel={contextLabel}
+                presetLengthCm={firstModel?.lengthCm}
+                presetWidthCm={firstModel?.widthCm}
+                presetUnit={defaultUnitFor(brand) === 'imperial' ? 'in' : 'cm'}
+              />
             </div>
           </section>
 

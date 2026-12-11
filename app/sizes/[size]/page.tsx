@@ -154,7 +154,13 @@ export default async function SizePage({ params }: SizePageProps) {
               />
             </div>
             <div className="lg:w-96">
-              <LidCtaCard contextLabel={contextLabel} dimensionsLabel={dimensionsLabel(guide)} />
+              <LidCtaCard
+                contextLabel={contextLabel}
+                dimensionsLabel={dimensionsLabel(guide)}
+                presetLengthCm={guide.typicalLengthCm}
+                presetWidthCm={guide.typicalWidthCm}
+                presetUnit={guide.unitSystem === 'imperial' ? 'in' : 'cm'}
+              />
             </div>
           </section>
 

@@ -1,6 +1,6 @@
 'use client'
 
-import { useMemo, useState } from 'react'
+import { useEffect, useMemo, useState } from 'react'
 import Link from 'next/link'
 import { Minus, Plus, ShieldCheck, Truck } from 'lucide-react'
 
@@ -43,6 +43,28 @@ function parseDimension(value: string): number {
   return Number.isFinite(parsed) ? parsed : 0
 }
 
+const MM_PER_UNIT: Record<DimensionUnit, number> = { in: 25.4, cm: 10, mm: 1 }
+
+// At most 2 decimals, trailing zeros trimmed ("609.6", "24", "60.96").
+function formatDimensionValue(value: number): string {
+  return String(Math.round(value * 100) / 100)
+}
+
+function convertDimensionValue(value: string, from: DimensionUnit, to: DimensionUnit): string {
+  if (from === to) return value
+  const trimmed = value.trim()
+  if (trimmed === '') return value
+  const parsed = Number(trimmed)
+  if (!Number.isFinite(parsed)) return value
+  return formatDimensionValue((parsed * MM_PER_UNIT[from]) / MM_PER_UNIT[to])
+}
+
+// Lid size in the currently selected unit only.
+function formatLidSize(longMm: number, shortMm: number, unit: DimensionUnit): string {
+  const factor = MM_PER_UNIT[unit]
+  return `${formatDimensionValue(longMm / factor)} × ${formatDimensionValue(shortMm / factor)} ${UNIT_LABELS[unit]}`
+}
+
 interface CheckoutResponse {
   url?: string
   error?: string
@@ -59,6 +81,21 @@ export function MeshLidOrderBox() {
 
   const lengthValue = parseDimension(length)
   const widthValue = parseDimension(width)
+
+  // Deep link from a brand/size guide (?length=&width=&unit=&window=):
+  // prefill the size and feeding-window choice the guide links to.
+  useEffect(() => {
+    const params = new URLSearchParams(window.location.search)
+    const paramUnit = params.get('unit')
+    const paramLength = params.get('length')
+    const paramWidth = params.get('width')
+    const paramWindow = params.get('window')
+    if (paramUnit === 'in' || paramUnit === 'cm' || paramUnit === 'mm') setUnit(paramUnit)
+    if (paramLength !== null && paramLength !== '') setLength(sanitizeDimensionInput(paramLength))
+    if (paramWidth !== null && paramWidth !== '') setWidth(sanitizeDimensionInput(paramWidth))
+    if (paramWindow === '1') setHasFeedingWindow(true)
+    else if (paramWindow === '0') setHasFeedingWindow(false)
+  }, [])
 
   const quote = useMemo(
     () =>
@@ -80,6 +117,13 @@ export function MeshLidOrderBox() {
   const formattedTotal = quote.valid ? `$${(totalCents / 100).toFixed(2)}` : null
 
   const canSubmit = quote.valid && !submitting
+
+  function handleUnitChange(next: DimensionUnit) {
+    if (next === unit) return
+    setLength((current) => convertDimensionValue(current, unit, next))
+    setWidth((current) => convertDimensionValue(current, unit, next))
+    setUnit(next)
+  }
 
   function handleQuantityChange(next: number) {
     setQuantity(Math.min(20, Math.max(1, next)))
@@ -127,7 +171,7 @@ export function MeshLidOrderBox() {
             <button
               key={u}
               type="button"
-              onClick={() => setUnit(u)}
+              onClick={() => handleUnitChange(u)}
               aria-pressed={unit === u}
               className={`min-h-9 rounded-md px-4 text-sm font-semibold transition-colors focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary ${
                 unit === u
@@ -220,10 +264,7 @@ export function MeshLidOrderBox() {
           <div className="flex justify-between gap-4">
             <dt className="text-muted-foreground">Lid size</dt>
             <dd className="font-semibold">
-              {quote.longMm} × {quote.shortMm} mm
-              <span className="font-normal text-muted-foreground">
-                {' '}({(quote.longMm / 10).toFixed(1)} × {(quote.shortMm / 10).toFixed(1)} cm)
-              </span>
+              {formatLidSize(quote.longMm, quote.shortMm, unit)}
             </dd>
           </div>
           <div className="flex justify-between gap-4">
