@@ -1,6 +1,6 @@
 import { Plus } from 'lucide-react'
 
-const faqs = [
+export const faqs = [
   {
     q: 'Which version should I choose?',
     a: 'For most people, the Feeding Window version. You can feed, dose and drop in tablets without removing the lid. That matters most when you feed every day. Choose the classic version if you keep very tiny fish or shrimp, or want one continuous sheet.',

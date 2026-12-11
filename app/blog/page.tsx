@@ -7,15 +7,14 @@ import { SiteHeader } from '@/components/site-header'
 export const dynamic = 'force-static'
 
 export const metadata: Metadata = {
-  title: 'Aquarium Care Blog | BESEGEM',
+  title: 'Aquarium Lid Guides & Fish Tank Care Blog | BESEGEM',
   description:
     'Practical aquarium care guides on fish jumping, measuring a mesh lid, and choosing a fish tank cover.',
-  keywords: ['fish tank lid', 'aquarium lid', 'fish tank cover', 'aquarium cover', 'aquarium care'],
   alternates: {
     canonical: '/blog',
   },
   openGraph: {
-    title: 'Aquarium Care Blog | BESEGEM',
+    title: 'Aquarium Lid Guides & Fish Tank Care Blog | BESEGEM',
     description: 'Practical aquarium care guides on fish jumping, measuring a mesh lid, and choosing a fish tank cover.',
     url: '/blog',
     type: 'website',
@@ -23,7 +22,7 @@ export const metadata: Metadata = {
   },
   twitter: {
     card: 'summary_large_image',
-    title: 'Aquarium Care Blog | BESEGEM',
+    title: 'Aquarium Lid Guides & Fish Tank Care Blog | BESEGEM',
     description: 'Practical aquarium care guides on fish jumping, measuring a mesh lid, and choosing a fish tank cover.',
     images: ['/images/aquarium-panorama.png'],
   },

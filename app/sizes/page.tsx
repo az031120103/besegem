@@ -27,6 +27,23 @@ export const metadata: Metadata = {
   openGraph: { title, description, url: pageUrl, type: 'website' },
 }
 
+// ItemList of the 15 sizes. Item names and URLs come from SIZE_GUIDES, the
+// same data the visible cards render.
+const structuredData = {
+  '@context': 'https://schema.org',
+  '@graph': [
+    {
+      '@type': 'ItemList',
+      itemListElement: SIZE_GUIDES.map((size, index) => ({
+        '@type': 'ListItem',
+        position: index + 1,
+        name: size.title,
+        url: `${pageUrl}/${size.slug}`,
+      })),
+    },
+  ],
+}
+
 const GROUPS = [
   { id: 'imperial-sizes', heading: 'US & Canada (Gallons / Inches)', unit: 'imperial' },
   { id: 'metric-sizes', heading: 'UK, EU & Australia (mm / Litres)', unit: 'metric' },
@@ -43,13 +60,19 @@ function footprintLabel(size: SizeGuide): string {
 export default function SizesPage() {
   return (
     <>
+      <script
+        type="application/ld+json"
+        dangerouslySetInnerHTML={{
+          __html: JSON.stringify(structuredData).replace(/</g, '\\u003c'),
+        }}
+      />
       <SiteHeader />
       <main>
         <section className="border-b border-border bg-secondary text-secondary-foreground">
           <div className="mx-auto flex max-w-6xl flex-col gap-5 px-5 py-16 md:py-24">
             <p className="font-mono text-sm uppercase tracking-widest text-primary-text">Tank size guides</p>
             <h1 className="max-w-3xl text-4xl font-extrabold tracking-tight text-balance md:text-6xl">
-              Lid guides by tank size
+              Aquarium Lid Size Guide: Find Your Tank Size
             </h1>
             <p className="max-w-2xl text-lg leading-relaxed text-muted-foreground text-pretty">
               {`Pick your tank size to see typical dimensions and common models. The BESEGEM DIY cuttable magnetic mesh lid trims to any tank up to ${MAX_LID_LENGTH_CM} × ${MAX_LID_WIDTH_CM} cm (${MAX_TANK_GALLONS} gallons).`}

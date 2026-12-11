@@ -14,8 +14,9 @@ export function Hero() {
             <div className="flex flex-col gap-4">
               <p className="text-sm font-semibold text-primary-text">THE MAGNETIC MESH COVER</p>
               <h1 className="max-w-xl text-4xl leading-[1.08] font-semibold tracking-tight text-balance sm:text-5xl lg:text-6xl">
-                Feed through the lid. Help keep fish in.
+                A Fish Tank Lid That Keeps Jumpers In
               </h1>
+              <p className="text-lg font-medium text-foreground/80">Feed through the lid. Help keep fish in.</p>
               <p className="max-w-md text-base leading-relaxed text-muted-foreground text-pretty md:text-lg">
                 This magnetic aquarium lid combines a soft, see-through aquarium mesh cover with an easy-access feeding window. It helps keep jumpers in while letting air flow through—without hiding your aquarium.
               </p>

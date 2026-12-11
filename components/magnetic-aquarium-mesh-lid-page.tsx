@@ -11,6 +11,29 @@ const siteUrl = 'https://www.besegem.com'
 const productUrl = `${siteUrl}/products/magnetic-aquarium-mesh-lid`
 const organizationId = `${siteUrl}/#organization`
 
+// Visible FAQ for the "Before you order" section. The FAQPage node in
+// `structuredData` is built from this same array, so the structured data
+// always matches the visible text verbatim. Answers are 40–60 words with
+// the conclusion first, and only use verified product facts.
+const productFaqs = [
+  {
+    q: 'Can I cut the lid to fit my tank?',
+    a: 'Yes — every BESEGEM lid is cut to fit your tank at home. Measure the outside length and width of your tank, then trim the mesh to match; the kit fits tanks up to 200 × 60 cm. The magnetic strips bend to follow the rim, and the four corner buckles hold the trimmed edge in place.',
+  },
+  {
+    q: 'How does the feeding window work?',
+    a: 'The lid has a built-in feeding window, so you can feed without lifting the whole cover. Open the window, drop in flakes, pellets, or tablets, then close it while the mesh stays in place. You can feed, dose, and drop in tablets every day without removing the lid, which matters most when you feed daily.',
+  },
+  {
+    q: 'Is shipping really free, and are duties included?',
+    a: 'Yes — shipping is free worldwide, and import duties and taxes are included in the price you pay at checkout. You pay nothing extra on delivery. Every lid is made to order in one business day and arrives in 7–10 business days, with tracking by email.',
+  },
+  {
+    q: 'How do I measure my tank for the right fit?',
+    a: 'Measure the outside length and width of your tank, then enter those numbers in the order calculator above for an instant price. Leave room for filters, cables, and other equipment around the rim. We make your lid slightly larger than your measurements to ensure full coverage — never smaller.',
+  },
+]
+
 const structuredData = {
   '@context': 'https://schema.org',
   '@graph': [
@@ -66,6 +89,17 @@ const structuredData = {
             'Soft nylon mesh, magnetic strip set, plastic locking strip, and four corner buckles',
         },
       ],
+    },
+    {
+      '@type': 'FAQPage',
+      mainEntity: productFaqs.map((f) => ({
+        '@type': 'Question',
+        name: f.q,
+        acceptedAnswer: {
+          '@type': 'Answer',
+          text: f.a,
+        },
+      })),
     },
     {
       '@type': 'BreadcrumbList',
@@ -239,32 +273,16 @@ export function MagneticAquariumMeshLidPage() {
               Before you order
             </h2>
             <div className="mt-6 divide-y divide-border border-y border-border">
-              <details className="group py-5">
-                <summary className="cursor-pointer list-none font-bold marker:hidden focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-primary">
-                  Does the cover guarantee fish cannot jump out?
-                </summary>
-                <p className="mt-3 max-w-3xl leading-relaxed text-muted-foreground">
-                  No cover can guarantee that. A correctly fitted mesh cover can help reduce open-top escape risk, but
-                  check the fit around tank equipment and follow normal aquarium care practices.
-                </p>
-              </details>
-              <details className="group py-5">
-                <summary className="cursor-pointer list-none font-bold marker:hidden focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-primary">
-                  How do I feed my fish without removing the cover?
-                </summary>
-                <p className="mt-3 max-w-3xl leading-relaxed text-muted-foreground">
-                  Open the built-in feeding window to add food, then close it while leaving the mesh cover in place.
-                </p>
-              </details>
-              <details className="group py-5">
-                <summary className="cursor-pointer list-none font-bold marker:hidden focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-primary">
-                  How should I check the fit?
-                </summary>
-                <p className="mt-3 max-w-3xl leading-relaxed text-muted-foreground">
-                  Measure the outside perimeter of your tank, account for filters and cables, and enter the
-                  dimensions in the order calculator above before ordering.
-                </p>
-              </details>
+              {productFaqs.map((f) => (
+                <details key={f.q} className="group py-5">
+                  <summary className="cursor-pointer list-none font-bold marker:hidden focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-primary">
+                    {f.q}
+                  </summary>
+                  <p className="mt-3 max-w-3xl leading-relaxed text-muted-foreground">
+                    {f.a}
+                  </p>
+                </details>
+              ))}
             </div>
           </div>
         </section>

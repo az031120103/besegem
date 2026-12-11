@@ -9,7 +9,8 @@ import { BRAND_GUIDES, MAX_LID_LENGTH_CM, MAX_LID_WIDTH_CM, MAX_TANK_GALLONS } f
 export const dynamic = 'force-static'
 
 const pageUrl = 'https://www.besegem.com/brands'
-const title = 'Aftermarket Fit Guides: DIY Magnetic Mesh Lid for Popular Rimless Tank Brands | BESEGEM'
+const siteUrl = 'https://www.besegem.com'
+const title = 'Rimless Tank Lid Fit Guides | BESEGEM'
 const description = `Aftermarket fit guides for the BESEGEM DIY magnetic mesh lid, compatible with ADA, UNS, Waterbox, Red Sea, Landen, Innovative Marine, Oase, Dennerle and Aqua One rimless tanks. One kit covers tanks up to ${MAX_LID_LENGTH_CM} x ${MAX_LID_WIDTH_CM} cm (${MAX_TANK_GALLONS} gallons).`
 
 export const metadata: Metadata = {
@@ -19,9 +20,49 @@ export const metadata: Metadata = {
   openGraph: { title, description, url: pageUrl, type: 'website' },
 }
 
+// ItemList of the 9 brands + BreadcrumbList. Item names and URLs come from
+// BRAND_GUIDES, the same data the visible cards render.
+const structuredData = {
+  '@context': 'https://schema.org',
+  '@graph': [
+    {
+      '@type': 'ItemList',
+      itemListElement: BRAND_GUIDES.map((brand, index) => ({
+        '@type': 'ListItem',
+        position: index + 1,
+        name: brand.name,
+        url: `${pageUrl}/${brand.slug}`,
+      })),
+    },
+    {
+      '@type': 'BreadcrumbList',
+      itemListElement: [
+        {
+          '@type': 'ListItem',
+          position: 1,
+          name: 'Home',
+          item: `${siteUrl}/`,
+        },
+        {
+          '@type': 'ListItem',
+          position: 2,
+          name: 'Brands',
+          item: pageUrl,
+        },
+      ],
+    },
+  ],
+}
+
 export default function BrandsPage() {
   return (
     <>
+      <script
+        type="application/ld+json"
+        dangerouslySetInnerHTML={{
+          __html: JSON.stringify(structuredData).replace(/</g, '\\u003c'),
+        }}
+      />
       <SiteHeader />
       <main>
         <section className="border-b border-border bg-secondary text-secondary-foreground">
