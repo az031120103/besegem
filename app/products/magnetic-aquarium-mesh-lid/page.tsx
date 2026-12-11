@@ -6,7 +6,7 @@ const pageUrl = 'https://www.besegem.com/products/magnetic-aquarium-mesh-lid'
 export const metadata: Metadata = {
   title: 'Magnetic Aquarium Mesh Lid with Feeding Window | BESEGEM',
   description:
-    'Shop the BESEGEM magnetic aquarium mesh lid with feeding window. View price, customer rating, listed inventory, and Amazon availability.',
+    'Shop the BESEGEM magnetic aquarium mesh lid with feeding window. View price, customer rating, and listed inventory.',
   alternates: {
     canonical: pageUrl,
   },

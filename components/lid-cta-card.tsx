@@ -1,15 +1,10 @@
 'use client'
 
 import { useId, useState } from 'react'
-import { ArrowUpRight, Check, Mail, ShoppingCart } from 'lucide-react'
-import { Button, buttonVariants } from '@/components/ui/button'
+import { ArrowRight, Check } from 'lucide-react'
+import { buttonVariants } from '@/components/ui/button'
 import { cn } from '@/lib/utils'
-import { AMAZON_CLASSIC_URL, AMAZON_FEEDING_WINDOW_URL } from '@/lib/links'
-import {
-  buildWorldwideInquiryMailto,
-  isStripeCheckoutEnabled,
-  type LidVersion,
-} from '@/lib/checkout-config'
+import type { LidVersion } from '@/lib/checkout-config'
 
 export interface LidCtaCardProps {
   contextLabel: string
@@ -21,7 +16,6 @@ interface VersionOption {
   value: LidVersion
   label: string
   description: string
-  amazonUrl: string
 }
 
 const VERSION_OPTIONS: readonly VersionOption[] = [
@@ -29,13 +23,11 @@ const VERSION_OPTIONS: readonly VersionOption[] = [
     value: 'feeding-window',
     label: 'With Feeding Window',
     description: 'Feed and dose without lifting the lid.',
-    amazonUrl: AMAZON_FEEDING_WINDOW_URL,
   },
   {
     value: 'classic',
     label: 'Classic (No Window)',
     description: 'One continuous sheet of mesh.',
-    amazonUrl: AMAZON_CLASSIC_URL,
   },
 ]
 
@@ -44,17 +36,9 @@ const primaryLinkClass = cn(
   'h-auto min-h-12 w-full gap-2 rounded-xl px-5 py-3 text-base font-semibold whitespace-normal',
 )
 
-const secondaryLinkClass = cn(
-  buttonVariants({ variant: 'outline' }),
-  'h-auto min-h-12 w-full gap-2 rounded-xl border-foreground px-5 py-3 text-base font-semibold whitespace-normal',
-)
-
 export function LidCtaCard({ contextLabel, dimensionsLabel, defaultVersion = 'feeding-window' }: LidCtaCardProps) {
   const baseId = useId()
   const [version, setVersion] = useState<LidVersion>(defaultVersion)
-
-  const selected = VERSION_OPTIONS.find((option) => option.value === version) ?? VERSION_OPTIONS[0]
-  const inquiryHref = buildWorldwideInquiryMailto({ label: contextLabel, dimensions: dimensionsLabel, version })
 
   return (
     <section
@@ -106,45 +90,10 @@ export function LidCtaCard({ contextLabel, dimensionsLabel, defaultVersion = 'fe
         </div>
       </fieldset>
 
-      {isStripeCheckoutEnabled ? (
-        <DirectCheckoutActions amazonUrl={selected.amazonUrl} />
-      ) : (
-        <div className="flex flex-col gap-3">
-          <a href={selected.amazonUrl} target="_blank" rel="noopener noreferrer" className={primaryLinkClass}>
-            Buy on Amazon (US)
-            <ArrowUpRight className="size-4 shrink-0" aria-hidden="true" />
-            <span className="sr-only">(opens in a new tab)</span>
-          </a>
-          <a href={inquiryHref} className={secondaryLinkClass}>
-            <Mail className="size-4 shrink-0" aria-hidden="true" />
-            Order Worldwide (Email Inquiry)
-          </a>
-          <p className="text-sm leading-relaxed text-muted-foreground text-pretty">
-            US buyers order on Amazon. Buyers in the UK, Canada, Australia, Europe and worldwide can email us to order
-            with direct shipping.
-          </p>
-        </div>
-      )}
-    </section>
-  )
-}
-
-function DirectCheckoutActions({ amazonUrl }: { amazonUrl: string }) {
-  return (
-    <div className="flex flex-col gap-3">
-      <Button
-        type="button"
-        disabled
-        className="h-auto min-h-12 w-full gap-2 rounded-xl px-5 py-3 text-base font-semibold"
-      >
-        <ShoppingCart className="size-4 shrink-0" aria-hidden="true" />
-        Buy Direct (Checkout coming soon)
-      </Button>
-      <a href={amazonUrl} target="_blank" rel="noopener noreferrer" className={secondaryLinkClass}>
-        Buy on Amazon (US)
-        <ArrowUpRight className="size-4 shrink-0" aria-hidden="true" />
-        <span className="sr-only">(opens in a new tab)</span>
+      <a href="/products/magnetic-aquarium-mesh-lid#order-calculator" className={primaryLinkClass}>
+        Order Custom Lid
+        <ArrowRight className="size-4 shrink-0" aria-hidden="true" />
       </a>
-    </div>
+    </section>
   )
 }

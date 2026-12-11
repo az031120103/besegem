@@ -23,7 +23,7 @@ const faqs = [
   },
   {
     q: 'Is there a warranty?',
-    a: 'Every BESEGEM anti-jump cover comes with a 1-year warranty. Contact us through Amazon if you have any issue.',
+    a: 'Every BESEGEM anti-jump cover comes with a 1-year warranty. Email support@besegem.com if you have any issue.',
   },
 ]
 

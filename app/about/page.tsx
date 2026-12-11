@@ -49,7 +49,7 @@ export default async function AboutPage() {
             </div>
             <div className="flex flex-col gap-2 border-t border-border pt-6">
               <h3 className="font-semibold">Warranty questions</h3>
-              <p className="text-sm leading-relaxed text-muted-foreground">Find the current warranty information in our FAQ. For an issue with your cover, contact us through Amazon.</p>
+              <p className="text-sm leading-relaxed text-muted-foreground">Find the current warranty information in our FAQ. For an issue with your cover, email us at support@besegem.com.</p>
               <Link className="text-sm font-semibold text-primary-text underline underline-offset-4" href="/#faq">Visit the FAQ</Link>
             </div>
           </aside>

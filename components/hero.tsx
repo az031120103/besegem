@@ -1,6 +1,5 @@
 import Image from 'next/image'
-import { ArrowRight, ArrowUpRight } from 'lucide-react'
-import { AMAZON_URL } from '@/lib/links'
+import { ArrowRight } from 'lucide-react'
 
 export function Hero() {
   return (
@@ -22,8 +21,8 @@ export function Hero() {
               </p>
             </div>
             <div className="flex flex-wrap items-center gap-3">
-              <a href={AMAZON_URL} target="_blank" rel="noopener noreferrer" className="inline-flex min-h-12 items-center justify-center gap-2 rounded-xl bg-primary px-6 py-3 font-semibold text-primary-foreground transition-opacity hover:opacity-85">
-                Shop the feeding window <ArrowUpRight className="size-4" aria-hidden="true" />
+              <a href="/products/magnetic-aquarium-mesh-lid#order-calculator" className="inline-flex min-h-12 items-center justify-center gap-2 rounded-xl bg-primary px-6 py-3 font-semibold text-primary-foreground transition-opacity hover:opacity-85">
+                Order Custom Lid <ArrowRight className="size-4" aria-hidden="true" />
               </a>
               <a href="#versions" className="inline-flex min-h-12 items-center gap-2 rounded-xl px-3 py-3 font-semibold underline underline-offset-4 transition-colors hover:text-primary-text">
                 Compare versions <ArrowRight className="size-4" aria-hidden="true" />

@@ -1,5 +1,4 @@
-import { ArrowUpRight } from 'lucide-react'
-import { AMAZON_URL } from '@/lib/links'
+import { ArrowRight } from 'lucide-react'
 
 const links = [
   { href: '/#versions', label: 'Explore lids' },
@@ -21,8 +20,8 @@ export function SiteHeader() {
           <span className="text-xl font-bold tracking-tight">BESEGEM</span>
         </a>
         <p className="hidden text-sm font-medium text-muted-foreground lg:block">Thoughtful covers for happier fishkeeping</p>
-        <a href={AMAZON_URL} target="_blank" rel="noopener noreferrer" className="inline-flex shrink-0 items-center gap-2 rounded-full border border-border bg-card px-4 py-2.5 text-sm font-semibold text-card-foreground shadow-sm transition-shadow hover:shadow-md">
-          Shop on Amazon <ArrowUpRight className="size-4" aria-hidden="true" />
+        <a href="/products/magnetic-aquarium-mesh-lid#order-calculator" className="inline-flex shrink-0 items-center gap-2 rounded-full border border-border bg-card px-4 py-2.5 text-sm font-semibold text-card-foreground shadow-sm transition-shadow hover:shadow-md">
+          Order Custom Lid <ArrowRight className="size-4" aria-hidden="true" />
         </a>
       </div>
       <nav aria-label="Main navigation" className="mx-auto max-w-6xl overflow-x-auto px-5">

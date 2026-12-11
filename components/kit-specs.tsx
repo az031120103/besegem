@@ -1,5 +1,3 @@
-import { AMAZON_SIZE_RANGE_URL } from '@/lib/links'
-
 const sizes = [
   { label: '10–20 gal', status: 'Available', available: true },
   { label: '40–75 gal', status: 'Available', available: true },
@@ -54,12 +52,10 @@ export function KitSpecs() {
             ))}
           </ul>
           <a
-            href={AMAZON_SIZE_RANGE_URL}
-            target="_blank"
-            rel="noopener noreferrer"
+            href="/products/magnetic-aquarium-mesh-lid#order-calculator"
             className="inline-flex w-fit items-center justify-center rounded-full bg-primary px-6 py-3 font-semibold text-primary-foreground transition-opacity hover:opacity-90"
           >
-            Explore sizes on Amazon
+            Price Your Lid
           </a>
           <dl className="flex flex-col">
             {specs.map((spec) => (

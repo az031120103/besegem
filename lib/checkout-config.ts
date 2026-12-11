@@ -1,6 +1,3 @@
-export const isStripeCheckoutEnabled: boolean =
-  process.env.NEXT_PUBLIC_ENABLE_STRIPE_CHECKOUT === 'true'
-
 export const INQUIRY_EMAIL: string =
   process.env.NEXT_PUBLIC_INQUIRY_EMAIL || 'support@besegem.com'
 

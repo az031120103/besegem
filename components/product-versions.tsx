@@ -1,6 +1,5 @@
 import Image from 'next/image'
-import { ArrowUpRight, Check, Minus } from 'lucide-react'
-import { AMAZON_CLASSIC_URL, AMAZON_FEEDING_WINDOW_URL } from '@/lib/links'
+import { ArrowRight, Check, Minus } from 'lucide-react'
 
 const shared = ['Soft anti-jump nylon mesh', 'Strong magnetic strips', 'Cut-to-fit', '4 corner buckles']
 
@@ -24,7 +23,7 @@ export function ProductVersions() {
               <ul className="grid gap-3 sm:grid-cols-2">
                 {['Built-in feeding window', ...shared].map((item) => <li key={item} className="flex items-start gap-2 text-sm"><Check className="mt-0.5 size-4 shrink-0 text-primary-text" aria-hidden="true" />{item}</li>)}
               </ul>
-              <a href={AMAZON_FEEDING_WINDOW_URL} target="_blank" rel="noopener noreferrer" className="mt-auto flex min-h-12 items-center justify-center gap-2 rounded-xl bg-primary px-5 py-3 text-center font-semibold text-primary-foreground transition-opacity hover:opacity-85">Buy with Feeding Window on Amazon <ArrowUpRight className="size-4 shrink-0" aria-hidden="true" /></a>
+              <a href="/products/magnetic-aquarium-mesh-lid#order-calculator" className="mt-auto flex min-h-12 items-center justify-center gap-2 rounded-xl bg-primary px-5 py-3 text-center font-semibold text-primary-foreground transition-opacity hover:opacity-85">Order with Feeding Window <ArrowRight className="size-4 shrink-0" aria-hidden="true" /></a>
             </div>
           </article>
           <article className="flex flex-col overflow-hidden rounded-3xl border border-border bg-card text-card-foreground">
@@ -35,7 +34,7 @@ export function ProductVersions() {
                 <li className="flex items-start gap-2 text-sm text-muted-foreground"><Minus className="mt-0.5 size-4 shrink-0" aria-hidden="true" />No feeding window</li>
                 {shared.map((item) => <li key={item} className="flex items-start gap-2 text-sm"><Check className="mt-0.5 size-4 shrink-0 text-primary-text" aria-hidden="true" />{item}</li>)}
               </ul>
-              <a href={AMAZON_CLASSIC_URL} target="_blank" rel="noopener noreferrer" className="mt-auto flex min-h-12 items-center justify-center gap-2 rounded-xl border border-foreground px-5 py-3 text-center font-semibold transition-colors hover:bg-secondary">Buy Classic on Amazon <ArrowUpRight className="size-4 shrink-0" aria-hidden="true" /></a>
+              <a href="/products/magnetic-aquarium-mesh-lid#order-calculator" className="mt-auto flex min-h-12 items-center justify-center gap-2 rounded-xl border border-foreground px-5 py-3 text-center font-semibold transition-colors hover:bg-secondary">Order Classic <ArrowRight className="size-4 shrink-0" aria-hidden="true" /></a>
             </div>
           </article>
         </div>

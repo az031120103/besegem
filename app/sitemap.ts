@@ -17,6 +17,10 @@ export default function sitemap(): MetadataRoute.Sitemap {
     { url: `${siteUrl}/blog/how-to-choose-aquarium-mesh-size` },
     { url: `${siteUrl}/blog/aquarium-evaporation-mesh-lid` },
     { url: `${siteUrl}/products/magnetic-aquarium-mesh-lid` },
+    { url: `${siteUrl}/refund-policy` },
+    { url: `${siteUrl}/shipping-policy` },
+    { url: `${siteUrl}/terms` },
+    { url: `${siteUrl}/privacy` },
   ]
 
   const guideIndexes: MetadataRoute.Sitemap = [
