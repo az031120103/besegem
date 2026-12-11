@@ -44,7 +44,7 @@ export default function TermsPage() {
           <section className="flex flex-col gap-4">
             <h2 className="text-2xl font-bold tracking-tight">Pricing and payment</h2>
             <p className="leading-relaxed text-muted-foreground">
-              All prices on this site are in US dollars (USD). The price shown at checkout is the price you pay, except for any import duties or taxes that may apply in your destination country, which are your responsibility. Payments are processed through Stripe hosted checkout. By placing an order, you agree to pay the full order amount using a payment method accepted by Stripe. We do not store full credit card numbers on our servers.
+              All prices on this site are in US dollars (USD). The price shown at checkout is the price you pay — import duties and taxes are included, so there is nothing extra to pay on delivery. Payments are processed through Stripe hosted checkout. By placing an order, you agree to pay the full order amount using a payment method accepted by Stripe. We do not store full credit card numbers on our servers.
             </p>
           </section>
           <section className="flex flex-col gap-4">

@@ -64,7 +64,7 @@ export default function ShippingPolicyPage() {
           <section className="flex flex-col gap-4">
             <h2 className="text-2xl font-bold tracking-tight">Customs &amp; duties</h2>
             <p className="leading-relaxed text-muted-foreground">
-              International orders may be subject to local import duties and taxes, as determined by the regulations of the destination country. Any such charges are the responsibility of the customer and are not included in the product price or shipping cost.
+              Import duties and taxes are included in the price you pay at checkout. You will not be asked to pay any additional duties or taxes when your order is delivered.
             </p>
           </section>
           <section className="flex flex-col gap-4 border-t border-border pt-10">
