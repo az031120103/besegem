@@ -155,6 +155,21 @@ export function MeshLidOrderBox({
     else if (paramWindow === '0') setHasFeedingWindow(false)
   }, [])
 
+  // Re-apply ?window= when the URL changes without a remount (browser
+  // back/forward, or a client-side navigation to another version link):
+  // the checkbox and the price follow the link that was clicked, even on
+  // a re-click. Only the window choice is re-applied here — dimensions
+  // stay under the shared size state and are never reset by this.
+  useEffect(() => {
+    const syncWindowParam = () => {
+      const paramWindow = new URLSearchParams(window.location.search).get('window')
+      if (paramWindow === '1') setHasFeedingWindow(true)
+      else if (paramWindow === '0') setHasFeedingWindow(false)
+    }
+    window.addEventListener('popstate', syncWindowParam)
+    return () => window.removeEventListener('popstate', syncWindowParam)
+  }, [])
+
   const quote = useMemo(
     () =>
       calculateMeshLidQuote({
