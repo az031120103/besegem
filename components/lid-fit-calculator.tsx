@@ -14,7 +14,7 @@ import {
   type UnitSystem,
 } from '@/lib/rimless-tanks'
 import type { DimensionUnit } from '@/lib/pricing'
-import { loadStoredUnit, saveUnitPreference } from '@/lib/geo'
+import { loadStoredUnit, resolveInitialUnit, saveUnitPreference } from '@/lib/geo'
 import { useVisitorDefaults } from '@/lib/use-visitor-defaults'
 import { useCurrencyUnitSync } from '@/lib/use-currency-unit-sync'
 
@@ -88,17 +88,22 @@ export function LidFitCalculator({
   const widthId = `${baseId}-width`
   const resultId = `${baseId}-result`
 
-  const initialUnit: DimensionUnit = defaultUnit === 'imperial' ? 'in' : 'cm'
-  // The unit starts from the stored preference (lazy initializer, so
-  // the first client render already shows it) and falls back to the
-  // page default. Dimensions are converted into that same unit, so a
-  // returning visitor never sees the default unit flash first.
-  const [internalUnit, setInternalUnit] = useState<DimensionUnit>(() => loadStoredUnit() ?? initialUnit)
+  // The metric default is millimetres, not centimetres. The stored
+  // visitor default (stored country/currency, e.g. GB -> mm) is resolved
+  // synchronously in the lazy initializers below, so a returning
+  // visitor's unit is already correct on the first client render.
+  const initialUnit: DimensionUnit = defaultUnit === 'imperial' ? 'in' : 'mm'
+  // The unit starts from the stored preference / stored visitor default
+  // (lazy initializer, so the first client render already shows it)
+  // and falls back to the page default. Dimensions are converted into
+  // that same unit, so a returning visitor never sees the default unit
+  // flash first.
+  const [internalUnit, setInternalUnit] = useState<DimensionUnit>(() => resolveInitialUnit(initialUnit))
   const [internalLength, setInternalLength] = useState<string>(() =>
-    cmToDisplay(defaultLengthCm, loadStoredUnit() ?? initialUnit),
+    cmToDisplay(defaultLengthCm, resolveInitialUnit(initialUnit)),
   )
   const [internalWidth, setInternalWidth] = useState<string>(() =>
-    cmToDisplay(defaultWidthCm, loadStoredUnit() ?? initialUnit),
+    cmToDisplay(defaultWidthCm, resolveInitialUnit(initialUnit)),
   )
 
   // Controlled mode: the parent owns unit + dimensions.
@@ -283,7 +288,7 @@ function FitResult({ result }: { result: LidFitResult | null }) {
         <div className="flex flex-col gap-1 rounded-xl bg-background p-4">
           <dt className="text-xs font-semibold text-muted-foreground">Metric</dt>
           <dd className="font-mono text-lg font-semibold text-foreground">
-            {`${formatOneDecimal(result.lengthCm)} × ${formatOneDecimal(result.widthCm)} cm`}
+            {`${formatOneDecimal(result.lengthCm * 10)} × ${formatOneDecimal(result.widthCm * 10)} mm`}
           </dd>
         </div>
         <div className="flex flex-col gap-1 rounded-xl bg-background p-4">

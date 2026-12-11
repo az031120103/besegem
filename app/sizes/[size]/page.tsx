@@ -49,9 +49,12 @@ export async function generateMetadata({ params }: SizePageProps): Promise<Metad
 }
 
 function dimensionsLabel(guide: SizeGuide): string {
-  const cm = `${guide.typicalLengthCm} × ${guide.typicalWidthCm} cm`
+  // The metric display is millimetres (the unified default metric
+  // unit); inches stay the primary display for imperial sizes, with
+  // the millimetre equivalent alongside.
+  const mm = `${guide.typicalLengthCm * 10} × ${guide.typicalWidthCm * 10} mm`
   const inches = `${cmToInch(guide.typicalLengthCm)} × ${cmToInch(guide.typicalWidthCm)} in`
-  return guide.unitSystem === 'imperial' ? `${inches} (${cm})` : `${cm} (${inches})`
+  return guide.unitSystem === 'imperial' ? `${inches} (${mm})` : `${mm} (${inches})`
 }
 
 function regionIntro(guide: SizeGuide): string {

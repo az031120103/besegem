@@ -55,8 +55,8 @@ function regionIntro(brand: BrandGuide): string {
   const regions = brand.regionFocus.join(', ')
   const unitNote =
     unit === 'imperial'
-      ? 'Sizes below are shown in centimetres and inches, with volume in US gallons and litres, so you can measure with whatever tape you have.'
-      : 'Sizes below are shown in centimetres first, with inches and litres alongside, matching how these tanks are listed in stores.'
+      ? 'Sizes below are shown in millimetres and inches, with volume in US gallons and litres, so you can measure with whatever tape you have.'
+      : 'Sizes below are shown in millimetres first, with inches and litres alongside, matching how these tanks are listed in stores.'
   return `${brand.name} rimless tanks are popular in ${regions}. Every model in this guide fits inside one BESEGEM DIY cuttable magnetic mesh lid kit (up to ${MAX_LID_LENGTH_CM} × ${MAX_LID_WIDTH_CM} cm, ${MAX_TANK_GALLONS} gallons). ${unitNote}`
 }
 
@@ -144,7 +144,7 @@ export default async function BrandPage({ params }: BrandPageProps) {
                 <thead className="bg-muted text-muted-foreground">
                   <tr>
                     <th scope="col" className="px-4 py-3 font-semibold">Model</th>
-                    <th scope="col" className="px-4 py-3 font-semibold">Footprint (cm)</th>
+                    <th scope="col" className="px-4 py-3 font-semibold">Footprint (mm)</th>
                     <th scope="col" className="px-4 py-3 font-semibold">Footprint (in)</th>
                     <th scope="col" className="px-4 py-3 font-semibold">Volume</th>
                     <th scope="col" className="px-4 py-3 font-semibold">Glass</th>
@@ -154,7 +154,7 @@ export default async function BrandPage({ params }: BrandPageProps) {
                   {brand.models.map((model) => (
                     <tr key={model.model} className="border-t border-border">
                       <th scope="row" className="px-4 py-3 font-semibold">{model.model}</th>
-                      <td className="px-4 py-3 font-mono">{`${model.lengthCm} × ${model.widthCm}`}</td>
+                      <td className="px-4 py-3 font-mono">{`${model.lengthCm * 10} × ${model.widthCm * 10}`}</td>
                       <td className="px-4 py-3 font-mono">{`${cmToInch(model.lengthCm)} × ${cmToInch(model.widthCm)}`}</td>
                       <td className="px-4 py-3 font-mono">{`${model.gallons} gal / ${model.litres} L`}</td>
                       <td className="px-4 py-3 font-mono">{`${model.glassThicknessMm} mm`}</td>

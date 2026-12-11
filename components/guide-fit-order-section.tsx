@@ -4,7 +4,7 @@ import { useCallback, useEffect, useRef, useState } from 'react'
 import { LidFitCalculator } from '@/components/lid-fit-calculator'
 import { MeshLidOrderBox } from '@/components/mesh-lid-order-box'
 import type { DimensionUnit } from '@/lib/pricing'
-import { loadStoredUnit, saveUnitPreference } from '@/lib/geo'
+import { loadStoredUnit, resolveInitialUnit, saveUnitPreference } from '@/lib/geo'
 import { useVisitorDefaults } from '@/lib/use-visitor-defaults'
 import { useCurrencyUnitSync } from '@/lib/use-currency-unit-sync'
 import type { UnitSystem } from '@/lib/rimless-tanks'
@@ -40,17 +40,23 @@ export function GuideFitOrderSection({
   defaultWidthCm = 30,
   contextLabel,
 }: GuideFitOrderSectionProps) {
-  const initialUnit: DimensionUnit = defaultUnit === 'imperial' ? 'in' : 'cm'
-  // The unit starts from the stored preference (lazy initializer, so
-  // the first client render already shows it) and falls back to the
-  // guide default. Dimensions are converted into that same unit, so a
-  // returning visitor never sees the default unit flash first.
-  const [unit, setUnit] = useState<DimensionUnit>(() => loadStoredUnit() ?? initialUnit)
+  // The metric default is millimetres, not centimetres: a guide's
+  // 'metric' system only says "not inches". The visitor's own default
+  // (stored country/currency, e.g. GB -> mm) is resolved synchronously
+  // in the lazy initializers below, so a returning visitor's unit is
+  // already correct on the very first client render.
+  const initialUnit: DimensionUnit = defaultUnit === 'imperial' ? 'in' : 'mm'
+  // The unit starts from the stored preference / stored visitor default
+  // (lazy initializer, so the first client render already shows it)
+  // and falls back to the guide default. Dimensions are converted into
+  // that same unit, so a returning visitor never sees the default unit
+  // flash first.
+  const [unit, setUnit] = useState<DimensionUnit>(() => resolveInitialUnit(initialUnit))
   const [length, setLength] = useState(() =>
-    cmToUnitString(defaultLengthCm, loadStoredUnit() ?? initialUnit),
+    cmToUnitString(defaultLengthCm, resolveInitialUnit(initialUnit)),
   )
   const [width, setWidth] = useState(() =>
-    cmToUnitString(defaultWidthCm, loadStoredUnit() ?? initialUnit),
+    cmToUnitString(defaultWidthCm, resolveInitialUnit(initialUnit)),
   )
 
   // The children persist a manual unit pick themselves (in their unit

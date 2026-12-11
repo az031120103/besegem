@@ -29,13 +29,15 @@ export const metadata: Metadata = {
 
 const GROUPS = [
   { id: 'imperial-sizes', heading: 'US & Canada (Gallons / Inches)', unit: 'imperial' },
-  { id: 'metric-sizes', heading: 'UK, EU & Australia (cm / Litres)', unit: 'metric' },
+  { id: 'metric-sizes', heading: 'UK, EU & Australia (mm / Litres)', unit: 'metric' },
 ] as const
 
 function footprintLabel(size: SizeGuide): string {
+  // The metric display is millimetres (the unified default metric
+  // unit); imperial sizes lead with inches, metric sizes with mm.
   const inches = `${cmToInch(size.typicalLengthCm)} × ${cmToInch(size.typicalWidthCm)} in`
-  const cm = `${size.typicalLengthCm} × ${size.typicalWidthCm} cm`
-  return size.unitSystem === 'imperial' ? `${inches} · ${cm}` : `${cm} · ${inches}`
+  const mm = `${size.typicalLengthCm * 10} × ${size.typicalWidthCm * 10} mm`
+  return size.unitSystem === 'imperial' ? `${inches} · ${mm}` : `${mm} · ${inches}`
 }
 
 export default function SizesPage() {

@@ -398,6 +398,23 @@ export function resolveVisitorDefaults(country: string | null): VisitorDefaults 
   }
 }
 
+// Resolves the unit for the very first client render, synchronously:
+// 1. a stored manual unit wins;
+// 2. a stored country/currency already tells us the visitor's default
+//    unit (GB -> mm, US -> in) with no network round trip;
+// 3. otherwise the page's guide default (metric -> mm, imperial -> in).
+// On the server (static prerender) the stored lookups return null, so
+// the guide default is used — the static HTML already shows mm for
+// metric guides. The async geo effect still corrects first-time
+// visitors afterwards (e.g. a first-time US visitor on a metric guide
+// flips mm -> in once /api/geo resolves).
+export function resolveInitialUnit(guideDefault: DimensionUnit): DimensionUnit {
+  const storedUnit = loadStoredUnit()
+  if (storedUnit) return storedUnit
+  if (loadStoredCountry() || loadStoredCurrency()) return resolveVisitorDefaults(null).unit
+  return guideDefault
+}
+
 const STORAGE_UNIT_KEY = 'besegem:unit'
 const STORAGE_CURRENCY_KEY = 'besegem:currency'
 const STORAGE_COUNTRY_KEY = 'besegem:country'
