@@ -2,6 +2,7 @@
 
 import { useCallback, useEffect, useMemo, useRef, useState } from 'react'
 import { createPortal } from 'react-dom'
+import Link from 'next/link'
 import { Search, X } from 'lucide-react'
 import { SEARCH_QUICK_LINKS, searchSite, type SearchResult } from '@/lib/search'
 
@@ -129,35 +130,64 @@ export function SiteSearch({
     [allResults, activeIndex],
   )
 
+  // Single render path for every result row, driven by one allResults
+  // map below: the DOM order is the array order (hits first, the custom
+  // entry last), and the index passed here is the array index, so the
+  // highlight, the data-index attribute and the scroll lookup can never
+  // drift apart. The custom entry keeps its visual separator ("Custom"
+  // label + top border) inside its own <li>.
   const renderResult = useCallback(
-    (result: SearchResult, index: number) => (
-      <li key={`${result.kind}-${result.href}`} data-index={index}>
-        <a
-          href={result.href}
-          onClick={onClose}
-          onMouseEnter={() => setActiveIndex(index)}
-          className={`flex items-center justify-between gap-3 rounded-xl px-4 py-3 transition-colors ${
-            index === activeIndex ? 'bg-accent/20 text-primary-text' : ''
-          }`}
+    (result: SearchResult, index: number) => {
+      const isCustom = result.kind === 'custom'
+      // Hover follows the row under the mouse, on enter and on move:
+      // when the list re-renders or scrolls under a stationary mouse,
+      // mouseenter alone does not re-fire, so the highlight could sit
+      // on the wrong row. Only call setActiveIndex when the row
+      // actually changes, and never arm the scroll flag — hover-driven
+      // highlight changes must not scroll, or the scroll -> new row
+      // under mouse -> highlight -> scroll loop comes back.
+      const handleHover = () => {
+        if (activeIndex !== index) setActiveIndex(index)
+      }
+      return (
+        <li
+          key={`${result.kind}-${result.href}`}
+          data-index={index}
+          className={isCustom ? 'mt-2 border-t border-border pt-2' : undefined}
         >
-          <span className="min-w-0">
-            <span className="block truncate font-semibold">{result.title}</span>
-            <span className="block truncate text-sm text-muted-foreground">
-              {result.subtitle}
+          {isCustom ? (
+            <p className="px-3 pb-1 text-xs font-semibold tracking-wider text-muted-foreground uppercase">
+              Custom
+            </p>
+          ) : null}
+          <Link
+            href={result.href}
+            onClick={onClose}
+            onMouseEnter={handleHover}
+            onMouseMove={handleHover}
+            className={`flex items-center justify-between gap-3 rounded-xl px-4 py-3 transition-colors ${
+              index === activeIndex ? 'bg-accent/20 text-primary-text' : ''
+            }`}
+          >
+            <span className="min-w-0">
+              <span className="block truncate font-semibold">{result.title}</span>
+              <span className="block truncate text-sm text-muted-foreground">
+                {result.subtitle}
+              </span>
             </span>
-          </span>
-          <span className="shrink-0 text-xs font-semibold tracking-wider text-muted-foreground uppercase">
-            {result.kind === 'brand'
-              ? 'Brand'
-              : result.kind === 'model'
-                ? 'Model'
-                : result.kind === 'size'
-                  ? 'Size'
-                  : 'Custom'}
-          </span>
-        </a>
-      </li>
-    ),
+            <span className="shrink-0 text-xs font-semibold tracking-wider text-muted-foreground uppercase">
+              {result.kind === 'brand'
+                ? 'Brand'
+                : result.kind === 'model'
+                  ? 'Model'
+                  : result.kind === 'size'
+                    ? 'Size'
+                    : 'Custom'}
+            </span>
+          </Link>
+        </li>
+      )
+    },
     [activeIndex, onClose],
   )
 
@@ -177,10 +207,19 @@ export function SiteSearch({
     >
       <div
         className="absolute inset-0 bg-black/50"
-        onClick={onClose}
+        onClick={(event) => {
+          // Strict target check: only a click that lands on the
+          // backdrop itself closes the modal. Clicks on the panel (a
+          // sibling, painted above) never reach this handler, and the
+          // panel stops propagation below as a second layer.
+          if (event.target === event.currentTarget) onClose()
+        }}
         aria-hidden="true"
       />
-      <div className="absolute inset-x-0 top-16 mx-auto w-[calc(100%-2rem)] max-w-lg rounded-2xl bg-card text-card-foreground shadow-lg sm:top-24">
+      <div
+        className="absolute inset-x-0 top-16 mx-auto w-[calc(100%-2rem)] max-w-lg rounded-2xl bg-card text-card-foreground shadow-lg sm:top-24"
+        onClick={(event) => event.stopPropagation()}
+      >
         <div className="flex items-center gap-2 border-b border-border px-4 py-3">
           <Search className="size-5 shrink-0 text-muted-foreground" aria-hidden="true" />
           <input
@@ -252,17 +291,9 @@ export function SiteSearch({
           </div>
         ) : (
           <div className="max-h-[60vh] overflow-y-auto px-2 py-3">
-            {hitResults.length > 0 ? (
-              <ul ref={listRef}>{hitResults.map((result, index) => renderResult(result, index))}</ul>
-            ) : null}
-            {customEntry ? (
-              <div className="mt-2 border-t border-border pt-2">
-                <p className="px-3 pb-1 text-xs font-semibold tracking-wider text-muted-foreground uppercase">
-                  Custom
-                </p>
-                <ul>{renderResult(customEntry, hitResults.length)}</ul>
-              </div>
-            ) : null}
+            <ul ref={listRef}>
+              {allResults.map((result, index) => renderResult(result, index))}
+            </ul>
           </div>
         )}
       </div>
