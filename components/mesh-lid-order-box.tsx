@@ -461,15 +461,15 @@ export function MeshLidOrderBox({
             <dd className="font-semibold">{formattedUnitPrice}</dd>
           </div>
           <div className="flex justify-between gap-4">
+            <dt className="text-muted-foreground">Quantity</dt>
+            <dd className="font-semibold">× {quantity}</dd>
+          </div>
+          <div className="flex justify-between gap-4">
             <dt className="flex items-center gap-1.5 text-muted-foreground">
               <Truck className="size-3.5" aria-hidden="true" />
               Free Worldwide Shipping
             </dt>
             <dd className="font-semibold">Free</dd>
-          </div>
-          <div className="flex justify-between gap-4">
-            <dt className="text-muted-foreground">Quantity</dt>
-            <dd className="font-semibold">× {quantity}</dd>
           </div>
           <div className="flex justify-between gap-4 border-t border-border pt-2">
             <dt className="text-muted-foreground">Total</dt>
