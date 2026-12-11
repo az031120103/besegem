@@ -19,6 +19,30 @@ const UNIT_LABELS: Record<DimensionUnit, string> = {
 const INITIAL_LENGTH = 24
 const INITIAL_WIDTH = 12
 
+// Plain dimension entry: digits and one decimal point with at most 2 decimal
+// places, no leading zeros ("02000" becomes "2000"). Kept as strings so the
+// displayed value is always exactly the sanitized text.
+function sanitizeDimensionInput(raw: string): string {
+  let cleaned = raw.replace(/[^0-9.]/g, '')
+  const dotIndex = cleaned.indexOf('.')
+  if (dotIndex !== -1) {
+    const intPart = cleaned.slice(0, dotIndex)
+    const decPart = cleaned
+      .slice(dotIndex + 1)
+      .replace(/\./g, '')
+      .slice(0, 2)
+    cleaned = `${intPart}.${decPart}`
+  }
+  const [intPart, decPart] = cleaned.split('.')
+  const trimmedInt = intPart.replace(/^0+(?=\d)/, '')
+  return decPart === undefined ? trimmedInt : `${trimmedInt}.${decPart}`
+}
+
+function parseDimension(value: string): number {
+  const parsed = Number(value)
+  return Number.isFinite(parsed) ? parsed : 0
+}
+
 interface CheckoutResponse {
   url?: string
   error?: string
@@ -26,16 +50,25 @@ interface CheckoutResponse {
 
 export function MeshLidOrderBox() {
   const [unit, setUnit] = useState<DimensionUnit>('in')
-  const [length, setLength] = useState(INITIAL_LENGTH)
-  const [width, setWidth] = useState(INITIAL_WIDTH)
+  const [length, setLength] = useState(String(INITIAL_LENGTH))
+  const [width, setWidth] = useState(String(INITIAL_WIDTH))
   const [hasFeedingWindow, setHasFeedingWindow] = useState(true)
   const [quantity, setQuantity] = useState(1)
   const [submitting, setSubmitting] = useState(false)
   const [checkoutError, setCheckoutError] = useState<string | null>(null)
 
+  const lengthValue = parseDimension(length)
+  const widthValue = parseDimension(width)
+
   const quote = useMemo(
-    () => calculateMeshLidQuote({ length, width, unit, hasFeedingWindow }),
-    [length, width, unit, hasFeedingWindow],
+    () =>
+      calculateMeshLidQuote({
+        length: lengthValue,
+        width: widthValue,
+        unit,
+        hasFeedingWindow,
+      }),
+    [lengthValue, widthValue, unit, hasFeedingWindow],
   )
 
   const unitPriceCents = quote.valid ? quote.baseCents + quote.feedingWindowCents : 0
@@ -60,7 +93,7 @@ export function MeshLidOrderBox() {
       const response = await fetch('/api/checkout', {
         method: 'POST',
         headers: { 'content-type': 'application/json' },
-        body: JSON.stringify({ length, width, unit, hasFeedingWindow, quantity }),
+        body: JSON.stringify({ length: lengthValue, width: widthValue, unit, hasFeedingWindow, quantity }),
       })
       const data = (await response.json()) as CheckoutResponse
       if (response.ok && data.url) {
@@ -112,24 +145,30 @@ export function MeshLidOrderBox() {
         <label className="flex flex-col gap-1.5">
           <span className="text-sm font-medium text-muted-foreground">Length ({UNIT_LABELS[unit]})</span>
           <input
-            type="number"
+            type="text"
             inputMode="decimal"
-            min={0}
-            step="any"
+            autoComplete="off"
             value={length}
-            onChange={(event) => setLength(Number(event.target.value))}
+            onChange={(event) => setLength(sanitizeDimensionInput(event.target.value))}
+            onBlur={(event) => {
+              const value = event.target.value
+              if (value.endsWith('.')) setLength(value.slice(0, -1))
+            }}
             className="min-h-11 rounded-lg border border-border bg-background px-3 text-base font-semibold focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary"
           />
         </label>
         <label className="flex flex-col gap-1.5">
           <span className="text-sm font-medium text-muted-foreground">Width ({UNIT_LABELS[unit]})</span>
           <input
-            type="number"
+            type="text"
             inputMode="decimal"
-            min={0}
-            step="any"
+            autoComplete="off"
             value={width}
-            onChange={(event) => setWidth(Number(event.target.value))}
+            onChange={(event) => setWidth(sanitizeDimensionInput(event.target.value))}
+            onBlur={(event) => {
+              const value = event.target.value
+              if (value.endsWith('.')) setWidth(value.slice(0, -1))
+            }}
             className="min-h-11 rounded-lg border border-border bg-background px-3 text-base font-semibold focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary"
           />
         </label>
