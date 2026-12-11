@@ -4,8 +4,7 @@ import { notFound } from 'next/navigation'
 import { AlertTriangle } from 'lucide-react'
 import { SiteHeader } from '@/components/site-header'
 import { SiteFooter } from '@/components/site-footer'
-import { LidFitCalculator } from '@/components/lid-fit-calculator'
-import { LidCtaCard } from '@/components/lid-cta-card'
+import { GuideFitOrderSection } from '@/components/guide-fit-order-section'
 import {
   BRAND_GUIDES,
   MAX_LID_LENGTH_CM,
@@ -181,25 +180,12 @@ export default async function BrandPage({ params }: BrandPageProps) {
             </ul>
           </section>
 
-          <section aria-labelledby="fit-check" className="flex flex-col gap-8 lg:flex-row lg:items-start">
-            <div className="flex flex-1 flex-col gap-5">
-              <h2 id="fit-check" className="text-2xl font-bold tracking-tight">Check your exact size</h2>
-              <LidFitCalculator
-                defaultUnit={defaultUnitFor(brand)}
-                defaultLengthCm={firstModel?.lengthCm}
-                defaultWidthCm={firstModel?.widthCm}
-                contextLabel={contextLabel}
-              />
-            </div>
-            <div className="lg:w-96">
-              <LidCtaCard
-                contextLabel={contextLabel}
-                presetLengthCm={firstModel?.lengthCm}
-                presetWidthCm={firstModel?.widthCm}
-                presetUnit={defaultUnitFor(brand) === 'imperial' ? 'in' : 'cm'}
-              />
-            </div>
-          </section>
+          <GuideFitOrderSection
+            defaultUnit={defaultUnitFor(brand)}
+            defaultLengthCm={firstModel?.lengthCm}
+            defaultWidthCm={firstModel?.widthCm}
+            contextLabel={contextLabel}
+          />
 
           <section aria-labelledby="faq" className="flex flex-col gap-5">
             <h2 id="faq" className="text-2xl font-bold tracking-tight">{`FAQ: BESEGEM mesh lid for ${brand.name} tanks`}</h2>

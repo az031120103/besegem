@@ -13,17 +13,27 @@ import {
   type LidFitResult,
   type UnitSystem,
 } from '@/lib/rimless-tanks'
+import type { DimensionUnit } from '@/lib/pricing'
 
 export interface LidFitCalculatorProps {
   defaultUnit?: UnitSystem
   defaultLengthCm?: number
   defaultWidthCm?: number
   contextLabel?: string
+  // Controlled mode: unit + dimensions live in the parent section so the
+  // fit calculator and the order box stay in sync.
+  unit?: DimensionUnit
+  length?: string
+  width?: string
+  onUnitChange?: (unit: DimensionUnit) => void
+  onLengthChange?: (value: string) => void
+  onWidthChange?: (value: string) => void
 }
 
-const UNIT_OPTIONS: ReadonlyArray<{ value: UnitSystem; label: string; suffix: string }> = [
-  { value: 'imperial', label: 'Inches (in)', suffix: 'in' },
-  { value: 'metric', label: 'Centimeters (cm)', suffix: 'cm' },
+const UNIT_OPTIONS: ReadonlyArray<{ value: DimensionUnit; label: string; suffix: string }> = [
+  { value: 'in', label: 'Inches (in)', suffix: 'in' },
+  { value: 'cm', label: 'Centimeters (cm)', suffix: 'cm' },
+  { value: 'mm', label: 'Millimeters (mm)', suffix: 'mm' },
 ]
 
 const MAX_LENGTH_IN = cmToInch(MAX_LID_LENGTH_CM)
@@ -41,20 +51,21 @@ function formatOneDecimal(value: number): string {
   return String(Math.round(value * 10) / 10)
 }
 
-function cmToDisplay(cm: number | undefined, unit: UnitSystem): string {
+function cmToDisplay(cm: number | undefined, unit: DimensionUnit): string {
   if (cm === undefined || !Number.isFinite(cm) || cm <= 0) return ''
-  return formatOneDecimal(unit === 'imperial' ? cmToInch(cm) : cm)
+  return formatOneDecimal(unit === 'in' ? cmToInch(cm) : unit === 'mm' ? cm * 10 : cm)
 }
 
-function convertInput(value: string, from: UnitSystem, to: UnitSystem): string {
+function convertInput(value: string, from: DimensionUnit, to: DimensionUnit): string {
   if (from === to) return value
   const parsed = parseInput(value)
   if (parsed === null || Number.isNaN(parsed)) return value
-  return formatOneDecimal(to === 'imperial' ? cmToInch(parsed) : inchToCm(parsed))
+  const cm = toCm(parsed, from)
+  return formatOneDecimal(to === 'in' ? cmToInch(cm) : to === 'mm' ? cm * 10 : cm)
 }
 
-function toCm(value: number, unit: UnitSystem): number {
-  return unit === 'imperial' ? inchToCm(value) : value
+function toCm(value: number, unit: DimensionUnit): number {
+  return unit === 'in' ? inchToCm(value) : unit === 'mm' ? value / 10 : value
 }
 
 export function LidFitCalculator({
@@ -62,17 +73,42 @@ export function LidFitCalculator({
   defaultLengthCm,
   defaultWidthCm,
   contextLabel,
+  unit: controlledUnit,
+  length: controlledLength,
+  width: controlledWidth,
+  onUnitChange,
+  onLengthChange,
+  onWidthChange,
 }: LidFitCalculatorProps) {
   const baseId = useId()
   const lengthId = `${baseId}-length`
   const widthId = `${baseId}-width`
   const resultId = `${baseId}-result`
 
-  const [unit, setUnit] = useState<UnitSystem>(defaultUnit)
-  const [lengthInput, setLengthInput] = useState<string>(() => cmToDisplay(defaultLengthCm, defaultUnit))
-  const [widthInput, setWidthInput] = useState<string>(() => cmToDisplay(defaultWidthCm, defaultUnit))
+  const initialUnit: DimensionUnit = defaultUnit === 'imperial' ? 'in' : 'cm'
+  const [internalUnit, setInternalUnit] = useState<DimensionUnit>(initialUnit)
+  const [internalLength, setInternalLength] = useState<string>(() => cmToDisplay(defaultLengthCm, initialUnit))
+  const [internalWidth, setInternalWidth] = useState<string>(() => cmToDisplay(defaultWidthCm, initialUnit))
 
-  const suffix = unit === 'imperial' ? 'in' : 'cm'
+  // Controlled mode: the parent owns unit + dimensions.
+  const unit = controlledUnit ?? internalUnit
+  const lengthInput = controlledLength ?? internalLength
+  const widthInput = controlledWidth ?? internalWidth
+
+  const suffix = unit
+
+  const setUnitValue = (next: DimensionUnit) => {
+    if (onUnitChange) onUnitChange(next)
+    else setInternalUnit(next)
+  }
+  const setLengthValue = (value: string) => {
+    if (onLengthChange) onLengthChange(value)
+    else setInternalLength(value)
+  }
+  const setWidthValue = (value: string) => {
+    if (onWidthChange) onWidthChange(value)
+    else setInternalWidth(value)
+  }
 
   const result = useMemo<LidFitResult | null>(() => {
     const length = parseInput(lengthInput)
@@ -81,11 +117,11 @@ export function LidFitCalculator({
     return checkLidFit(toCm(length, unit), toCm(width, unit))
   }, [lengthInput, widthInput, unit])
 
-  function handleUnitChange(next: UnitSystem) {
+  function handleUnitChange(next: DimensionUnit) {
     if (next === unit) return
-    setLengthInput((current) => convertInput(current, unit, next))
-    setWidthInput((current) => convertInput(current, unit, next))
-    setUnit(next)
+    setLengthValue(convertInput(lengthInput, unit, next))
+    setWidthValue(convertInput(widthInput, unit, next))
+    setUnitValue(next)
   }
 
   return (
@@ -126,8 +162,8 @@ export function LidFitCalculator({
       </div>
 
       <div className="grid gap-4 sm:grid-cols-2">
-        <DimensionField id={lengthId} label="Tank length" value={lengthInput} suffix={suffix} onChange={setLengthInput} describedBy={resultId} />
-        <DimensionField id={widthId} label="Tank width" value={widthInput} suffix={suffix} onChange={setWidthInput} describedBy={resultId} />
+        <DimensionField id={lengthId} label="Tank length" value={lengthInput} suffix={suffix} onChange={setLengthValue} describedBy={resultId} />
+        <DimensionField id={widthId} label="Tank width" value={widthInput} suffix={suffix} onChange={setWidthValue} describedBy={resultId} />
       </div>
 
       <div id={resultId} aria-live="polite">

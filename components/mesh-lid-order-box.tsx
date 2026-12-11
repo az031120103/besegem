@@ -70,14 +70,67 @@ interface CheckoutResponse {
   error?: string
 }
 
-export function MeshLidOrderBox() {
-  const [unit, setUnit] = useState<DimensionUnit>('in')
-  const [length, setLength] = useState(String(INITIAL_LENGTH))
-  const [width, setWidth] = useState(String(INITIAL_WIDTH))
-  const [hasFeedingWindow, setHasFeedingWindow] = useState(true)
+export interface MeshLidOrderBoxProps {
+  // Typical footprint of the guide this box sits on, in centimetres.
+  defaultLengthCm?: number
+  defaultWidthCm?: number
+  defaultUnit?: DimensionUnit
+  defaultHasFeedingWindow?: boolean
+  // Controlled mode: unit + dimensions live in the parent section so the
+  // fit calculator and the order box stay in sync.
+  unit?: DimensionUnit
+  length?: string
+  width?: string
+  onUnitChange?: (unit: DimensionUnit) => void
+  onLengthChange?: (value: string) => void
+  onWidthChange?: (value: string) => void
+}
+
+export function MeshLidOrderBox({
+  defaultLengthCm,
+  defaultWidthCm,
+  defaultUnit = 'in',
+  defaultHasFeedingWindow = true,
+  unit: controlledUnit,
+  length: controlledLength,
+  width: controlledWidth,
+  onUnitChange,
+  onLengthChange,
+  onWidthChange,
+}: MeshLidOrderBoxProps = {}) {
+  const [internalUnit, setInternalUnit] = useState<DimensionUnit>(defaultUnit)
+  const [internalLength, setInternalLength] = useState<string>(() =>
+    defaultLengthCm !== undefined
+      ? convertDimensionValue(String(defaultLengthCm), 'cm', defaultUnit)
+      : String(INITIAL_LENGTH),
+  )
+  const [internalWidth, setInternalWidth] = useState<string>(() =>
+    defaultWidthCm !== undefined
+      ? convertDimensionValue(String(defaultWidthCm), 'cm', defaultUnit)
+      : String(INITIAL_WIDTH),
+  )
+  const [hasFeedingWindow, setHasFeedingWindow] = useState(defaultHasFeedingWindow)
   const [quantity, setQuantity] = useState(1)
   const [submitting, setSubmitting] = useState(false)
   const [checkoutError, setCheckoutError] = useState<string | null>(null)
+
+  // Controlled mode: the parent owns unit + dimensions.
+  const unit = controlledUnit ?? internalUnit
+  const length = controlledLength ?? internalLength
+  const width = controlledWidth ?? internalWidth
+
+  const setUnitValue = (next: DimensionUnit) => {
+    if (onUnitChange) onUnitChange(next)
+    else setInternalUnit(next)
+  }
+  const setLengthValue = (value: string) => {
+    if (onLengthChange) onLengthChange(value)
+    else setInternalLength(value)
+  }
+  const setWidthValue = (value: string) => {
+    if (onWidthChange) onWidthChange(value)
+    else setInternalWidth(value)
+  }
 
   const lengthValue = parseDimension(length)
   const widthValue = parseDimension(width)
@@ -90,9 +143,9 @@ export function MeshLidOrderBox() {
     const paramLength = params.get('length')
     const paramWidth = params.get('width')
     const paramWindow = params.get('window')
-    if (paramUnit === 'in' || paramUnit === 'cm' || paramUnit === 'mm') setUnit(paramUnit)
-    if (paramLength !== null && paramLength !== '') setLength(sanitizeDimensionInput(paramLength))
-    if (paramWidth !== null && paramWidth !== '') setWidth(sanitizeDimensionInput(paramWidth))
+    if (paramUnit === 'in' || paramUnit === 'cm' || paramUnit === 'mm') setUnitValue(paramUnit)
+    if (paramLength !== null && paramLength !== '') setLengthValue(sanitizeDimensionInput(paramLength))
+    if (paramWidth !== null && paramWidth !== '') setWidthValue(sanitizeDimensionInput(paramWidth))
     if (paramWindow === '1') setHasFeedingWindow(true)
     else if (paramWindow === '0') setHasFeedingWindow(false)
   }, [])
@@ -120,9 +173,9 @@ export function MeshLidOrderBox() {
 
   function handleUnitChange(next: DimensionUnit) {
     if (next === unit) return
-    setLength((current) => convertDimensionValue(current, unit, next))
-    setWidth((current) => convertDimensionValue(current, unit, next))
-    setUnit(next)
+    setLengthValue(convertDimensionValue(length, unit, next))
+    setWidthValue(convertDimensionValue(width, unit, next))
+    setUnitValue(next)
   }
 
   function handleQuantityChange(next: number) {
@@ -193,10 +246,10 @@ export function MeshLidOrderBox() {
             inputMode="decimal"
             autoComplete="off"
             value={length}
-            onChange={(event) => setLength(sanitizeDimensionInput(event.target.value))}
+            onChange={(event) => setLengthValue(sanitizeDimensionInput(event.target.value))}
             onBlur={(event) => {
               const value = event.target.value
-              if (value.endsWith('.')) setLength(value.slice(0, -1))
+              if (value.endsWith('.')) setLengthValue(value.slice(0, -1))
             }}
             className="min-h-11 rounded-lg border border-border bg-background px-3 text-base font-semibold focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary"
           />
@@ -208,10 +261,10 @@ export function MeshLidOrderBox() {
             inputMode="decimal"
             autoComplete="off"
             value={width}
-            onChange={(event) => setWidth(sanitizeDimensionInput(event.target.value))}
+            onChange={(event) => setWidthValue(sanitizeDimensionInput(event.target.value))}
             onBlur={(event) => {
               const value = event.target.value
-              if (value.endsWith('.')) setWidth(value.slice(0, -1))
+              if (value.endsWith('.')) setWidthValue(value.slice(0, -1))
             }}
             className="min-h-11 rounded-lg border border-border bg-background px-3 text-base font-semibold focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary"
           />

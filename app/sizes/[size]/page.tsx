@@ -3,8 +3,7 @@ import Link from 'next/link'
 import { notFound } from 'next/navigation'
 import { SiteHeader } from '@/components/site-header'
 import { SiteFooter } from '@/components/site-footer'
-import { LidFitCalculator } from '@/components/lid-fit-calculator'
-import { LidCtaCard } from '@/components/lid-cta-card'
+import { GuideFitOrderSection } from '@/components/guide-fit-order-section'
 import {
   MAX_LID_LENGTH_CM,
   MAX_LID_WIDTH_CM,
@@ -143,26 +142,12 @@ export default async function SizePage({ params }: SizePageProps) {
             </div>
           </section>
 
-          <section aria-labelledby="fit-check" className="flex flex-col gap-8 lg:flex-row lg:items-start">
-            <div className="flex flex-1 flex-col gap-5">
-              <h2 id="fit-check" className="text-2xl font-bold tracking-tight">Check your exact size</h2>
-              <LidFitCalculator
-                defaultUnit={guide.unitSystem}
-                defaultLengthCm={guide.typicalLengthCm}
-                defaultWidthCm={guide.typicalWidthCm}
-                contextLabel={contextLabel}
-              />
-            </div>
-            <div className="lg:w-96">
-              <LidCtaCard
-                contextLabel={contextLabel}
-                dimensionsLabel={dimensionsLabel(guide)}
-                presetLengthCm={guide.typicalLengthCm}
-                presetWidthCm={guide.typicalWidthCm}
-                presetUnit={guide.unitSystem === 'imperial' ? 'in' : 'cm'}
-              />
-            </div>
-          </section>
+          <GuideFitOrderSection
+            defaultUnit={guide.unitSystem}
+            defaultLengthCm={guide.typicalLengthCm}
+            defaultWidthCm={guide.typicalWidthCm}
+            contextLabel={contextLabel}
+          />
 
           <section aria-labelledby="faq" className="flex flex-col gap-5">
             <h2 id="faq" className="text-2xl font-bold tracking-tight">{`${guide.title} FAQ`}</h2>
