@@ -21,7 +21,9 @@ export interface RatesResponse {
 
 // Approximate fallback rates (USD base). Only used when the live source
 // and the cache are both unavailable; marked source: 'fallback' so
-// callers can tell these are not live quotes.
+// callers can tell these are not live quotes. The table covers every
+// supported currency (plus HKD/CNY, which the rates API also serves),
+// so a total rate outage still converts every selectable currency.
 export const FALLBACK_RATES: Record<string, number> = {
   USD: 1,
   GBP: 0.74,
@@ -34,6 +36,25 @@ export const FALLBACK_RATES: Record<string, number> = {
   SGD: 1.29,
   HKD: 7.77,
   CNY: 7.1,
+  SEK: 9.4,
+  TRY: 42.5,
+  AED: 3.67,
+  SAR: 3.75,
+  ILS: 3.3,
+  QAR: 3.64,
+  BRL: 5.4,
+  CLP: 940,
+  COP: 3900,
+  PEN: 3.4,
+  MYR: 4.1,
+  THB: 32,
+  PHP: 58,
+  IDR: 16500,
+  VND: 26200,
+  ZAR: 17.3,
+  NGN: 1450,
+  KES: 129,
+  EGP: 47.5,
 }
 
 export const RATES_CURRENCIES: readonly string[] = Object.keys(FALLBACK_RATES)

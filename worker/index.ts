@@ -1,6 +1,6 @@
 import { calculateMeshLidQuote, type DimensionUnit } from "../lib/pricing";
 import { countryToCurrency, countryToUnit, normalizeCountryCode, type CurrencyCode } from "../lib/geo";
-import { convertUsdCents, isSupportedCurrency } from "../lib/currency";
+import { convertUsdCents, isSupportedCurrency, SUPPORTED_CURRENCIES } from "../lib/currency";
 import {
   buildFallbackRatesResponse,
   pickRates,
@@ -87,7 +87,7 @@ async function handleCheckout(request: Request, env: Env): Promise<Response> {
   let currency: CurrencyCode = "USD";
   if (body.currency !== undefined) {
     if (!isSupportedCurrency(body.currency)) {
-      return cleanError(400, "Currency must be one of USD, CAD, GBP, AUD, NZD, EUR.");
+      return cleanError(400, `Currency must be one of ${SUPPORTED_CURRENCIES.join(", ")}.`);
     }
     currency = body.currency;
   }
@@ -99,13 +99,14 @@ async function handleCheckout(request: Request, env: Env): Promise<Response> {
   // Authoritative conversion: the server recomputes the charge from the
   // USD quote and its own rates (live/cache/fallback). The frontend only
   // sends the currency choice — never a converted amount — so a forged
-  // request cannot change what is charged.
+  // request cannot change what is charged. Zero-decimal currencies
+  // (JPY/CLP/VND) convert to whole units, not cents.
   const ratesData = await getRates();
   const rate = currency === "USD" ? 1 : ratesData.rates[currency];
   if (typeof rate !== "number" || !Number.isFinite(rate) || rate <= 0) {
     return cleanError(500, "Exchange rates are unavailable. Please try again.");
   }
-  const unitAmountCents = convertUsdCents(quote.totalCents, rate);
+  const unitAmountCents = convertUsdCents(quote.totalCents, rate, currency);
 
   const origin = new URL(request.url).origin;
   const form = new URLSearchParams();

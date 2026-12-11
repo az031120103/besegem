@@ -18,13 +18,17 @@ import { useVisitorDefaults } from '@/lib/use-visitor-defaults'
 interface CurrencyContextValue {
   currency: CurrencyCode
   setCurrency: (currency: CurrencyCode) => void
+  // Increments on every manual currency pick (never for the geo-derived
+  // default). Unit owners watch it to follow a manual switch with the
+  // currency's default length unit.
+  manualChangeId: number
   rates: Record<string, number>
   ratesSource: RatesResponse['source']
   // Converts a USD amount in cents to the current currency's smallest
   // unit (per-unit rounding, matching the server).
   convertCents: (usdCents: number) => number
   // Formats an amount already converted to the current currency.
-  formatConverted: (convertedCents: number) => string
+  formatConverted: (convertedMinor: number) => string
   // Converts a USD amount and formats it in one step.
   formatCents: (usdCents: number) => string
 }
@@ -39,6 +43,7 @@ const CurrencyContext = createContext<CurrencyContextValue | null>(null)
 export function CurrencyProvider({ children }: { children: ReactNode }) {
   const visitor = useVisitorDefaults()
   const [currency, setCurrencyState] = useState<CurrencyCode>(DEFAULT_CURRENCY)
+  const [manualChangeId, setManualChangeId] = useState(0)
   const [rates, setRates] = useState<Record<string, number>>(FALLBACK_RATES)
   const [ratesSource, setRatesSource] = useState<RatesResponse['source']>('fallback')
   const userChoseRef = useRef(false)
@@ -69,6 +74,7 @@ export function CurrencyProvider({ children }: { children: ReactNode }) {
   const setCurrency = useCallback((next: CurrencyCode) => {
     userChoseRef.current = true
     setCurrencyState(next)
+    setManualChangeId((id) => id + 1)
     saveCurrencyPreference(next)
   }, [])
 
@@ -77,13 +83,14 @@ export function CurrencyProvider({ children }: { children: ReactNode }) {
     return {
       currency,
       setCurrency,
+      manualChangeId,
       rates,
       ratesSource,
-      convertCents: (usdCents: number) => convertUsdCents(usdCents, rate),
-      formatConverted: (convertedCents: number) => formatMoney(convertedCents, currency),
-      formatCents: (usdCents: number) => formatMoney(convertUsdCents(usdCents, rate), currency),
+      convertCents: (usdCents: number) => convertUsdCents(usdCents, rate, currency),
+      formatConverted: (convertedMinor: number) => formatMoney(convertedMinor, currency),
+      formatCents: (usdCents: number) => formatMoney(convertUsdCents(usdCents, rate, currency), currency),
     }
-  }, [currency, setCurrency, rates, ratesSource])
+  }, [currency, setCurrency, manualChangeId, rates, ratesSource])
 
   return <CurrencyContext.Provider value={value}>{children}</CurrencyContext.Provider>
 }

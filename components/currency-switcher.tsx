@@ -24,7 +24,7 @@ export function CurrencySwitcher() {
       >
         {SUPPORTED_CURRENCIES.map((code) => (
           <option key={code} value={code}>
-            {code} {CURRENCY_META[code].symbol}
+            {CURRENCY_META[code].flag} {CURRENCY_META[code].country} · {code} ({CURRENCY_META[code].symbol})
           </option>
         ))}
       </select>

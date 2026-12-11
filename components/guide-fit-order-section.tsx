@@ -1,10 +1,12 @@
 'use client'
 
-import { useEffect, useRef, useState } from 'react'
+import { useCallback, useEffect, useRef, useState } from 'react'
 import { LidFitCalculator } from '@/components/lid-fit-calculator'
 import { MeshLidOrderBox } from '@/components/mesh-lid-order-box'
 import type { DimensionUnit } from '@/lib/pricing'
+import { saveUnitPreference } from '@/lib/geo'
 import { useVisitorDefaults } from '@/lib/use-visitor-defaults'
+import { useCurrencyUnitSync } from '@/lib/use-currency-unit-sync'
 import type { UnitSystem } from '@/lib/rimless-tanks'
 
 export interface GuideFitOrderSectionProps {
@@ -50,6 +52,26 @@ export function GuideFitOrderSection({
     unitChosenRef.current = true
     setUnit(next)
   }
+
+  // Follow a manual currency switch with the shared unit (USD -> in,
+  // every other currency -> mm), converting the dimensions through
+  // centimetres so the physical size never changes. The section owns the
+  // shared state, so it persists the choice itself — the children stay
+  // out of it in controlled mode.
+  const applyCurrencyUnit = useCallback(
+    (next: DimensionUnit) => {
+      if (next === unit) return
+      unitChosenRef.current = true
+      const lengthCm = unitToCm(length, unit)
+      const widthCm = unitToCm(width, unit)
+      if (lengthCm !== null) setLength(cmToUnitString(lengthCm, next))
+      if (widthCm !== null) setWidth(cmToUnitString(widthCm, next))
+      setUnit(next)
+      saveUnitPreference(next)
+    },
+    [unit, length, width],
+  )
+  useCurrencyUnitSync(applyCurrencyUnit)
 
   // Visitor default unit, applied once after the geo lookup resolves:
   // US visitors keep the guide default, everyone else gets millimetres.

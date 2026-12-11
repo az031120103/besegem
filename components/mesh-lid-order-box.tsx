@@ -7,6 +7,7 @@ import { Minus, Plus, ShieldCheck, Truck } from 'lucide-react'
 import { calculateMeshLidQuote, FEEDING_WINDOW_CENTS, type DimensionUnit } from '@/lib/pricing'
 import { saveUnitPreference } from '@/lib/geo'
 import { useVisitorDefaults } from '@/lib/use-visitor-defaults'
+import { useCurrencyUnitSync } from '@/lib/use-currency-unit-sync'
 import { useCurrency } from '@/components/currency-provider'
 import { INQUIRY_EMAIL } from '@/lib/checkout-config'
 
@@ -229,6 +230,12 @@ export function MeshLidOrderBox({
     setUnitValue(next)
     saveUnitPreference(next)
   }
+
+  // Follow a manual currency switch with the unit (USD -> in, every
+  // other currency -> mm), converting the dimensions so the physical
+  // size never changes. Controlled mode: the parent section owns the
+  // unit and runs its own sync, so this box stays out of it.
+  useCurrencyUnitSync(controlledUnit === undefined ? handleUnitChange : () => {})
 
   function handleQuantityChange(next: number) {
     setQuantity(Math.min(20, Math.max(1, next)))

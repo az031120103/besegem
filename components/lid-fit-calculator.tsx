@@ -16,6 +16,7 @@ import {
 import type { DimensionUnit } from '@/lib/pricing'
 import { saveUnitPreference } from '@/lib/geo'
 import { useVisitorDefaults } from '@/lib/use-visitor-defaults'
+import { useCurrencyUnitSync } from '@/lib/use-currency-unit-sync'
 
 export interface LidFitCalculatorProps {
   defaultUnit?: UnitSystem
@@ -127,6 +128,12 @@ export function LidFitCalculator({
     setUnitValue(next)
     saveUnitPreference(next)
   }
+
+  // Follow a manual currency switch with the unit (USD -> in, every
+  // other currency -> mm), converting the inputs so the physical size
+  // never changes. Controlled mode: the parent section owns the unit
+  // and runs its own sync, so this calculator stays out of it.
+  useCurrencyUnitSync(controlledUnit === undefined ? handleUnitChange : () => {})
 
   // Visitor default unit (uncontrolled mode only — the parent owns the
   // unit in controlled mode). Applied once, after the geo lookup
