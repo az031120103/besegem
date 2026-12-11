@@ -9,6 +9,7 @@ import { loadStoredUnit, saveUnitPreference } from '@/lib/geo'
 import { useVisitorDefaults } from '@/lib/use-visitor-defaults'
 import { useCurrencyUnitSync } from '@/lib/use-currency-unit-sync'
 import { useCurrency } from '@/components/currency-provider'
+import { useCart } from '@/components/cart-provider'
 import { INQUIRY_EMAIL } from '@/lib/checkout-config'
 
 const UNITS: DimensionUnit[] = ['in', 'cm', 'mm']
@@ -144,6 +145,8 @@ export function MeshLidOrderBox({
   const [quantity, setQuantity] = useState(1)
   const [submitting, setSubmitting] = useState(false)
   const [checkoutError, setCheckoutError] = useState<string | null>(null)
+  const [cartMessage, setCartMessage] = useState<string | null>(null)
+  const { addItem, openCart } = useCart()
 
   // Controlled mode: the parent owns unit + dimensions.
   const unit = controlledUnit ?? internalUnit
@@ -236,6 +239,12 @@ export function MeshLidOrderBox({
   // rates and rounded per unit — the same rounding the server applies —
   // so the displayed total always equals the charged total.
   const { currency, convertCents, formatCents, formatConverted } = useCurrency()
+
+  // The add-to-cart confirmation clears as soon as the spec changes,
+  // so a stale "Added to cart" never follows a different size.
+  useEffect(() => {
+    setCartMessage(null)
+  }, [length, width, unit, hasFeedingWindow, quantity])
   const formattedBasePrice = quote.valid ? formatCents(quote.baseCents) : null
   const formattedUnitPrice = quote.valid ? formatCents(unitPriceCents) : null
   const formattedTotal = quote.valid
@@ -266,6 +275,33 @@ export function MeshLidOrderBox({
 
   function handleQuantityChange(next: number) {
     setQuantity(Math.min(20, Math.max(1, next)))
+  }
+
+  function handleAddToCart() {
+    if (dimensionsEmpty) {
+      setCartMessage('Enter your tank’s length and width above first.')
+      return
+    }
+    if (!quote.valid) {
+      setCartMessage(quote.errorMessage ?? 'Please enter valid dimensions for length and width.')
+      return
+    }
+    const result = addItem(
+      {
+        length: lengthValue,
+        width: widthValue,
+        unit,
+        hasFeedingWindow,
+        quantity,
+      },
+      currency,
+    )
+    if (result.added) {
+      setCartMessage(null)
+      openCart()
+    } else {
+      setCartMessage(result.error ?? 'Could not add this lid to the cart.')
+    }
   }
 
   async function handleCheckout() {
@@ -471,6 +507,12 @@ export function MeshLidOrderBox({
         </p>
       ) : null}
 
+      {cartMessage ? (
+        <p role="alert" className="mt-3 rounded-lg border border-destructive/30 bg-destructive/10 p-4 text-sm font-medium text-destructive">
+          {cartMessage}
+        </p>
+      ) : null}
+
       <button
         type="button"
         onClick={handleCheckout}
@@ -478,6 +520,13 @@ export function MeshLidOrderBox({
         className="mt-5 inline-flex min-h-12 w-full items-center justify-center gap-2 rounded-full bg-primary px-5 py-3 font-semibold text-primary-foreground transition-opacity hover:opacity-90 disabled:pointer-events-none disabled:opacity-50 focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-primary"
       >
         {submitting ? 'Redirecting to Stripe…' : 'Proceed to Checkout'}
+      </button>
+      <button
+        type="button"
+        onClick={handleAddToCart}
+        className="mt-3 inline-flex min-h-12 w-full items-center justify-center gap-2 rounded-full border border-primary px-5 py-3 font-semibold text-primary-text transition-colors hover:bg-accent/20 focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-primary"
+      >
+        Add to Cart
       </button>
     </div>
   )

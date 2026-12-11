@@ -41,6 +41,15 @@ interface OrderShipping {
   country: string | null
 }
 
+interface OrderItem {
+  longMm: number
+  shortMm: number
+  hasFeedingWindow: boolean
+  quantity: number
+  // Converted per-unit amount in the charge currency's smallest unit.
+  unitMinor: number
+}
+
 interface OrderApiResponse {
   sessionId: string
   status: string | null
@@ -51,6 +60,10 @@ interface OrderApiResponse {
   customerName: string | null
   customerEmail: string | null
   shipping: OrderShipping | null
+  // Present only for multi-item checkout sessions (decoded from the
+  // compact metadata.items value); single-item orders use specs.
+  items?: OrderItem[]
+  itemCount?: number
   specs: OrderSpecs
 }
 
@@ -333,8 +346,31 @@ export function OrderStatusView() {
               <section className="rounded-2xl border border-border bg-card p-6">
                 <h2 className="flex items-center gap-2 text-xl font-bold">
                   <Ruler className="size-5 text-primary-text" aria-hidden="true" />
-                  Your custom lid
+                  {order.items ? 'Your custom lids' : 'Your custom lid'}
                 </h2>
+                {order.items ? (
+                  <ul className="mt-4 divide-y divide-border border-y border-border text-sm">
+                    {order.items.map((item, index) => (
+                      <li key={index} className="py-3">
+                        <div className="flex justify-between gap-4">
+                          <span className="text-muted-foreground">
+                            {item.longMm} × {item.shortMm} mm
+                            {item.hasFeedingWindow ? ' · with feeding window' : ' · no feeding window'}
+                          </span>
+                          <span className="shrink-0 font-semibold">
+                            {formatAmount(item.unitMinor * item.quantity, order.currency)}
+                          </span>
+                        </div>
+                        <div className="mt-1 flex justify-between gap-4 text-muted-foreground">
+                          <span>
+                            {formatAmount(item.unitMinor, order.currency)} each
+                          </span>
+                          <span>× {item.quantity}</span>
+                        </div>
+                      </li>
+                    ))}
+                  </ul>
+                ) : (
                 <dl className="mt-4 divide-y divide-border border-y border-border text-sm">
                   <div className="flex justify-between gap-4 py-3">
                     <dt className="text-muted-foreground">Dimensions (mm)</dt>
@@ -361,22 +397,27 @@ export function OrderStatusView() {
                     <dd className="text-right font-semibold">{order.specs.quantity ?? '—'}</dd>
                   </div>
                 </dl>
+                )}
               </section>
 
               <section className="rounded-2xl border border-border bg-card p-6">
                 <h2 className="text-xl font-bold">Payment summary</h2>
                 <dl className="mt-4 divide-y divide-border border-y border-border text-sm">
                   <div className="flex justify-between gap-4 py-3">
-                    <dt className="text-muted-foreground">Custom mesh lid</dt>
+                    <dt className="text-muted-foreground">
+                      {order.items ? `Custom mesh lids (${order.items.length} items)` : 'Custom mesh lid'}
+                    </dt>
                     <dd className="text-right font-semibold">
-                      {formatAmount(
-                        order.specs.unitAmountCents !== null
-                          ? Number(order.specs.unitAmountCents)
-                          : order.specs.totalCents !== null
-                            ? Number(order.specs.totalCents)
-                            : order.amountTotalCents,
-                        order.specs.currency ?? order.currency,
-                      )}
+                      {order.items
+                        ? formatAmount(order.amountTotalCents, order.currency)
+                        : formatAmount(
+                            order.specs.unitAmountCents !== null
+                              ? Number(order.specs.unitAmountCents)
+                              : order.specs.totalCents !== null
+                                ? Number(order.specs.totalCents)
+                                : order.amountTotalCents,
+                            order.specs.currency ?? order.currency,
+                          )}
                     </dd>
                   </div>
                   <div className="flex justify-between gap-4 py-3">

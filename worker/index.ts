@@ -1,6 +1,5 @@
-import { calculateMeshLidQuote, type DimensionUnit } from "../lib/pricing";
-import { ALLOWED_SHIPPING_COUNTRIES, countryToCurrency, countryToUnit, normalizeCountryCode, type CurrencyCode } from "../lib/geo";
-import { convertUsdCents, isSupportedCurrency, SUPPORTED_CURRENCIES } from "../lib/currency";
+import { ALLOWED_SHIPPING_COUNTRIES, countryToCurrency, countryToUnit, normalizeCountryCode } from "../lib/geo";
+import { computeCheckoutAmounts, decodeCheckoutItems, encodeCheckoutItems, parseCheckoutBody } from "../lib/checkout";
 import {
   buildFallbackRatesResponse,
   pickRates,
@@ -26,81 +25,37 @@ function cleanError(status: number, message: string, errorCode?: string | null):
   return json(errorCode ? { error: message, errorCode } : { error: message }, status);
 }
 
-function isValidUnit(unit: unknown): unit is DimensionUnit {
-  return unit === "mm" || unit === "cm" || unit === "in";
-}
-
 async function handleCheckout(request: Request, env: Env): Promise<Response> {
-  let body: {
-    length?: unknown;
-    width?: unknown;
-    unit?: unknown;
-    hasFeedingWindow?: unknown;
-    quantity?: unknown;
-    currency?: unknown;
-  };
+  let body: unknown;
   try {
     body = await request.json();
   } catch {
     return cleanError(400, "Request body must be valid JSON.");
   }
 
-  const unit = body.unit;
-  if (typeof body.length !== "number" || typeof body.width !== "number" || !isValidUnit(unit)) {
-    return cleanError(400, "Please provide length, width, and a unit (mm, cm, or in).");
+  // One parser for both shapes: the legacy single-item body and the
+  // multi-item {items, currency} body. Every line is re-validated and
+  // re-priced from its spec alone — the frontend never sends amounts,
+  // so a forged request cannot change what is charged.
+  const parsed = parseCheckoutBody(body);
+  if (!parsed.ok) {
+    return cleanError(400, parsed.error, parsed.errorCode);
   }
-  if (typeof body.hasFeedingWindow !== "boolean") {
-    return cleanError(400, "hasFeedingWindow must be true or false.");
-  }
-
-  let quantity = 1;
-  if (body.quantity !== undefined) {
-    if (
-      typeof body.quantity !== "number" ||
-      !Number.isInteger(body.quantity) ||
-      body.quantity < 1 ||
-      body.quantity > 20
-    ) {
-      return cleanError(400, "Quantity must be a whole number between 1 and 20.");
-    }
-    quantity = body.quantity;
-  }
-
-  const quote = calculateMeshLidQuote({
-    length: body.length,
-    width: body.width,
-    unit,
-    hasFeedingWindow: body.hasFeedingWindow,
-  });
-  if (!quote.valid) {
-    return cleanError(400, quote.errorMessage ?? "Invalid dimensions.", quote.errorCode);
-  }
-
-  // Charge currency. Absent means USD (original checkout compatibility);
-  // a present but unsupported value is rejected, never silently coerced.
-  let currency: CurrencyCode = "USD";
-  if (body.currency !== undefined) {
-    if (!isSupportedCurrency(body.currency)) {
-      return cleanError(400, `Currency must be one of ${SUPPORTED_CURRENCIES.join(", ")}.`);
-    }
-    currency = body.currency;
-  }
+  const { currency, lines, mode } = parsed;
 
   if (!env.STRIPE_SECRET_KEY) {
     return cleanError(500, "Payment service is not configured.");
   }
 
   // Authoritative conversion: the server recomputes the charge from the
-  // USD quote and its own rates (live/cache/fallback). The frontend only
-  // sends the currency choice — never a converted amount — so a forged
-  // request cannot change what is charged. Zero-decimal currencies
-  // (JPY/CLP/VND) convert to whole units, not cents.
+  // USD quotes and its own rates (live/cache/fallback). Zero-decimal
+  // currencies (JPY/CLP/VND) convert to whole units, not cents.
   const ratesData = await getRates();
   const rate = currency === "USD" ? 1 : ratesData.rates[currency];
   if (typeof rate !== "number" || !Number.isFinite(rate) || rate <= 0) {
     return cleanError(500, "Exchange rates are unavailable. Please try again.");
   }
-  const unitAmountCents = convertUsdCents(quote.totalCents, rate, currency);
+  const { perLineMinor, totalMinor, usdTotalCents } = computeCheckoutAmounts(lines, rate, currency);
 
   const origin = new URL(request.url).origin;
   const form = new URLSearchParams();
@@ -118,34 +73,51 @@ async function handleCheckout(request: Request, env: Env): Promise<Response> {
     "shipping_options[0][shipping_rate_data][display_name]",
     "Free Worldwide Shipping",
   );
-  form.set("line_items[0][price_data][currency]", currency.toLowerCase());
-  form.set("line_items[0][price_data][unit_amount]", String(unitAmountCents));
-  form.set("line_items[0][quantity]", String(quantity));
-  form.set(
-    "line_items[0][price_data][product_data][name]",
-    `Custom Magnetic Aquarium Mesh Lid (${quote.longMm}×${quote.shortMm} mm)`,
-  );
-  form.set(
-    "line_items[0][price_data][product_data][description]",
-    `${quote.longMm}×${quote.shortMm} mm mesh lid${
-      body.hasFeedingWindow ? " with feeding window" : ""
-    }. Free worldwide shipping included.`,
-  );
-  form.set("metadata[lengthInput]", String(body.length));
-  form.set("metadata[widthInput]", String(body.width));
-  form.set("metadata[unit]", unit);
-  form.set("metadata[longMm]", String(quote.longMm));
-  form.set("metadata[shortMm]", String(quote.shortMm));
-  form.set("metadata[perimeterMm]", String(quote.perimeterMm));
-  form.set("metadata[hasFeedingWindow]", String(body.hasFeedingWindow));
-  form.set("metadata[baseCents]", String(quote.baseCents));
-  form.set("metadata[feedingWindowCents]", String(quote.feedingWindowCents));
-  form.set("metadata[totalCents]", String(quote.totalCents));
-  form.set("metadata[quantity]", String(quantity));
-  form.set("metadata[currency]", currency);
-  form.set("metadata[usdTotalCents]", String(quote.totalCents));
-  form.set("metadata[unitAmountCents]", String(unitAmountCents));
-  form.set("metadata[exchangeRate]", String(rate));
+  lines.forEach((line, index) => {
+    form.set(`line_items[${index}][price_data][currency]`, currency.toLowerCase());
+    form.set(`line_items[${index}][price_data][unit_amount]`, String(perLineMinor[index]));
+    form.set(`line_items[${index}][quantity]`, String(line.quantity));
+    form.set(
+      `line_items[${index}][price_data][product_data][name]`,
+      `Custom Magnetic Aquarium Mesh Lid (${line.quote.longMm}×${line.quote.shortMm} mm)`,
+    );
+    form.set(
+      `line_items[${index}][price_data][product_data][description]`,
+      `${line.quote.longMm}×${line.quote.shortMm} mm mesh lid${
+        line.hasFeedingWindow ? " with feeding window" : ""
+      }. Free worldwide shipping included.`,
+    );
+  });
+  if (mode === "single") {
+    // Legacy single-item metadata, unchanged.
+    const line = lines[0];
+    form.set("metadata[lengthInput]", String(line.length));
+    form.set("metadata[widthInput]", String(line.width));
+    form.set("metadata[unit]", line.unit);
+    form.set("metadata[longMm]", String(line.quote.longMm));
+    form.set("metadata[shortMm]", String(line.quote.shortMm));
+    form.set("metadata[perimeterMm]", String(line.quote.perimeterMm));
+    form.set("metadata[hasFeedingWindow]", String(line.hasFeedingWindow));
+    form.set("metadata[baseCents]", String(line.quote.baseCents));
+    form.set("metadata[feedingWindowCents]", String(line.quote.feedingWindowCents));
+    form.set("metadata[totalCents]", String(line.quote.totalCents));
+    form.set("metadata[quantity]", String(line.quantity));
+    form.set("metadata[currency]", currency);
+    form.set("metadata[usdTotalCents]", String(line.quote.totalCents));
+    form.set("metadata[unitAmountCents]", String(perLineMinor[0]));
+    form.set("metadata[exchangeRate]", String(rate));
+  } else {
+    // Multi-item metadata: one compact value encoding every line's
+    // spec and converted unit amount (see lib/checkout.ts). About
+    // 20 chars per line, so 20 lines stay under Stripe's 500-char
+    // metadata value limit.
+    form.set("metadata[items]", encodeCheckoutItems(lines, perLineMinor));
+    form.set("metadata[itemCount]", String(lines.length));
+    form.set("metadata[currency]", currency);
+    form.set("metadata[usdTotalCents]", String(usdTotalCents));
+    form.set("metadata[unitAmountCents]", String(totalMinor));
+    form.set("metadata[exchangeRate]", String(rate));
+  }
 
   let stripeResponse: Response;
   try {
@@ -166,7 +138,15 @@ async function handleCheckout(request: Request, env: Env): Promise<Response> {
     return cleanError(502, session.error?.message ?? "Payment session could not be created. Please try again.");
   }
 
-  return json({ url: session.url, sessionId: session.id, currency, amountCents: unitAmountCents, quantity }, 200);
+  return json({
+    url: session.url,
+    sessionId: session.id,
+    currency,
+    // Single item: the per-unit converted amount (as before). Multi
+    // item: the total charged amount (all lines, all quantities).
+    amountCents: mode === "single" ? perLineMinor[0] : totalMinor,
+    quantity: lines.reduce((sum, line) => sum + line.quantity, 0),
+  }, 200);
 }
 
 interface OrderSession {
@@ -209,6 +189,7 @@ async function handleOrder(request: Request, env: Env): Promise<Response> {
 
   const address = session.shipping_details?.address ?? null;
   const metadata = session.metadata ?? {};
+  const items = decodeCheckoutItems(metadata.items);
 
   return json(
     {
@@ -228,6 +209,9 @@ async function handleOrder(request: Request, env: Env): Promise<Response> {
             country: address.country ?? null,
           }
         : null,
+      // Multi-item orders carry the per-line spec in metadata.items;
+      // single-item orders keep the legacy specs shape unchanged.
+      ...(items ? { items, itemCount: items.length } : {}),
       specs: {
         lengthInput: metadata.lengthInput ?? null,
         widthInput: metadata.widthInput ?? null,

@@ -1,4 +1,5 @@
 import { Truck } from 'lucide-react'
+import { HeaderActions } from '@/components/header-actions'
 import { SiteNav } from '@/components/site-nav'
 
 export function SiteHeader() {
@@ -13,6 +14,7 @@ export function SiteHeader() {
           <Truck className="size-4 shrink-0" aria-hidden="true" />
           <span className="truncate">Free Worldwide Shipping</span>
         </p>
+        <HeaderActions />
       </div>
       <SiteNav />
     </header>

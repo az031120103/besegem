@@ -1,6 +1,7 @@
 import { Analytics } from '@vercel/analytics/next'
 import { AnalyticsClickTracker } from '@/components/analytics-click-tracker'
 import { CurrencyProvider } from '@/components/currency-provider'
+import { CartProvider } from '@/components/cart-provider'
 import type { Metadata, Viewport } from 'next'
 import { Geist, Geist_Mono } from 'next/font/google'
 import './globals.css'
@@ -44,7 +45,9 @@ export default function RootLayout({
   return (
     <html lang="en" className={`${bricolage.variable} ${geistMono.variable} bg-background`}>
       <body className="font-sans antialiased">
-        <CurrencyProvider>{children}</CurrencyProvider>
+        <CurrencyProvider>
+          <CartProvider>{children}</CartProvider>
+        </CurrencyProvider>
         {process.env.NODE_ENV === 'production' && (
           <>
             <Analytics />
