@@ -7,6 +7,7 @@ export const RATES_BASE_CURRENCY = 'USD'
 export const RATES_TTL_SECONDS = 3600
 export const RATES_UPSTREAM_URL = 'https://open.er-api.com/v6/latest/USD'
 export const RATES_FETCH_TIMEOUT_MS = 4000
+export const RATES_CLIENT_TIMEOUT_MS = 4000
 
 export type RatesSource = 'live' | 'cache' | 'fallback'
 
@@ -62,4 +63,34 @@ export function pickRates(data: unknown): Record<string, number> | null {
   }
   if (picked.USD !== 1) return null
   return picked
+}
+
+// Client-side fetch of /api/rates. Never throws: any failure (local dev
+// without the Worker, offline, timeout, bad payload) resolves to null,
+// and callers fall back to FALLBACK_RATES.
+export async function fetchRates(): Promise<RatesResponse | null> {
+  try {
+    if (typeof fetch === 'undefined') return null
+    const controller = new AbortController()
+    const timer = setTimeout(() => controller.abort(), RATES_CLIENT_TIMEOUT_MS)
+    try {
+      const response = await fetch('/api/rates', { signal: controller.signal })
+      if (!response.ok) return null
+      const data = (await response.json()) as RatesResponse & { rates?: unknown }
+      const rates = pickRates(data)
+      if (!rates) return null
+      return {
+        base: 'USD',
+        rates,
+        updatedAt: typeof data.updatedAt === 'string' ? data.updatedAt : new Date().toISOString(),
+        source:
+          data.source === 'cache' || data.source === 'fallback' ? data.source : 'live',
+        ttlSeconds: RATES_TTL_SECONDS,
+      }
+    } finally {
+      clearTimeout(timer)
+    }
+  } catch {
+    return null
+  }
 }

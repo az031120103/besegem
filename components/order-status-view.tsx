@@ -14,6 +14,7 @@ import {
 } from 'lucide-react'
 
 import { INQUIRY_EMAIL } from '@/lib/checkout-config'
+import { formatMoney } from '@/lib/currency'
 import { SiteFooter } from '@/components/site-footer'
 import { SiteHeader } from '@/components/site-header'
 
@@ -29,6 +30,8 @@ interface OrderSpecs {
   feedingWindowCents: string | null
   totalCents: string | null
   quantity: string | null
+  currency: string | null
+  unitAmountCents: string | null
 }
 
 interface OrderShipping {
@@ -64,12 +67,12 @@ type LookupState =
 
 const SESSION_ID_PATTERN = /^cs_[a-zA-Z0-9_]+$/
 
-function formatUsd(cents: number | null): string {
+// Amounts are formatted in the session's charge currency (the USD
+// quote is converted server-side at checkout; older USD-only sessions
+// have no currency stored and fall back to USD).
+function formatAmount(cents: number | null, currency: string | null): string {
   if (cents === null) return '—'
-  return new Intl.NumberFormat('en-US', {
-    style: 'currency',
-    currency: 'USD',
-  }).format(cents / 100)
+  return formatMoney(cents, currency ?? 'USD')
 }
 
 function formatOrderDate(seconds: number | null): string {
@@ -366,8 +369,13 @@ export function OrderStatusView() {
                   <div className="flex justify-between gap-4 py-3">
                     <dt className="text-muted-foreground">Custom mesh lid</dt>
                     <dd className="text-right font-semibold">
-                      {formatUsd(
-                        order.specs.totalCents !== null ? Number(order.specs.totalCents) : order.amountTotalCents,
+                      {formatAmount(
+                        order.specs.unitAmountCents !== null
+                          ? Number(order.specs.unitAmountCents)
+                          : order.specs.totalCents !== null
+                            ? Number(order.specs.totalCents)
+                            : order.amountTotalCents,
+                        order.specs.currency ?? order.currency,
                       )}
                     </dd>
                   </div>
@@ -376,11 +384,11 @@ export function OrderStatusView() {
                       <Truck className="size-4" aria-hidden="true" />
                       Shipping
                     </dt>
-                    <dd className="text-right font-semibold">$0.00</dd>
+                    <dd className="text-right font-semibold">{formatAmount(0, order.specs.currency ?? order.currency)}</dd>
                   </div>
                   <div className="flex justify-between gap-4 py-3">
                     <dt className="font-bold">Total paid</dt>
-                    <dd className="text-right text-lg font-extrabold">{formatUsd(order.amountTotalCents)}</dd>
+                    <dd className="text-right text-lg font-extrabold">{formatAmount(order.amountTotalCents, order.currency)}</dd>
                   </div>
                 </dl>
               </section>

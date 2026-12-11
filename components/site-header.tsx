@@ -1,4 +1,5 @@
 import { ArrowRight } from 'lucide-react'
+import { CurrencySwitcher } from '@/components/currency-switcher'
 
 const links = [
   { href: '/#versions', label: 'Explore lids' },
@@ -26,6 +27,9 @@ export function SiteHeader() {
       </div>
       <nav aria-label="Main navigation" className="mx-auto max-w-6xl overflow-x-auto px-5">
         <ul className="flex w-max items-center gap-7 text-sm font-medium text-muted-foreground md:gap-9">
+          <li className="flex items-center">
+            <CurrencySwitcher />
+          </li>
           {links.map((link) => (
             <li key={link.href}>
               <a href={link.href} className="block border-b-2 border-transparent py-3 transition-colors hover:border-primary hover:text-foreground focus-visible:border-primary focus-visible:text-foreground">

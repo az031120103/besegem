@@ -4,9 +4,10 @@ import { useEffect, useMemo, useRef, useState } from 'react'
 import Link from 'next/link'
 import { Minus, Plus, ShieldCheck, Truck } from 'lucide-react'
 
-import { calculateMeshLidQuote, type DimensionUnit } from '@/lib/pricing'
+import { calculateMeshLidQuote, FEEDING_WINDOW_CENTS, type DimensionUnit } from '@/lib/pricing'
 import { saveUnitPreference } from '@/lib/geo'
 import { useVisitorDefaults } from '@/lib/use-visitor-defaults'
+import { useCurrency } from '@/components/currency-provider'
 import { INQUIRY_EMAIL } from '@/lib/checkout-config'
 
 const UNITS: DimensionUnit[] = ['in', 'cm', 'mm']
@@ -70,6 +71,9 @@ function formatLidSize(longMm: number, shortMm: number, unit: DimensionUnit): st
 interface CheckoutResponse {
   url?: string
   error?: string
+  currency?: string
+  amountCents?: number
+  quantity?: number
 }
 
 export interface MeshLidOrderBoxProps {
@@ -204,12 +208,16 @@ export function MeshLidOrderBox({
   )
 
   const unitPriceCents = quote.valid ? quote.baseCents + quote.feedingWindowCents : 0
-  const totalCents = unitPriceCents * quantity
 
-  const formattedUnitPrice = quote.valid
-    ? `$${(unitPriceCents / 100).toFixed(2)}`
+  // Prices are converted from the USD quote with the current currency's
+  // rates and rounded per unit — the same rounding the server applies —
+  // so the displayed total always equals the charged total.
+  const { currency, convertCents, formatCents, formatConverted } = useCurrency()
+  const formattedUnitPrice = quote.valid ? formatCents(unitPriceCents) : null
+  const formattedTotal = quote.valid
+    ? formatConverted(convertCents(unitPriceCents) * quantity)
     : null
-  const formattedTotal = quote.valid ? `$${(totalCents / 100).toFixed(2)}` : null
+  const formattedWindowSurcharge = formatCents(FEEDING_WINDOW_CENTS)
 
   const canSubmit = quote.valid && !submitting
 
@@ -234,7 +242,7 @@ export function MeshLidOrderBox({
       const response = await fetch('/api/checkout', {
         method: 'POST',
         headers: { 'content-type': 'application/json' },
-        body: JSON.stringify({ length: lengthValue, width: widthValue, unit, hasFeedingWindow, quantity }),
+        body: JSON.stringify({ length: lengthValue, width: widthValue, unit, hasFeedingWindow, quantity, currency }),
       })
       const data = (await response.json()) as CheckoutResponse
       if (response.ok && data.url) {
@@ -330,7 +338,7 @@ export function MeshLidOrderBox({
           className="size-4 accent-[var(--primary)]"
         />
         <span className="font-medium">Feeding window</span>
-        <span className="ml-auto text-sm font-semibold text-primary-text">+$4.00</span>
+        <span className="ml-auto text-sm font-semibold text-primary-text">+{formattedWindowSurcharge}</span>
       </label>
 
       <div className="mt-4 flex items-center justify-between gap-4">

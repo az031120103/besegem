@@ -4,6 +4,8 @@ import { Check } from 'lucide-react'
 import { SiteFooter } from '@/components/site-footer'
 import { SiteHeader } from '@/components/site-header'
 import { MeshLidOrderBox } from '@/components/mesh-lid-order-box'
+import { ConvertedPrice } from '@/components/converted-price'
+import { MIN_PRICE_CENTS } from '@/lib/pricing'
 
 const siteUrl = 'https://www.besegem.com'
 const productUrl = `${siteUrl}/products/magnetic-aquarium-mesh-lid`
@@ -129,7 +131,7 @@ export function MagneticAquariumMeshLidPage() {
                 A cut-to-fit black nylon mesh aquarium cover with a built-in feeding opening and magnetic fit kit. Enter your tank size for an instant price, shipped free worldwide.
               </p>
               <dl className="grid w-full max-w-xl grid-cols-2 gap-3 rounded-2xl border border-border bg-card p-4 sm:grid-cols-3">
-                <div><dt className="text-sm text-muted-foreground">Starting price</dt><dd className="mt-1 text-xl font-bold">$29.90</dd></div>
+                <div><dt className="text-sm text-muted-foreground">Starting price</dt><dd className="mt-1 text-xl font-bold"><ConvertedPrice usdCents={MIN_PRICE_CENTS} /></dd></div>
                 <div><dt className="text-sm text-muted-foreground">Customer rating</dt><dd className="mt-1 text-xl font-bold">4.5 / 5 <span className="text-sm font-medium text-muted-foreground">(2 reviews)</span></dd></div>
                 <div><dt className="text-sm text-muted-foreground">Shipping</dt><dd className="mt-1 text-xl font-bold">Free, worldwide</dd></div>
               </dl>

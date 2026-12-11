@@ -1,5 +1,6 @@
 import { calculateMeshLidQuote, type DimensionUnit } from "../lib/pricing";
-import { countryToCurrency, countryToUnit, normalizeCountryCode } from "../lib/geo";
+import { countryToCurrency, countryToUnit, normalizeCountryCode, type CurrencyCode } from "../lib/geo";
+import { convertUsdCents, isSupportedCurrency } from "../lib/currency";
 import {
   buildFallbackRatesResponse,
   pickRates,
@@ -42,6 +43,7 @@ async function handleCheckout(request: Request, env: Env): Promise<Response> {
     unit?: unknown;
     hasFeedingWindow?: unknown;
     quantity?: unknown;
+    currency?: unknown;
   };
   try {
     body = await request.json();
@@ -80,9 +82,30 @@ async function handleCheckout(request: Request, env: Env): Promise<Response> {
     return cleanError(400, quote.errorMessage ?? "Invalid dimensions.", quote.errorCode);
   }
 
+  // Charge currency. Absent means USD (original checkout compatibility);
+  // a present but unsupported value is rejected, never silently coerced.
+  let currency: CurrencyCode = "USD";
+  if (body.currency !== undefined) {
+    if (!isSupportedCurrency(body.currency)) {
+      return cleanError(400, "Currency must be one of USD, CAD, GBP, AUD, NZD, EUR.");
+    }
+    currency = body.currency;
+  }
+
   if (!env.STRIPE_SECRET_KEY) {
     return cleanError(500, "Payment service is not configured.");
   }
+
+  // Authoritative conversion: the server recomputes the charge from the
+  // USD quote and its own rates (live/cache/fallback). The frontend only
+  // sends the currency choice — never a converted amount — so a forged
+  // request cannot change what is charged.
+  const ratesData = await getRates();
+  const rate = currency === "USD" ? 1 : ratesData.rates[currency];
+  if (typeof rate !== "number" || !Number.isFinite(rate) || rate <= 0) {
+    return cleanError(500, "Exchange rates are unavailable. Please try again.");
+  }
+  const unitAmountCents = convertUsdCents(quote.totalCents, rate);
 
   const origin = new URL(request.url).origin;
   const form = new URLSearchParams();
@@ -95,13 +118,13 @@ async function handleCheckout(request: Request, env: Env): Promise<Response> {
   }
   form.set("shipping_options[0][shipping_rate_data][type]", "fixed_amount");
   form.set("shipping_options[0][shipping_rate_data][fixed_amount][amount]", "0");
-  form.set("shipping_options[0][shipping_rate_data][fixed_amount][currency]", "usd");
+  form.set("shipping_options[0][shipping_rate_data][fixed_amount][currency]", currency.toLowerCase());
   form.set(
     "shipping_options[0][shipping_rate_data][display_name]",
     "Free Worldwide Shipping",
   );
-  form.set("line_items[0][price_data][currency]", "usd");
-  form.set("line_items[0][price_data][unit_amount]", String(quote.totalCents));
+  form.set("line_items[0][price_data][currency]", currency.toLowerCase());
+  form.set("line_items[0][price_data][unit_amount]", String(unitAmountCents));
   form.set("line_items[0][quantity]", String(quantity));
   form.set(
     "line_items[0][price_data][product_data][name]",
@@ -124,6 +147,10 @@ async function handleCheckout(request: Request, env: Env): Promise<Response> {
   form.set("metadata[feedingWindowCents]", String(quote.feedingWindowCents));
   form.set("metadata[totalCents]", String(quote.totalCents));
   form.set("metadata[quantity]", String(quantity));
+  form.set("metadata[currency]", currency);
+  form.set("metadata[usdTotalCents]", String(quote.totalCents));
+  form.set("metadata[unitAmountCents]", String(unitAmountCents));
+  form.set("metadata[exchangeRate]", String(rate));
 
   let stripeResponse: Response;
   try {
@@ -144,7 +171,7 @@ async function handleCheckout(request: Request, env: Env): Promise<Response> {
     return cleanError(502, session.error?.message ?? "Payment session could not be created. Please try again.");
   }
 
-  return json({ url: session.url, sessionId: session.id }, 200);
+  return json({ url: session.url, sessionId: session.id, currency, amountCents: unitAmountCents, quantity }, 200);
 }
 
 interface OrderSession {
@@ -218,6 +245,8 @@ async function handleOrder(request: Request, env: Env): Promise<Response> {
         feedingWindowCents: metadata.feedingWindowCents ?? null,
         totalCents: metadata.totalCents ?? null,
         quantity: metadata.quantity ?? null,
+        currency: metadata.currency ?? null,
+        unitAmountCents: metadata.unitAmountCents ?? null,
       },
     },
     200,
@@ -261,8 +290,13 @@ function handleGeo(request: Request): Response {
 // Exchange rates (USD base) with layered caching and a built-in fallback:
 // in-memory cache -> Cache API -> live upstream (4s timeout) -> stale
 // cache -> fallback table. A rate outage always ends in a 200 with
-// source 'cache' or 'fallback', never in a failed request.
+// source 'cache' or 'fallback', never in a failed request. Shared by
+// /api/rates and by checkout, which converts amounts with the same rates,
+// so the displayed price and the charged amount use one rate source.
 let ratesMemory: { at: number; payload: RatesResponse } | null = null;
+const RATES_CACHE_KEY = new Request("https://rates.besegem.local/api/rates?base=USD", {
+  method: "GET",
+});
 
 // Cloudflare Workers expose the edge cache as `caches.default`, which the
 // DOM lib's CacheStorage type does not declare.
@@ -270,21 +304,15 @@ function edgeCache(): Cache {
   return (caches as CacheStorage & { default: Cache }).default;
 }
 
-async function handleRates(request: Request): Promise<Response> {
-  const url = new URL(request.url);
-  const base = (url.searchParams.get("base") ?? "USD").toUpperCase();
-  if (base !== "USD") {
-    return cleanError(400, "Only USD base is supported.");
-  }
+async function getRates(): Promise<RatesResponse> {
   const now = Date.now();
   if (ratesMemory && now - ratesMemory.at < RATES_TTL_SECONDS * 1000) {
-    return json({ ...ratesMemory.payload, source: "cache" }, 200);
+    return { ...ratesMemory.payload, source: "cache" };
   }
 
-  const cacheKey = new Request(request.url, { method: "GET" });
   let stale: RatesResponse | null = null;
   try {
-    const cached = await edgeCache().match(cacheKey);
+    const cached = await edgeCache().match(RATES_CACHE_KEY);
     if (cached) {
       const payload = (await cached.json()) as RatesResponse;
       if (
@@ -293,7 +321,7 @@ async function handleRates(request: Request): Promise<Response> {
         now - Date.parse(payload.updatedAt) < RATES_TTL_SECONDS * 1000
       ) {
         ratesMemory = { at: now, payload };
-        return json({ ...payload, source: "cache" }, 200);
+        return { ...payload, source: "cache" };
       }
       stale = payload;
     }
@@ -321,7 +349,7 @@ async function handleRates(request: Request): Promise<Response> {
     ratesMemory = { at: now, payload };
     try {
       await edgeCache().put(
-        cacheKey,
+        RATES_CACHE_KEY,
         new Response(JSON.stringify(payload), {
           headers: {
             "content-type": "application/json",
@@ -332,12 +360,21 @@ async function handleRates(request: Request): Promise<Response> {
     } catch {
       // A cache write failure must not fail the request.
     }
-    return json(payload, 200);
+    return payload;
   } catch {
-    if (stale) return json({ ...stale, source: "cache" }, 200);
-    if (ratesMemory) return json({ ...ratesMemory.payload, source: "cache" }, 200);
-    return json(buildFallbackRatesResponse(), 200);
+    if (stale) return { ...stale, source: "cache" };
+    if (ratesMemory) return { ...ratesMemory.payload, source: "cache" };
+    return buildFallbackRatesResponse();
   } finally {
     clearTimeout(timer);
   }
+}
+
+async function handleRates(request: Request): Promise<Response> {
+  const url = new URL(request.url);
+  const base = (url.searchParams.get("base") ?? "USD").toUpperCase();
+  if (base !== "USD") {
+    return cleanError(400, "Only USD base is supported.");
+  }
+  return json(await getRates(), 200);
 }
