@@ -243,8 +243,10 @@ export function MeshLidOrderBox({
   function handleUnitChange(next: DimensionUnit) {
     if (next === unit) return
     unitChosenRef.current = true
-    setLengthValue(convertDimensionValue(length, unit, next))
-    setWidthValue(convertDimensionValue(width, unit, next))
+    if (controlledUnit === undefined) {
+      setLengthValue(convertDimensionValue(length, unit, next))
+      setWidthValue(convertDimensionValue(width, unit, next))
+    }
     setUnitValue(next)
     saveUnitPreference(next)
   }

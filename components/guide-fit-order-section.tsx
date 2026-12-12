@@ -4,7 +4,7 @@ import { useCallback, useEffect, useRef, useState } from 'react'
 import { LidFitCalculator } from '@/components/lid-fit-calculator'
 import { MeshLidOrderBox } from '@/components/mesh-lid-order-box'
 import type { DimensionUnit } from '@/lib/pricing'
-import { cmToUnitString, unitToCm } from '@/lib/dimensions'
+import { cmToUnitString, convertDimensionValue, unitToCm } from '@/lib/dimensions'
 import { loadStoredUnit, resolveInitialUnit, saveUnitPreference } from '@/lib/geo'
 import { useVisitorDefaults } from '@/lib/use-visitor-defaults'
 import { useCurrencyUnitSync } from '@/lib/use-currency-unit-sync'
@@ -54,8 +54,12 @@ export function GuideFitOrderSection({
   // buttons); this ref only guards the one-time geo default below.
   const unitChosenRef = useRef(false)
   const handleUnitChange = (next: DimensionUnit) => {
+    if (next === unit) return
     unitChosenRef.current = true
+    setLength(convertDimensionValue(length, unit, next))
+    setWidth(convertDimensionValue(width, unit, next))
     setUnit(next)
+    saveUnitPreference(next)
   }
 
   // Follow a manual currency switch with the shared unit (USD -> in,
@@ -125,7 +129,6 @@ export function GuideFitOrderSection({
           onUnitChange={handleUnitChange}
           onLengthChange={setLength}
           onWidthChange={setWidth}
-          hideDimensionInputs
         />
       </div>
     </section>
