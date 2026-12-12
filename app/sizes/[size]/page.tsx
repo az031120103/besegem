@@ -3,6 +3,7 @@ import Link from 'next/link'
 import { notFound } from 'next/navigation'
 import { SiteHeader } from '@/components/site-header'
 import { SiteFooter } from '@/components/site-footer'
+import { CtaCard } from '@/components/cta-card'
 import { TankLidDiagram } from '@/components/tank-lid-diagram'
 import { GuideFitOrderSection } from '@/components/guide-fit-order-section'
 import {
@@ -172,6 +173,11 @@ export default async function SizePage({ params }: SizePageProps) {
               ))}
             </dl>
           </section>
+
+          <CtaCard
+            title="Can't find your exact size?"
+            description="Every BESEGEM lid is cut to order. Enter your tank's outer dimensions in the configurator for an instant price — or send us a message through the contact form and we'll help you confirm the fit."
+          />
 
           <nav aria-label="Related guides" className="flex flex-col gap-4 border-t border-border pt-8">
             <h2 className="text-lg font-bold">Related guides</h2>

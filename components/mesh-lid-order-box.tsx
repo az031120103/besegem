@@ -16,7 +16,6 @@ import { useVisitorDefaults } from '@/lib/use-visitor-defaults'
 import { useCurrencyUnitSync } from '@/lib/use-currency-unit-sync'
 import { useCurrency } from '@/components/currency-provider'
 import { useCart } from '@/components/cart-provider'
-import { INQUIRY_EMAIL } from '@/lib/checkout-config'
 
 const UNITS: DimensionUnit[] = ['in', 'cm', 'mm']
 
@@ -465,12 +464,9 @@ export function MeshLidOrderBox({
       ) : quote.errorCode === 'OVERSIZE' ? (
         <div className="mt-5 rounded-lg border border-border bg-secondary p-4 text-sm leading-relaxed">
           Sizes above 200 × 60 cm are beyond our standard range and need a custom quote.{' '}
-          <a
-            href={`mailto:${INQUIRY_EMAIL}?subject=${encodeURIComponent('Custom oversize mesh lid quote')}`}
-            className="font-semibold underline underline-offset-4"
-          >
+          <Link href="/contact" className="font-semibold underline underline-offset-4">
             Contact us
-          </a>{' '}
+          </Link>{' '}
           for an oversize custom order, or{' '}
           <Link href="/about" className="font-semibold underline underline-offset-4">
             learn more about us

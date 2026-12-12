@@ -13,7 +13,6 @@ import {
   User,
 } from 'lucide-react'
 
-import { INQUIRY_EMAIL } from '@/lib/checkout-config'
 import { formatMoney } from '@/lib/currency'
 import { SiteFooter } from '@/components/site-footer'
 import { SiteHeader } from '@/components/site-header'
@@ -271,13 +270,13 @@ export function OrderStatusView() {
                 >
                   Look up another order
                 </button>
-                <a
-                  href={`mailto:${INQUIRY_EMAIL}?subject=${encodeURIComponent('Order status help')}`}
+                <Link
+                  href="/contact"
                   className="inline-flex min-h-10 items-center gap-2 rounded-full border border-border px-4 py-2 text-sm font-semibold transition-opacity hover:opacity-80"
                 >
                   <Mail className="size-4" aria-hidden="true" />
                   Contact support
-                </a>
+                </Link>
               </div>
             </div>
           ) : null}
@@ -462,13 +461,13 @@ export function OrderStatusView() {
                 >
                   Order Another Lid
                 </Link>
-                <a
-                  href={`mailto:${INQUIRY_EMAIL}?subject=${encodeURIComponent('Order status help')}`}
+                <Link
+                  href="/contact"
                   className="inline-flex min-h-11 items-center gap-2 rounded-full border border-border bg-background px-5 py-3 font-semibold transition-opacity hover:opacity-80"
                 >
                   <Mail className="size-4" aria-hidden="true" />
                   Need Help?
-                </a>
+                </Link>
               </section>
 
               <button

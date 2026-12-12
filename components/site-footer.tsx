@@ -36,7 +36,7 @@ export function SiteFooter() {
             <p className="font-semibold">Get in touch</p>
             <a href="/about" className="whitespace-nowrap text-muted-foreground hover:text-foreground">About BESEGEM</a>
             <a href="/contact" className="whitespace-nowrap text-muted-foreground hover:text-foreground">Contact &amp; warranty</a>
-            <a href="mailto:support@besegem.com" className="inline-flex items-center gap-2 whitespace-nowrap text-muted-foreground hover:text-foreground"><Mail className="size-4 shrink-0" aria-hidden="true" />support@besegem.com</a>
+            <a href="/contact" className="inline-flex items-center gap-2 whitespace-nowrap text-muted-foreground hover:text-foreground"><Mail className="size-4 shrink-0" aria-hidden="true" />support@besegem.com</a>
           </div>
           </div>
         </div>

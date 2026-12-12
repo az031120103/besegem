@@ -45,11 +45,11 @@ export default async function AboutPage() {
             <div className="flex flex-col gap-2">
               <h2 className="text-xl font-bold">Get in touch</h2>
               <p className="text-sm leading-relaxed text-muted-foreground">Questions about a cover or your order? Contact the BESEGEM team.</p>
-              <a className="break-all font-semibold text-primary-text underline underline-offset-4" href="mailto:support@besegem.com">support@besegem.com</a>
+              <Link className="break-all font-semibold text-primary-text underline underline-offset-4" href="/contact">support@besegem.com</Link>
             </div>
             <div className="flex flex-col gap-2 border-t border-border pt-6">
               <h3 className="font-semibold">Warranty questions</h3>
-              <p className="text-sm leading-relaxed text-muted-foreground">Find the current warranty information in our FAQ. For an issue with your cover, email us at support@besegem.com.</p>
+              <p className="text-sm leading-relaxed text-muted-foreground">Find the current warranty information in our FAQ. For an issue with your cover, contact us through our contact form.</p>
               <Link className="text-sm font-semibold text-primary-text underline underline-offset-4" href="/#faq">Visit the FAQ</Link>
             </div>
           </aside>

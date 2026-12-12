@@ -4,6 +4,7 @@ import { notFound } from 'next/navigation'
 import { AlertTriangle } from 'lucide-react'
 import { SiteHeader } from '@/components/site-header'
 import { SiteFooter } from '@/components/site-footer'
+import { CtaCard } from '@/components/cta-card'
 import { GuideFitOrderSection } from '@/components/guide-fit-order-section'
 import {
   BRAND_GUIDES,
@@ -198,6 +199,11 @@ export default async function BrandPage({ params }: BrandPageProps) {
               ))}
             </dl>
           </section>
+
+          <CtaCard
+            title="Don't see your exact model?"
+            description="Every BESEGEM lid is cut to order and fits any rimless tank. Enter your tank's outer dimensions in the configurator for an instant price — or send us a message through the contact form and we'll help you confirm the fit."
+          />
 
           <aside aria-label="Trademark disclaimer">
             <p className="max-w-3xl text-sm leading-relaxed text-muted-foreground">

@@ -1,4 +1,5 @@
 import type { Metadata } from 'next'
+import Link from 'next/link'
 import { SiteHeader } from '@/components/site-header'
 import { SiteFooter } from '@/components/site-footer'
 
@@ -77,7 +78,7 @@ export default function TermsPage() {
             <h2 className="text-2xl font-bold tracking-tight">Contact</h2>
             <p className="leading-relaxed text-muted-foreground">
               Support is by email only. For questions about these terms or your order, email{' '}
-              <a className="font-semibold text-primary-text underline underline-offset-4" href="mailto:support@besegem.com">support@besegem.com</a>{' '}
+              <Link className="font-semibold text-primary-text underline underline-offset-4" href="/contact">support@besegem.com</Link>{' '}
               and we reply within 1–2 business days. We do not offer live chat or phone support.
             </p>
           </section>

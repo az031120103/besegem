@@ -1,4 +1,5 @@
 import type { Metadata } from 'next'
+import Link from 'next/link'
 import { SiteHeader } from '@/components/site-header'
 import { SiteFooter } from '@/components/site-footer'
 
@@ -57,7 +58,7 @@ export default function ShippingPolicyPage() {
               A tracking number is sent to your email upon shipment. You can check your order status anytime at{' '}
               <a className="font-semibold text-primary-text underline underline-offset-4" href="/order">/order</a>.
               If your tracking information has not updated for several days, email{' '}
-              <a className="font-semibold text-primary-text underline underline-offset-4" href="mailto:support@besegem.com">support@besegem.com</a>{' '}
+              <Link className="font-semibold text-primary-text underline underline-offset-4" href="/contact">support@besegem.com</Link>{' '}
               with your order number.
             </p>
           </section>
@@ -71,7 +72,7 @@ export default function ShippingPolicyPage() {
             <h2 className="text-2xl font-bold tracking-tight">Contact</h2>
             <p className="leading-relaxed text-muted-foreground">
               Support is by email only. Email{' '}
-              <a className="font-semibold text-primary-text underline underline-offset-4" href="mailto:support@besegem.com">support@besegem.com</a>{' '}
+              <Link className="font-semibold text-primary-text underline underline-offset-4" href="/contact">support@besegem.com</Link>{' '}
               and we reply within 1–2 business days.
             </p>
           </section>

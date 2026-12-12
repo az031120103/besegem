@@ -1,4 +1,5 @@
 import type { Metadata } from 'next'
+import Link from 'next/link'
 import { SiteHeader } from '@/components/site-header'
 import { SiteFooter } from '@/components/site-footer'
 
@@ -61,7 +62,7 @@ export default function PrivacyPage() {
             <h2 className="text-2xl font-bold tracking-tight">Your rights: access and deletion</h2>
             <p className="leading-relaxed text-muted-foreground">
               You can request access to the personal information we hold about you, or ask us to delete it, by emailing{' '}
-              <a className="font-semibold text-primary-text underline underline-offset-4" href="mailto:support@besegem.com">support@besegem.com</a>{' '}
+              <Link className="font-semibold text-primary-text underline underline-offset-4" href="/contact">support@besegem.com</Link>{' '}
               from the email address associated with your order. Please include your order number so we can locate your records. We will respond within 1–2 business days. Some information may need to be kept for legal, accounting, or fraud-prevention reasons even after a deletion request.
             </p>
           </section>
@@ -69,7 +70,7 @@ export default function PrivacyPage() {
             <h2 className="text-2xl font-bold tracking-tight">Contact</h2>
             <p className="leading-relaxed text-muted-foreground">
               Support is by email only. For privacy questions or requests, email{' '}
-              <a className="font-semibold text-primary-text underline underline-offset-4" href="mailto:support@besegem.com">support@besegem.com</a>{' '}
+              <Link className="font-semibold text-primary-text underline underline-offset-4" href="/contact">support@besegem.com</Link>{' '}
               and we reply within 1–2 business days. We do not offer live chat or phone support.
             </p>
           </section>

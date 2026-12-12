@@ -1,4 +1,5 @@
 import type { Metadata } from 'next'
+import Link from 'next/link'
 import { SiteHeader } from '@/components/site-header'
 import { SiteFooter } from '@/components/site-footer'
 
@@ -43,7 +44,7 @@ export default function RefundPolicyPage() {
             <h2 className="text-2xl font-bold tracking-tight">Order cancellation</h2>
             <p className="leading-relaxed text-muted-foreground">
               Free cancellation and a full refund are available if you request cancellation by email before cutting and production start. Production begins within 1 business day of ordering, so please email us as soon as possible after ordering if you need to cancel. To cancel, email{' '}
-              <a className="font-semibold text-primary-text underline underline-offset-4" href="mailto:support@besegem.com">support@besegem.com</a>{' '}
+              <Link className="font-semibold text-primary-text underline underline-offset-4" href="/contact">support@besegem.com</Link>{' '}
               with your order number. Once production has started, the order can no longer be cancelled.
             </p>
           </section>
@@ -51,7 +52,7 @@ export default function RefundPolicyPage() {
             <h2 className="text-2xl font-bold tracking-tight">Damaged, defective, or incorrectly cut items</h2>
             <p className="leading-relaxed text-muted-foreground">
               We offer a 30-day guarantee from the delivery date. If your lid arrives damaged, defective, or cut outside the dimensions you ordered, contact us within 30 days of delivery with photo proof of the problem. We will provide a free replacement or a full refund. To start a claim, email{' '}
-              <a className="font-semibold text-primary-text underline underline-offset-4" href="mailto:support@besegem.com">support@besegem.com</a>{' '}
+              <Link className="font-semibold text-primary-text underline underline-offset-4" href="/contact">support@besegem.com</Link>{' '}
               with your order number and photos showing the damage, defect, or measurement difference.
             </p>
           </section>
@@ -59,7 +60,7 @@ export default function RefundPolicyPage() {
             <h2 className="text-2xl font-bold tracking-tight">Custom size errors</h2>
             <p className="leading-relaxed text-muted-foreground">
               Because each lid is custom-cut to the dimensions you submit, orders cut to the dimensions you provided are non-returnable, including when the error comes from a buyer measurement mistake. Please measure the outside perimeter of your tank carefully before ordering, and account for filters, cables, and other equipment. If you are unsure about a measurement, email{' '}
-              <a className="font-semibold text-primary-text underline underline-offset-4" href="mailto:support@besegem.com">support@besegem.com</a>{' '}
+              <Link className="font-semibold text-primary-text underline underline-offset-4" href="/contact">support@besegem.com</Link>{' '}
               before ordering and we will be happy to help.
             </p>
           </section>
@@ -67,7 +68,7 @@ export default function RefundPolicyPage() {
             <h2 className="text-2xl font-bold tracking-tight">Refund processing</h2>
             <p className="leading-relaxed text-muted-foreground">
               Approved refunds are returned to the original payment method via Stripe within 5–10 business days. The exact time for the refund to appear on your statement depends on your bank or card issuer. If you have not received an approved refund after 10 business days, email{' '}
-              <a className="font-semibold text-primary-text underline underline-offset-4" href="mailto:support@besegem.com">support@besegem.com</a>{' '}
+              <Link className="font-semibold text-primary-text underline underline-offset-4" href="/contact">support@besegem.com</Link>{' '}
               with your order number and we will check the status.
             </p>
           </section>
@@ -75,7 +76,7 @@ export default function RefundPolicyPage() {
             <h2 className="text-2xl font-bold tracking-tight">Contact</h2>
             <p className="leading-relaxed text-muted-foreground">
               Support is by email only. Email{' '}
-              <a className="font-semibold text-primary-text underline underline-offset-4" href="mailto:support@besegem.com">support@besegem.com</a>{' '}
+              <Link className="font-semibold text-primary-text underline underline-offset-4" href="/contact">support@besegem.com</Link>{' '}
               and we reply within 1–2 business days.
             </p>
           </section>
