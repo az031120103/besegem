@@ -29,12 +29,17 @@ export function TankLidDiagram({ lengthCm, widthCm, className, label }: TankLidD
     <svg viewBox={geo.viewBox} className={className} role="img" aria-label={ariaLabel}>
       <title>{ariaLabel}</title>
       <defs>
-        {/* Nylon mesh: crisp 30° isometric weave on a transparent tile.
-            Line spacing/weight are chosen so open holes dominate
-            (~70% open area) and the grid still reads at thumbnail size. */}
-        <pattern id={patternId} width="7" height="7" patternUnits="userSpaceOnUse">
-          <path d="M0 7L7 0" fill="none" stroke="#18181b" strokeWidth="1.1" />
-          <path d="M0 0H7M0 7V0" fill="none" stroke="#27272a" strokeWidth="1.1" />
+        {/* Fine black nylon hex mesh on a transparent tile. The small,
+            lightly stroked hexagons leave the water and glass fully visible
+            through the open holes, even in the size-card thumbnail. */}
+        <pattern id={patternId} width="8.66" height="7.5" patternUnits="userSpaceOnUse">
+          <path
+            d="M0-2.5L2.165-1.25V1.25L0 2.5L-2.165 1.25V-1.25ZM4.33-2.5L6.495-1.25V1.25L4.33 2.5L2.165 1.25V-1.25ZM2.165 1.25L4.33 2.5V5L2.165 6.25L0 5V2.5ZM6.495 1.25L8.66 2.5V5L6.495 6.25L4.33 5V2.5Z"
+            fill="none"
+            stroke="#18181b"
+            strokeWidth="0.72"
+            strokeLinejoin="round"
+          />
         </pattern>
         {/* Hollow magnetic frame: outer rim rectangle minus the inner
             mesh rectangle (evenodd), so the interior is never filled. */}
