@@ -1,7 +1,7 @@
-// Isometric 3D side/top view of a rimless tank with a black magnetic
-// mesh lid, redrawn to match the real BESEGEM lid: flush rim, thin dark
-// frame, corner clips, transparent charcoal mesh over clear water, and a
-// central feeding window.
+// Isometric 3D side/top view of a rimless tank with a magnetic mesh
+// lid, redrawn to match the real BESEGEM lid: flush rim, thin charcoal
+// frame, corner clips, fine transparent honeycomb nylon mesh over clear
+// water, and a central feeding window.
 //
 // Pure inline SVG, fully deterministic: no Math.random, no Date, no
 // window. The mesh pattern id comes from React useId(), so many instances
@@ -29,15 +29,25 @@ export function TankLidDiagram({ lengthCm, widthCm, className, label }: TankLidD
     <svg viewBox={geo.viewBox} className={className} role="img" aria-label={ariaLabel}>
       <title>{ariaLabel}</title>
       <defs>
-        {/* Fine black nylon hex mesh on a transparent tile. The small,
-            lightly stroked hexagons leave the water and glass fully visible
-            through the open holes, even in the size-card thumbnail. */}
-        <pattern id={patternId} width="8.66" height="7.5" patternUnits="userSpaceOnUse">
+        {/* Fine honeycomb nylon mesh on a fully transparent tile: no
+            fill anywhere, so the water surface and rear glass edge show
+            through the open holes at 100%. Each hexagon is ~3.6px wide
+            with a hairline 0.5 stroke in soft charcoal, and the tile is
+            squashed by tan(30°) so the weave lies flat on the isometric
+            top face instead of standing upright. */}
+        <pattern
+          id={patternId}
+          width="7.205"
+          height="6.24"
+          patternUnits="userSpaceOnUse"
+          patternTransform="scale(1 0.577)"
+        >
           <path
-            d="M0-2.5L2.165-1.25V1.25L0 2.5L-2.165 1.25V-1.25ZM4.33-2.5L6.495-1.25V1.25L4.33 2.5L2.165 1.25V-1.25ZM2.165 1.25L4.33 2.5V5L2.165 6.25L0 5V2.5ZM6.495 1.25L8.66 2.5V5L6.495 6.25L4.33 5V2.5Z"
+            d="M0-2.08L1.801-1.04V1.04L0 2.08L-1.801 1.04V-1.04ZM3.603-2.08L5.404-1.04V1.04L3.603 2.08L1.801 1.04V-1.04ZM1.801 1.04L3.603 2.08V4.16L1.801 5.2L0 4.16V2.08ZM5.404 1.04L7.205 2.08V4.16L5.404 5.2L3.603 4.16V2.08Z"
             fill="none"
-            stroke="#18181b"
-            strokeWidth="0.72"
+            stroke="#52525b"
+            strokeOpacity="0.7"
+            strokeWidth="0.5"
             strokeLinejoin="round"
           />
         </pattern>
@@ -81,18 +91,18 @@ export function TankLidDiagram({ lengthCm, widthCm, className, label }: TankLidD
           band between the outer and inner lid rectangles is painted. */}
       <polygon
         points={geo.lidOuter}
-        fill="#18181b"
-        stroke="#18181b"
+        fill="#3f3f46"
+        stroke="#3f3f46"
         strokeWidth="1.5"
         strokeLinejoin="round"
         mask={`url(#${frameId})`}
       />
-      {/* Transparent black nylon mesh inside the frame; water shows
+      {/* Transparent honeycomb nylon mesh inside the frame; water shows
           through the open weave. */}
       <polygon
         points={geo.lidInner}
         fill={`url(#${patternId})`}
-        stroke="#18181b"
+        stroke="#3f3f46"
         strokeWidth="0.75"
         strokeLinejoin="round"
       />
@@ -101,7 +111,7 @@ export function TankLidDiagram({ lengthCm, widthCm, className, label }: TankLidD
         <polygon
           key={index}
           points={points}
-          fill="#3f3f46"
+          fill="#52525b"
           stroke="#71717a"
           strokeWidth="0.5"
           strokeLinejoin="round"
@@ -113,18 +123,18 @@ export function TankLidDiagram({ lengthCm, widthCm, className, label }: TankLidD
       <polygon
         points={geo.feedingWindowOuter}
         fill={`url(#${patternId})`}
-        stroke="#18181b"
+        stroke="#3f3f46"
         strokeWidth="1.5"
         strokeLinejoin="round"
       />
       <polygon
         points={geo.feedingWindowInner}
         fill="none"
-        stroke="#18181b"
+        stroke="#52525b"
         strokeWidth="1"
         strokeLinejoin="round"
       />
-      <polygon points={geo.feedingWindowTab} fill="#18181b" strokeLinejoin="round" />
+      <polygon points={geo.feedingWindowTab} fill="#52525b" strokeLinejoin="round" />
     </svg>
   )
 }
