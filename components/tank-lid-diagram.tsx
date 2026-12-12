@@ -21,6 +21,7 @@ interface TankLidDiagramProps {
 
 export function TankLidDiagram({ lengthCm, widthCm, className, label }: TankLidDiagramProps) {
   const patternId = useId()
+  const frameId = useId()
   const geo = projectTankDiagram(lengthCm, widthCm)
   const ariaLabel =
     label ?? `Isometric diagram of a ${lengthCm} by ${widthCm} centimetre tank with a mesh lid`
@@ -28,12 +29,19 @@ export function TankLidDiagram({ lengthCm, widthCm, className, label }: TankLidD
     <svg viewBox={geo.viewBox} className={className} role="img" aria-label={ariaLabel}>
       <title>{ariaLabel}</title>
       <defs>
-        {/* Fine charcoal crosshatch mesh on a transparent tile, so the
-            water below shows through the lid. */}
-        <pattern id={patternId} width="5" height="5" patternUnits="userSpaceOnUse">
-          <path d="M5 0H0V5" fill="none" stroke="#27272a" strokeWidth="0.6" />
-          <path d="M0 5L5 0" fill="none" stroke="#27272a" strokeWidth="0.4" />
+        {/* Nylon mesh: crisp 30° isometric weave on a transparent tile.
+            Line spacing/weight are chosen so open holes dominate
+            (~70% open area) and the grid still reads at thumbnail size. */}
+        <pattern id={patternId} width="7" height="7" patternUnits="userSpaceOnUse">
+          <path d="M0 7L7 0" fill="none" stroke="#18181b" strokeWidth="1.1" />
+          <path d="M0 0H7M0 7V0" fill="none" stroke="#27272a" strokeWidth="1.1" />
         </pattern>
+        {/* Hollow magnetic frame: outer rim rectangle minus the inner
+            mesh rectangle (evenodd), so the interior is never filled. */}
+        <mask id={frameId}>
+          <polygon points={geo.lidOuter} fill="#fff" />
+          <polygon points={geo.lidInner} fill="#000" />
+        </mask>
       </defs>
       <ellipse cx={geo.shadow.cx} cy={geo.shadow.cy} rx={geo.shadow.rx} ry={geo.shadow.ry} fill="#0f172a" opacity="0.06" />
       {/* Water surface, 2 cm below the rim — drawn first so the glass
@@ -64,15 +72,18 @@ export function TankLidDiagram({ lengthCm, widthCm, className, label }: TankLidD
         strokeWidth="0.75"
         strokeLinejoin="round"
       />
-      {/* Thin dark magnetic frame band, flush with the glass rim. */}
+      {/* Hollow magnetic frame band, flush with the glass rim: only the
+          band between the outer and inner lid rectangles is painted. */}
       <polygon
         points={geo.lidOuter}
         fill="#18181b"
         stroke="#18181b"
         strokeWidth="1.5"
         strokeLinejoin="round"
+        mask={`url(#${frameId})`}
       />
-      {/* Transparent mesh inside the frame; water shows through. */}
+      {/* Transparent black nylon mesh inside the frame; water shows
+          through the open weave. */}
       <polygon
         points={geo.lidInner}
         fill={`url(#${patternId})`}
@@ -91,12 +102,12 @@ export function TankLidDiagram({ lengthCm, widthCm, className, label }: TankLidD
           strokeLinejoin="round"
         />
       ))}
-      {/* Central feeding window: pale opening, double-line frame, and a
-          small flip-lid tab on the front-long edge. */}
+      {/* Central feeding window: same transparent nylon mesh inside it,
+          double-line frame, and a small flip-lid tab on the front-long
+          edge. No opaque fill — the mesh pattern shows through. */}
       <polygon
         points={geo.feedingWindowOuter}
-        fill="#d1fae5"
-        fillOpacity="0.9"
+        fill={`url(#${patternId})`}
         stroke="#18181b"
         strokeWidth="1.5"
         strokeLinejoin="round"
