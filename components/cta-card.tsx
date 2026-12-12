@@ -8,9 +8,8 @@ interface CtaCardProps {
 
 // Shared bottom-of-page card for /sizes and /brands: two exits —
 // build a custom lid in the product configurator (enter the tank's
-// outer dimensions for an instant price), or email support for help
-// confirming the fit. There is no standalone contact-form page on the
-// site, so the contact exit is mailto:support@besegem.com.
+// outer dimensions for an instant price), or send a message through
+// the /contact form for help confirming the fit.
 export function CtaCard({ title, description }: CtaCardProps) {
   return (
     <section
@@ -29,13 +28,13 @@ export function CtaCard({ title, description }: CtaCardProps) {
           Build your custom lid
           <ArrowRight aria-hidden="true" className="size-5" />
         </Link>
-        <a
-          href="mailto:support@besegem.com"
+        <Link
+          href="/contact"
           className="inline-flex min-h-12 items-center justify-center gap-2 rounded-full border border-border px-5 py-3 font-semibold transition-colors hover:border-primary focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-primary"
         >
           <Mail aria-hidden="true" className="size-5" />
-          Email support@besegem.com
-        </a>
+          Contact Us
+        </Link>
       </div>
     </section>
   )

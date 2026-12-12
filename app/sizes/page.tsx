@@ -113,7 +113,7 @@ export default function SizesPage() {
 
           <CtaCard
             title="Can't find your exact size?"
-            description="Every BESEGEM lid is cut to order. Enter your tank's outer dimensions in the configurator for an instant price — or email us and we'll help you confirm the fit."
+            description="Every BESEGEM lid is cut to order. Enter your tank's outer dimensions in the configurator for an instant price — or send us a message through the contact form and we'll help you confirm the fit."
           />
 
           <nav aria-label="Related pages" className="flex flex-wrap gap-6 border-t border-border pt-8 text-sm font-semibold">

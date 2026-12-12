@@ -126,7 +126,7 @@ export default function BrandsPage() {
 
           <CtaCard
             title="Don't see your brand?"
-            description="Every BESEGEM lid is cut to order and fits any rimless tank. Enter your tank's outer dimensions in the configurator for an instant price — or email us and we'll help you confirm the fit."
+            description="Every BESEGEM lid is cut to order and fits any rimless tank. Enter your tank's outer dimensions in the configurator for an instant price — or send us a message through the contact form and we'll help you confirm the fit."
           />
 
           <aside aria-label="Trademark disclaimer" className="border-t border-border pt-6">

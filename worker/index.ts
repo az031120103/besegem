@@ -13,6 +13,11 @@ import {
 
 interface Env {
   STRIPE_SECRET_KEY?: string;
+  // Contact-form email delivery via Resend. RESEND_API_KEY is required
+  // for POST /api/contact; CONTACT_FROM_EMAIL optionally overrides the
+  // sender (must be on a Resend-verified domain).
+  RESEND_API_KEY?: string;
+  CONTACT_FROM_EMAIL?: string;
   ASSETS: { fetch(request: Request): Promise<Response> };
 }
 
@@ -271,6 +276,12 @@ export default {
     if (pathname === "/api/rates" && request.method === "GET") {
       return handleRates(request);
     }
+    if (pathname === "/api/contact") {
+      if (request.method !== "POST") {
+        return cleanError(405, "Method not allowed.");
+      }
+      return handleContact(request, env);
+    }
     return env.ASSETS.fetch(request);
   },
 };
@@ -392,4 +403,154 @@ async function handleRates(request: Request): Promise<Response> {
     return cleanError(400, "Only USD base is supported.");
   }
   return json(await getRates(), 200);
+}
+
+// Contact form submissions (POST /api/contact). Validated here, then
+// forwarded to support@besegem.com through Resend with the visitor's
+// address as reply-to. The honeypot field ("website"/"company") is
+// invisible to people; a filled honeypot means a bot, so the request
+// is silently accepted and no email is sent.
+const CONTACT_TOPICS = new Set([
+  "Custom tank sizing",
+  "Brand & model compatibility",
+  "Oversize lid (> 150 × 60 cm)",
+  "Order & warranty",
+  "Other",
+]);
+const CONTACT_NAME_MAX = 100;
+const CONTACT_EMAIL_MAX = 254;
+const CONTACT_TANK_MAX = 200;
+const CONTACT_MESSAGE_MAX = 2000;
+const CONTACT_EMAIL_PATTERN = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+const CONTACT_TO_EMAIL = "support@besegem.com";
+const CONTACT_DEFAULT_FROM = "BESEGEM <noreply@besegem.com>";
+
+// Basic per-IP rate limit: at most 5 accepted submissions per
+// 10 minutes. In-memory only, so it is per-isolate — enough to blunt
+// casual form spam without a KV/Durable Object dependency.
+const CONTACT_RATE_LIMIT = 5;
+const CONTACT_RATE_WINDOW_MS = 10 * 60 * 1000;
+const contactRateLog = new Map<string, number[]>();
+
+function contactRateLimited(ip: string, now: number): boolean {
+  const recent = (contactRateLog.get(ip) ?? []).filter(
+    (at) => now - at < CONTACT_RATE_WINDOW_MS,
+  );
+  if (recent.length >= CONTACT_RATE_LIMIT) {
+    contactRateLog.set(ip, recent);
+    return true;
+  }
+  recent.push(now);
+  contactRateLog.set(ip, recent);
+  if (contactRateLog.size > 1000) {
+    for (const [key, stamps] of contactRateLog) {
+      if (stamps.every((at) => now - at >= CONTACT_RATE_WINDOW_MS)) {
+        contactRateLog.delete(key);
+      }
+    }
+  }
+  return false;
+}
+
+function contactField(body: Record<string, unknown>, key: string): string {
+  const value = body[key];
+  return typeof value === "string" ? value.trim() : "";
+}
+
+async function handleContact(request: Request, env: Env): Promise<Response> {
+  let body: unknown;
+  try {
+    body = await request.json();
+  } catch {
+    return cleanError(400, "Request body must be valid JSON.");
+  }
+  if (!body || typeof body !== "object" || Array.isArray(body)) {
+    return cleanError(400, "Request body must be an object.");
+  }
+  const fields = body as Record<string, unknown>;
+
+  // Honeypot hit: pretend success, send nothing.
+  if (contactField(fields, "website") || contactField(fields, "company")) {
+    return json({ ok: true }, 200);
+  }
+
+  const name = contactField(fields, "name");
+  const email = contactField(fields, "email");
+  const topic = contactField(fields, "topic");
+  const tank = contactField(fields, "tank");
+  const message = contactField(fields, "message");
+
+  if (!name || !email || !message) {
+    return cleanError(400, "Name, email and message are required.");
+  }
+  if (name.length > CONTACT_NAME_MAX) {
+    return cleanError(400, `Name must be ${CONTACT_NAME_MAX} characters or fewer.`);
+  }
+  if (email.length > CONTACT_EMAIL_MAX || !CONTACT_EMAIL_PATTERN.test(email)) {
+    return cleanError(400, "Please enter a valid email address.");
+  }
+  if (!CONTACT_TOPICS.has(topic)) {
+    return cleanError(400, "Please choose a topic.");
+  }
+  if (tank.length > CONTACT_TANK_MAX) {
+    return cleanError(
+      400,
+      `Tank brand / model or dimensions must be ${CONTACT_TANK_MAX} characters or fewer.`,
+    );
+  }
+  if (message.length > CONTACT_MESSAGE_MAX) {
+    return cleanError(400, `Message must be ${CONTACT_MESSAGE_MAX} characters or fewer.`);
+  }
+
+  const ip = request.headers.get("cf-connecting-ip") ?? "unknown";
+  if (contactRateLimited(ip, Date.now())) {
+    return cleanError(429, "Too many messages. Please try again later.");
+  }
+
+  if (!env.RESEND_API_KEY) {
+    console.error(
+      "POST /api/contact: RESEND_API_KEY is not configured; message not sent.",
+    );
+    return cleanError(
+      503,
+      "Our contact form is temporarily unavailable. Please email support@besegem.com instead.",
+    );
+  }
+
+  const subjectName = name.replace(/[\r\n]+/g, " ");
+  let resendResponse: Response;
+  try {
+    resendResponse = await fetch("https://api.resend.com/emails", {
+      method: "POST",
+      headers: {
+        Authorization: `Bearer ${env.RESEND_API_KEY}`,
+        "content-type": "application/json",
+      },
+      body: JSON.stringify({
+        from: env.CONTACT_FROM_EMAIL || CONTACT_DEFAULT_FROM,
+        to: [CONTACT_TO_EMAIL],
+        reply_to: email,
+        subject: `[Contact] ${topic} — ${subjectName}`,
+        text: [
+          `Name: ${name}`,
+          `Email: ${email}`,
+          `Topic: ${topic}`,
+          `Tank Brand / Model or Outer Dimensions: ${tank || "(not provided)"}`,
+          "",
+          message,
+        ].join("\n"),
+      }),
+    });
+  } catch {
+    console.error("POST /api/contact: could not reach the Resend API.");
+    return cleanError(502, "Your message could not be sent. Please try again.");
+  }
+  if (!resendResponse.ok) {
+    console.error(
+      `POST /api/contact: Resend API returned status ${resendResponse.status}.`,
+    );
+    return cleanError(502, "Your message could not be sent. Please try again.");
+  }
+
+  return json({ ok: true }, 200);
 }
