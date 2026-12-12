@@ -17,3 +17,6 @@ node_modules
 # Cloudflare Pages static-export output
 out/
 .env
+
+# Local Pinterest pin generation output
+output/
