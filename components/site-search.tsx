@@ -3,6 +3,7 @@
 import { useCallback, useEffect, useMemo, useRef, useState } from 'react'
 import { createPortal } from 'react-dom'
 import Link from 'next/link'
+import { useRouter } from 'next/navigation'
 import { Search, X } from 'lucide-react'
 import { SEARCH_QUICK_LINKS, searchSite, type SearchResult } from '@/lib/search'
 
@@ -22,6 +23,7 @@ export function SiteSearch({
   const [mounted, setMounted] = useState(false)
   const inputRef = useRef<HTMLInputElement>(null)
   const listRef = useRef<HTMLUListElement>(null)
+  const router = useRouter()
   // Scroll the active result into view only for keyboard navigation.
   // Hovering a result also moves the highlight, but scrolling for a
   // hover feeds back into itself: scroll -> a different item ends up
@@ -124,10 +126,11 @@ export function SiteSearch({
         setActiveIndex((index) => Math.max(index - 1, 0))
       } else if (event.key === 'Enter' && allResults.length > 0) {
         event.preventDefault()
-        window.location.href = allResults[activeIndex].href
+        router.push(allResults[activeIndex].href)
+        onClose()
       }
     },
-    [allResults, activeIndex],
+    [allResults, activeIndex, router, onClose],
   )
 
   // Single render path for every result row, driven by one allResults
@@ -149,9 +152,14 @@ export function SiteSearch({
       const handleHover = () => {
         if (activeIndex !== index) setActiveIndex(index)
       }
+      // The href can repeat across results (e.g. several ADA models all
+      // link to /brands/ada), so the key must include the title/subtitle
+      // to stay unique — a duplicate key corrupts reconciliation and can
+      // leave the highlight on the wrong row.
+      const rowKey = `${result.kind}:${result.title}:${result.subtitle}:${result.href}`
       return (
         <li
-          key={`${result.kind}-${result.href}`}
+          key={rowKey}
           data-index={index}
           className={isCustom ? 'mt-2 border-t border-border pt-2' : undefined}
         >
@@ -162,27 +170,35 @@ export function SiteSearch({
           ) : null}
           <Link
             href={result.href}
-            onClick={onClose}
+            onClick={(event) => {
+              if (result.href.startsWith('#')) {
+                event.preventDefault()
+                document.querySelector(result.href)?.scrollIntoView({ behavior: 'smooth' })
+              }
+              onClose()
+            }}
             onMouseEnter={handleHover}
             onMouseMove={handleHover}
-            className={`flex items-center justify-between gap-3 rounded-xl px-4 py-3 transition-colors ${
+            className={`block w-full rounded-xl px-4 py-3 transition-colors ${
               index === activeIndex ? 'bg-accent/20 text-primary-text' : ''
             }`}
           >
-            <span className="min-w-0">
-              <span className="block truncate font-semibold">{result.title}</span>
-              <span className="block truncate text-sm text-muted-foreground">
-                {result.subtitle}
+            <span className="flex w-full items-center justify-between gap-3">
+              <span className="min-w-0">
+                <span className="block truncate font-semibold">{result.title}</span>
+                <span className="block truncate text-sm text-muted-foreground">
+                  {result.subtitle}
+                </span>
               </span>
-            </span>
-            <span className="shrink-0 text-xs font-semibold tracking-wider text-muted-foreground uppercase">
-              {result.kind === 'brand'
-                ? 'Brand'
-                : result.kind === 'model'
-                  ? 'Model'
-                  : result.kind === 'size'
-                    ? 'Size'
-                    : 'Custom'}
+              <span className="shrink-0 text-xs font-semibold tracking-wider text-muted-foreground uppercase">
+                {result.kind === 'brand'
+                  ? 'Brand'
+                  : result.kind === 'model'
+                    ? 'Model'
+                    : result.kind === 'size'
+                      ? 'Size'
+                      : 'Custom'}
+              </span>
             </span>
           </Link>
         </li>
@@ -290,8 +306,8 @@ export function SiteSearch({
             </a>
           </div>
         ) : (
-          <div className="max-h-[60vh] overflow-y-auto px-2 py-3">
-            <ul ref={listRef}>
+          <div className="max-h-[60vh] overflow-y-auto px-2 py-3 pb-2">
+            <ul ref={listRef} className="pb-2">
               {allResults.map((result, index) => renderResult(result, index))}
             </ul>
           </div>
